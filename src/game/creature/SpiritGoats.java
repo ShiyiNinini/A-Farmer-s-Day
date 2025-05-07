@@ -8,23 +8,20 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.GameTime;
+import game.action.RecoverAbility;
 
 /**
  * A special creature in the game that has the ability to extend its existence time.
  * When activated with a talisman, it can reduce its game time counter.
  */
-public class SpiritGoats extends NPC {
+public class SpiritGoats extends NPC implements RecoverAbility {
     protected GameTime gameTime;
     /**
      * Constructor for SpiritGoats.
      * Initializes the goat with a name, display character, hit points, and recovery ability.
-     *
-     * @param name        the name of the SpiritGoats
-     * @param displayChar the character that will represent the SpiritGoats in the display
-     * @param hitPoints   the SpiritGoats's starting hit points
      */
-    public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime) {
-        super(name, displayChar, hitPoints);
+    public SpiritGoats() {
+        super("SpiritGoat", 'y', 50);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.gameTime  = new GameTime(gameTime);
     }

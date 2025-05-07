@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.GameTime;
+import game.action.RecoverAbility;
 import game.item.Inheritree;
 import game.land.LandStatus;
 import game.action.Ability;
@@ -17,18 +18,14 @@ import game.action.Ability;
  * A special creature in the game that has the ability to transform surrounding ground into Inheritree.
  * When activated with a talisman, it can create Inheritree on adjacent non-wall and non-floor locations.
  */
-public class OmenSheep extends NPC {
+public class OmenSheep extends NPC implements RecoverAbility {
     protected GameTime gameTime;
     /**
      * Constructor for OmenSheep.
      * Initializes the sheep with a name, display character, hit points, and recovery ability.
-     *
-     * @param name        the name of the OmenSheep
-     * @param displayChar the character that will represent the OmenSheep in the display
-     * @param hitPoints   the OmenSheep's starting hit points
      */
-    public OmenSheep(String name, char displayChar, int hitPoints, int gameTime) {
-        super(name, displayChar, hitPoints);
+    public OmenSheep() {
+        super("OmenSheep", 'm', 75);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.gameTime = new GameTime(gameTime);
     }
