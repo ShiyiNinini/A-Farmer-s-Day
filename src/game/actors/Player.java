@@ -6,13 +6,10 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
-import edu.monash.fit2099.engine.positions.Exit;
-import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.displays.Menu;
-import game.action.Ability;
-import game.action.AttackAction;
-import game.weapon.BareFist;
+import edu.monash.fit2099.engine.positions.GameMap;
 import game.system.FancyMessage;
+import game.weapon.BareFist;
 
 /**
  * Class representing the Player in the game.
@@ -66,7 +63,6 @@ public class Player extends Actor{
      * @param display    the I/O object to which messages may be written
      * @return the Action to be performed
      */
-
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 

@@ -1,16 +1,12 @@
 package game.system;
 
-import java.util.Arrays;
-import java.util.List;
-
-
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.creature.OmenSheep;
 import game.actors.Player;
+import game.creature.OmenSheep;
 import game.creature.SpiritGoats;
 import game.item.BloodroseSeed;
 import game.item.InheritreeSeed;
@@ -19,6 +15,9 @@ import game.land.Blight;
 import game.land.Floor;
 import game.land.Soil;
 import game.land.Wall;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * The main class to setup and run the game.
@@ -68,11 +67,11 @@ public class Application {
         world.addPlayer(player, gameMap.at(23, 10));
 
         //Created omen sheep information.
-        OmenSheep omenSheep = new OmenSheep();
-        SpiritGoats spiritGoats = new SpiritGoats();
+        OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
         //Created spiritGoats information.
+        SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
         gameMap.addActor(spiritGoats, gameMap.at(23, 14));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
