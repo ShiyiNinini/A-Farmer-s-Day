@@ -15,7 +15,7 @@ import game.action.RecoverAbility;
  * This class serves as a base for all creatures in the game, providing common functionality
  * such as wandering behavior and time-based actions.
  */
-public abstract class NPC extends Actor implements RecoverAbility {
+public abstract class NPC extends Actor {
     /**
      * Constructor for the Creature class.
      * Initializes a creature with a name, display character, hit points, and game time.
