@@ -1,9 +1,5 @@
 package game.system;
 
-import java.util.Arrays;
-import java.util.List;
-
-
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
@@ -22,6 +18,9 @@ import game.land.Blight;
 import game.land.Floor;
 import game.land.Soil;
 import game.land.Wall;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * The main class to setup and run the game.

@@ -1,4 +1,5 @@
 package game.creature;
+
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
@@ -8,12 +9,12 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.action.Ability;
 import game.action.GameTime;
 import game.action.RecoverAbility;
 import game.actors.BeAttackedNPC;
 import game.item.Inheritree;
 import game.land.LandStatus;
-import game.action.Ability;
 
 /**
  * A special creature in the game that has the ability to transform surrounding ground into Inheritree.

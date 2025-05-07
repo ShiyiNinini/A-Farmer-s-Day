@@ -11,6 +11,8 @@ import game.action.ListenToAction;
 import game.actors.Status;
 import game.action.WanderBehaviour;
 import game.action.RecoverAbility;
+import game.action.WanderBehaviour;
+import game.actors.Status;
 
 /**
  * An abstract class representing a creature in the game.
