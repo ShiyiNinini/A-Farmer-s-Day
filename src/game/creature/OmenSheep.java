@@ -31,6 +31,7 @@ public class OmenSheep extends NPC {
         super(name, displayChar, hitPoints);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.gameTime = new GameTime(gameTime);
+        this.addCapability(Ability.CAN_BE_ATTACKED);
     }
 
     /**

@@ -43,22 +43,4 @@ public abstract class NPC extends Actor implements RecoverAbility {
         WanderBehaviour wanderBehaviour = new WanderBehaviour();
         return wanderBehaviour.getAction(this, map);
     }
-
-    /**
-     * Returns a list of actions that can be performed on this creature by another actor.
-     * If the other actor is hostile, adds an attack action to the list.
-     *
-     * @param otherActor the Actor that might be performing attack
-     * @param direction  String representing the direction of the other Actor
-     * @param map        current GameMap
-     * @return a list of Actions
-     */
-    @Override
-    public ActionList allowableActions(Actor otherActor, String direction, GameMap map){
-        ActionList actionList = new ActionList();
-        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
-            actionList.add(new AttackAction(this, direction));
-        }
-        return actionList;
-    }
 }
