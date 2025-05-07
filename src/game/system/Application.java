@@ -5,7 +5,10 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.actors.Guts;
+import game.actors.Kale;
 import game.actors.Player;
+import game.actors.Sellen;
 import game.creature.OmenSheep;
 import game.creature.SpiritGoats;
 import game.item.BloodroseSeed;
@@ -62,17 +65,29 @@ public class Application {
             }
         }
 
-        //Created player information.
+        //Create player information.
         Player player = new Player("Farmer", '@', 100, new BaseActorAttribute(200));
         world.addPlayer(player, gameMap.at(23, 10));
 
-        //Created omen sheep information.
+        //Create omen sheep information.
         OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
-        //Created spiritGoats information.
+        //Create spiritGoats information.
         SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
         gameMap.addActor(spiritGoats, gameMap.at(23, 14));
+
+        //Create Sellen information.
+        Sellen sellen = new Sellen("Sellen", 's', 150);
+        gameMap.addActor(sellen, gameMap.at(19, 10));
+
+        //Create Kale information.
+        Kale kale = new Kale("Kale", 'k', 200);
+        gameMap.addActor(kale, gameMap.at(15, 5));
+
+        //Create Guts information.
+        Guts guts = new Guts("Guts", 'g', 500);
+        gameMap.addActor(guts, gameMap.at(10, 7));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(new InheritreeSeed());
