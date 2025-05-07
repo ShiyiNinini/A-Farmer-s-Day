@@ -6,5 +6,6 @@ package game.action;
  */
 public enum Ability {
     RECOVER_ABILITY,
-
+    BE_ATTACKED,
+    SPEAK_ABILITY,
 }
