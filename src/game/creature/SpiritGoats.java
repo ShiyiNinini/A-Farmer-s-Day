@@ -20,8 +20,8 @@ public class SpiritGoats extends NPC implements RecoverAbility {
      * Constructor for SpiritGoats.
      * Initializes the goat with a name, display character, hit points, and recovery ability.
      */
-    public SpiritGoats() {
-        super("SpiritGoat", 'y', 50);
+    public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime) {
+        super(name, displayChar, hitPoints);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.gameTime  = new GameTime(gameTime);
     }

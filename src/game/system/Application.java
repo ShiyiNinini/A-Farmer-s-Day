@@ -67,13 +67,13 @@ public class Application {
         Player player = new Player("Farmer", '@', 100, new BaseActorAttribute(200));
         world.addPlayer(player, gameMap.at(23, 10));
 
-        //Created omen sheep information.
-        OmenSheep omenSheep = new OmenSheep();
-        SpiritGoats spiritGoats = new SpiritGoats();
+        OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
         //Created spiritGoats information.
+        SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
         gameMap.addActor(spiritGoats, gameMap.at(23, 14));
+
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(new InheritreeSeed());

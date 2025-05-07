@@ -24,8 +24,8 @@ public class OmenSheep extends NPC implements RecoverAbility {
      * Constructor for OmenSheep.
      * Initializes the sheep with a name, display character, hit points, and recovery ability.
      */
-    public OmenSheep() {
-        super("OmenSheep", 'm', 75);
+    public OmenSheep(String name, char displayChar, int hitPoints, int gameTime) {
+        super(name, displayChar, hitPoints);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.gameTime = new GameTime(gameTime);
     }
