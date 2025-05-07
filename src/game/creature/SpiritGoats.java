@@ -24,6 +24,7 @@ public class SpiritGoats extends NPC implements RecoverAbility {
         super("SpiritGoat", 'y', 50);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.gameTime  = new GameTime(gameTime);
+        this.addCapability(Ability.CAN_BE_ATTACKED);
     }
 
     @Override

@@ -28,6 +28,7 @@ public class OmenSheep extends NPC implements RecoverAbility {
         super("OmenSheep", 'm', 75);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.gameTime = new GameTime(gameTime);
+        this.addCapability(Ability.CAN_BE_ATTACKED);
     }
 
     /**
