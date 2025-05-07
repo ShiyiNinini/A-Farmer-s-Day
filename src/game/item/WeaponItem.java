@@ -1,4 +1,4 @@
-package game;
+package game.item;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.*;
@@ -35,6 +35,16 @@ public class WeaponItem extends Item implements Weapon {
         this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
     }
 
+    /**
+     * Performs an attack on a target actor.
+     * The attack may miss based on the weapon's hit rate.
+     * If it hits, it deals damage to the target.
+     *
+     * @param attacker the actor performing the attack
+     * @param target   the actor being attacked
+     * @param map      the game map
+     * @return a string describing the result of the attack
+     */
     @Override
     public String attack(Actor attacker, Actor target, GameMap map) {
         Random rand = new Random();

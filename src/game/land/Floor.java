@@ -1,4 +1,4 @@
-package game;
+package game.land;
 
 import edu.monash.fit2099.engine.positions.Ground;
 
@@ -7,7 +7,14 @@ import edu.monash.fit2099.engine.positions.Ground;
  * @author Riordan D. Alfredo
  */
 public class Floor extends Ground {
+
+    /**
+     * Constructor for Floor.
+     * Initializes the ground with a display character '_' and name "Floor".
+     * Adds the FLOOR capability.
+     */
     public Floor() {
         super('_', "Floor");
+        this.addCapability(LandStatus.FLOOR);
     }
 }
