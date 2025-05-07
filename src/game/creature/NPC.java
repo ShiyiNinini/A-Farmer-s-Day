@@ -1,11 +1,15 @@
 package game.creature;
 
+import edu.monash.fit2099.demo.huntsman.AttackAction;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.AttackAction;
+import game.action.Ability;
+import game.action.ListenToAction;
+import game.actors.Status;
+import game.action.WanderBehaviour;
 import game.action.RecoverAbility;
 import game.action.WanderBehaviour;
 import game.actors.Status;
@@ -42,5 +46,20 @@ public abstract class NPC extends Actor {
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         WanderBehaviour wanderBehaviour = new WanderBehaviour();
         return wanderBehaviour.getAction(this, map);
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = new ActionList();
+
+        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
+            actions.add(new AttackAction(this, direction));
+        }
+
+        if (this.hasCapability(Ability.SPEAK_ABILITY)) {
+            actions.add(new ListenToAction(this));
+        }
+
+        return actions;
     }
 }
