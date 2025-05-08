@@ -9,6 +9,7 @@ import game.actors.Guts;
 import game.actors.Kale;
 import game.actors.Player;
 import game.actors.Sellen;
+import game.creature.GoldenBeetle;
 import game.creature.OmenSheep;
 import game.creature.SpiritGoats;
 import game.item.BloodroseSeed;
@@ -76,6 +77,10 @@ public class Application {
         //Create spiritGoats information.
         SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
         gameMap.addActor(spiritGoats, gameMap.at(23, 14));
+
+        //Create GoldenBeetle information
+        GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25,5);
+        gameMap.addActor(goldenBeetle, gameMap.at(10, 1));
 
         //Create Sellen information.
         Sellen sellen = new Sellen("Sellen", 's', 150);
