@@ -16,6 +16,7 @@ public class Sellen extends NPC {
      */
     public Sellen() {
         super("Sellen", 'S', 100);
+        this.addCapability(Merchant.SELLEN);
     }
 
     @Override
@@ -23,11 +24,9 @@ public class Sellen extends NPC {
         ActionList actions = new ActionList();
 
         Broadsword broadsword = new Broadsword();
-        broadsword.setFromSellen(true);
         actions.add(new PurchaseAction(broadsword, this));
 
         DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
-        dragonslayerGreatsword.setFromSellen(true);
         actions.add(new PurchaseAction(dragonslayerGreatsword, this));
 
         Katana katana = new Katana();

@@ -6,11 +6,12 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Merchant;
 import game.creature.GoldenBeetle;
 import game.item.WeaponItem;
 
 public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
-    private boolean fromSellen;
+    private Merchant merchant;
 
     /**
      * Constructor.
@@ -21,14 +22,14 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
 
     @Override
     public int getPrice() {
-        return fromSellen ? 1500 : 1700;
+        return merchant == Merchant.SELLEN ? 1500 : 1700;
     }
 
     @Override
     public void applyPurchase(Actor buyer, GameMap map, Actor seller) {
         buyer.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 15);
 
-        if (fromSellen) {
+        if (merchant == Merchant.SELLEN ) {
             Location buyerLocation = map.locationOf(buyer);
             if (buyerLocation != null) {
                 spawnGoldenBeetle(buyerLocation);
@@ -46,9 +47,5 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
                 break;
             }
         }
-    }
-
-    public void setFromSellen(boolean fromSellen) {
-        this.fromSellen = fromSellen;
     }
 }

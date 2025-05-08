@@ -15,6 +15,7 @@ public class Kale extends NPC {
      */
     public Kale() {
         super("Kale", 'K', 100);
+        this.addCapability(Merchant.KALE);
     }
 
     @Override
@@ -22,11 +23,9 @@ public class Kale extends NPC {
         ActionList actions = new ActionList();
 
         Broadsword broadsword = new Broadsword();
-        broadsword.setFromSellen(false);
         actions.add(new PurchaseAction(broadsword, this));
 
         DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
-        dragonslayerGreatsword.setFromSellen(false);
         actions.add(new PurchaseAction(dragonslayerGreatsword, this));
 
         return actions;
