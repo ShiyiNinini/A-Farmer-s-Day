@@ -18,6 +18,17 @@ public class Kale extends NPC {
         this.addCapability(Merchant.KALE);
     }
 
+    /**
+     * Defines the purchase actions Kale offers to other actors.
+     * Currently, offers:
+     * 1. Broadsword
+     * 2. Dragonslayer Greatsword
+     *
+     * @param otherActor The actor interacting with Kale (farmer)
+     * @param direction The direction of interaction
+     * @param map The current game map
+     * @return ActionList containing available purchase options
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = new ActionList();
