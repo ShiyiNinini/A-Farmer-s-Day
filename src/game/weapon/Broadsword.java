@@ -46,7 +46,8 @@ public class Broadsword extends WeaponItem implements Purchasable {
 
         if (merchant == Merchant.SELLEN) {
             buyer.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 20);
-        } else {
+        }
+        if (merchant == Merchant.KALE) {
             buyer.modifyAttributeMaximum(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 30);
         }
     }

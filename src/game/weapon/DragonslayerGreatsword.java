@@ -54,7 +54,8 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
             if (buyerLocation != null) {
                 spawnGoldenBeetle(buyerLocation);
             }
-        } else {
+        }
+        if (merchant == Merchant.KALE) {
             buyer.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 20);
         }
     }
