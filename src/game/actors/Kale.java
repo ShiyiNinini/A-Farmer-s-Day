@@ -24,7 +24,7 @@ public class Kale extends BeAttackedNPC implements Speakable{
         monologue.addConditionalMonologue("EMPTY_INVENTORY",
                 "Not a scrap to your name? Even a farmer should carry a trinket or two.");
 
-        monologue.addConditionalMonologue("SURROUND_BLIGHT",
+        monologue.addConditionalMonologue("SURROUND_CURSE",
                 "Rest by the flame when you can, friend. These lands will wear you thin.");
     }
 
