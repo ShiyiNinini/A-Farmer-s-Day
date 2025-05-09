@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.Ability;
 import game.action.RecoverAbility;
+import game.actors.Status;
 
 /**
  * A class representing a blight covering the ground of the valley.
@@ -24,6 +25,7 @@ public class Blight extends Ground implements RecoverAbility {
         super('x', "Blight");
         this.addCapability(LandStatus.BLIGHT);
         this.addCapability(Ability.RECOVER_ABILITY);
+        this.addCapability(Status.CURSED_ENTITIES);
     }
     /**
      * Implements the recovery ability of the Blight.
