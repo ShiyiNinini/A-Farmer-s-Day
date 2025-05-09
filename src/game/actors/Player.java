@@ -21,7 +21,7 @@ import game.weapon.BareFist;
 /**
  * Class representing the Player.
  * The Player is an actor that can be controlled by the user.
- * It have health points, stamina, and various capabilities including the ability to plant seeds.
+ * It has health points, stamina, and various capabilities including the ability to plant seeds.
  * When the player's health points reach zero, the game ends.
  * @author Adrian Kristanto
  */

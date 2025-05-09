@@ -29,7 +29,7 @@ public abstract class AttackNPC extends NPC {
             Location destination = exit.getDestination();
             if (destination.containsAnActor()) {
                 Actor target = destination.getActor();
-                if (canAttack(target)) { // Hard code
+                if (canAttack(target)) {
                     return new AttackAction(target, "around", weapon);
                 }
             }

@@ -25,22 +25,22 @@ public class Sellen extends BeAttackedNPC implements Speakable{
         return monologue.getRandomMonologue(actor, map);
     }
 
-    @Override
-    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = new ActionList();
-
-        Broadsword broadsword = new Broadsword();
-        broadsword.setFromSellen(true);
-        actions.add(new PurchaseAction(this, broadsword));
-
-        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
-        dragonslayerGreatsword.setFromSellen(true);
-        actions.add(new PurchaseAction(this, dragonslayerGreatsword));
-
-        Katana katana = new Katana();
-        actions.add(new PurchaseAction(this, katana));
-
-        return actions;
-    }
+//    @Override
+//    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+//        ActionList actions = new ActionList();
+//
+//        Broadsword broadsword = new Broadsword();
+//        broadsword.setFromSellen(true);
+//        actions.add(new PurchaseAction(this, broadsword));
+//
+//        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
+//        dragonslayerGreatsword.setFromSellen(true);
+//        actions.add(new PurchaseAction(this, dragonslayerGreatsword));
+//
+//        Katana katana = new Katana();
+//        actions.add(new PurchaseAction(this, katana));
+//
+//        return actions;
+//    }
 
 }
