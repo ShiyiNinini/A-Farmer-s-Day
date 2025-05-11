@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.items.PickUpAction;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
-public abstract class Egg extends Item {
+public abstract class Egg extends Item implements Hatch {
     /***
      * Constructor.
      *  @param name the name of this Item
@@ -62,9 +62,12 @@ public abstract class Egg extends Item {
 
     @Override
     public ActionList allowableActions(Location location) {
+
         // Allowable actions for Egg on the ground can be customized
         return new ActionList();
     }
+
+
 
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
@@ -77,6 +80,8 @@ public abstract class Egg extends Item {
         // Allowable actions when Egg interacts with other actors
         return new ActionList();
     }
+    @Override
+    public void hatch(Location currentLocation){}
 
 
 }
