@@ -7,5 +7,7 @@ package game.actors;
  */
 public enum Status {
     HOSTILE_TO_ENEMY,
-    FARMER
+    FARMER,
+    CURSED,
+    FOLLOWABLE
 }
