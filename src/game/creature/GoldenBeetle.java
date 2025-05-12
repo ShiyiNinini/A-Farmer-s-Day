@@ -6,9 +6,10 @@ import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.GoldenEgg;
+import game.action.Ability;
 import game.action.GameTime;
 
-public class GoldenBeetle extends NPC implements Reproducible {
+public class GoldenBeetle extends Creature implements Reproducible {
     protected GameTime gameTime;
     private int eggCycleCounter = 0; // To track the number of turns
 
@@ -23,6 +24,7 @@ public class GoldenBeetle extends NPC implements Reproducible {
         super(name, displayChar, hitPoints);
         this.addCapability(Edible.EDIBLE);
         this.gameTime = new GameTime(maxTime);
+        this.addCapability(Ability.IMMUNE);
     }
 
     @Override
