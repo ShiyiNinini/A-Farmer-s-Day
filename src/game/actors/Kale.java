@@ -24,7 +24,7 @@ public class Kale extends BeAttackedNPC implements Speakable{
         monologue.addConditionalMonologue("EMPTY_INVENTORY",
                 "Not a scrap to your name? Even a farmer should carry a trinket or two.");
 
-        monologue.addConditionalMonologue("SURROUND_BLIGHT",
+        monologue.addConditionalMonologue("SURROUND_CURSE",
                 "Rest by the flame when you can, friend. These lands will wear you thin.");
     }
 
@@ -33,19 +33,19 @@ public class Kale extends BeAttackedNPC implements Speakable{
         return monologue.getRandomMonologue(actor, map);
     }
 
-    @Override
-    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = new ActionList();
-
-        Broadsword broadsword = new Broadsword();
-        broadsword.setFromSellen(false);
-        actions.add(new PurchaseAction(this, broadsword));
-
-        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
-        dragonslayerGreatsword.setFromSellen(false);
-        actions.add(new PurchaseAction(this, dragonslayerGreatsword));
-
-        return actions;
-    }
+//    @Override
+//    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+//        ActionList actions = new ActionList();
+//
+//        Broadsword broadsword = new Broadsword();
+//        broadsword.setFromSellen(false);
+//        actions.add(new PurchaseAction(this, broadsword));
+//
+//        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
+//        dragonslayerGreatsword.setFromSellen(false);
+//        actions.add(new PurchaseAction(this, dragonslayerGreatsword));
+//
+//        return actions;
+//    }
 
 }

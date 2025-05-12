@@ -44,13 +44,13 @@ public class Monologue {
             availableMonologues.addAll(conditionalMonologues.getOrDefault("EMPTY_INVENTORY", new ArrayList<>()));
         }
 
-        // Check if surrounding is blight ground
+        // Check if surrounding is cursed entities
         Location location = map.locationOf(actor);
         for (Exit exit : location.getExits()) {
             Location surroundingLocation = exit.getDestination();
             Ground surroundingGround = surroundingLocation.getGround();
-            if (surroundingGround.hasCapability(LandStatus.BLIGHT)) {
-                availableMonologues.addAll(conditionalMonologues.getOrDefault("SURROUND_BLIGHT", new ArrayList<>()));
+            if (surroundingGround.hasCapability(Status.CURSED_ENTITIES)) {
+                availableMonologues.addAll(conditionalMonologues.getOrDefault("SURROUND_CURSE", new ArrayList<>()));
                 break;
             }
         }
