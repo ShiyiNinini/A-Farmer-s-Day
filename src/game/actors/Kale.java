@@ -4,8 +4,14 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
+import game.action.PurchaseAction;
+import game.weapon.Broadsword;
+import game.weapon.DragonslayerGreatsword;
 
 public class Kale extends BeAttackedNPC implements Speakable{
+    /**
+     * Constructor.
+     */
     private Monologue monologue;
 
     public Kale(String name, char displayChar, int hitPoints) {
@@ -13,6 +19,7 @@ public class Kale extends BeAttackedNPC implements Speakable{
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
+        this.addCapability(Merchant.KALE);
     }
 
     private void initializeMonologues() {
@@ -33,19 +40,28 @@ public class Kale extends BeAttackedNPC implements Speakable{
         return monologue.getRandomMonologue(actor, map);
     }
 
-//    @Override
-//    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-//        ActionList actions = new ActionList();
-//
-//        Broadsword broadsword = new Broadsword();
-//        broadsword.setFromSellen(false);
-//        actions.add(new PurchaseAction(this, broadsword));
-//
-//        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
-//        dragonslayerGreatsword.setFromSellen(false);
-//        actions.add(new PurchaseAction(this, dragonslayerGreatsword));
-//
-//        return actions;
-//    }
+    /**
+     * Defines the purchase actions Kale offers to other actors.
+     * Currently, offers:
+     * 1. Broadsword
+     * 2. Dragonslayer Greatsword
+     *
+     * @param otherActor The actor interacting with Kale (farmer)
+     * @param direction The direction of interaction
+     * @param map The current game map
+     * @return ActionList containing available purchase options
+     */
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = new ActionList();
+
+        Broadsword broadsword = new Broadsword();
+        actions.add(new PurchaseAction(broadsword, this));
+
+        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
+        actions.add(new PurchaseAction(dragonslayerGreatsword, this));
+
+        return actions;
+    }
 
 }
