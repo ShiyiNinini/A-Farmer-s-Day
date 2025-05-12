@@ -1,9 +1,5 @@
 package game.system;
 
-import java.util.Arrays;
-import java.util.List;
-
-
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
@@ -13,6 +9,8 @@ import game.actors.Kale;
 import game.actors.Sellen;
 import game.creature.OmenSheep;
 import game.actors.Player;
+import game.actors.Sellen;
+import game.creature.OmenSheep;
 import game.creature.SpiritGoats;
 import game.item.BloodroseSeed;
 import game.item.InheritreeSeed;
@@ -21,6 +19,9 @@ import game.land.Blight;
 import game.land.Floor;
 import game.land.Soil;
 import game.land.Wall;
+
+import java.util.Arrays;
+import java.util.List;
 
 /**
  * The main class to setup and run the game.
@@ -65,22 +66,29 @@ public class Application {
             }
         }
 
-        //Created player information.
+        //Create player information.
         Player player = new Player("Farmer", '@', 100, new BaseActorAttribute(200));
         world.addPlayer(player, gameMap.at(23, 10));
 
+        //Create omen sheep information.
         OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
-        //Created spiritGoats information.
+        //Create spiritGoats information.
         SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
         gameMap.addActor(spiritGoats, gameMap.at(23, 14));
 
-        Sellen sellen = new Sellen();
-        gameMap.addActor(sellen, gameMap.at(23, 12));
+        //Create Sellen information.
+        Sellen sellen = new Sellen("Sellen", 's', 150);
+        gameMap.addActor(sellen, gameMap.at(19, 10));
 
-        Kale kale = new Kale();
-        gameMap.addActor(kale, gameMap.at(23, 11));
+        //Create Kale information.
+        Kale kale = new Kale("Kale", 'k', 200);
+        gameMap.addActor(kale, gameMap.at(15, 5));
+
+        //Create Guts information.
+        Guts guts = new Guts("Guts", 'g', 500);
+        gameMap.addActor(guts, gameMap.at(10, 7));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(new InheritreeSeed());

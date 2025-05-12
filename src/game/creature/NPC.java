@@ -1,14 +1,18 @@
 package game.creature;
 
+import edu.monash.fit2099.demo.huntsman.AttackAction;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.AttackAction;
+import game.action.Ability;
+import game.action.ListenToAction;
 import game.actors.Status;
 import game.action.WanderBehaviour;
 import game.action.RecoverAbility;
+import game.action.WanderBehaviour;
+import game.actors.Status;
 
 /**
  * An abstract class representing a creature in the game.
@@ -44,21 +48,18 @@ public abstract class NPC extends Actor {
         return wanderBehaviour.getAction(this, map);
     }
 
-    /**
-     * Returns a list of actions that can be performed on this creature by another actor.
-     * If the other actor is hostile, adds an attack action to the list.
-     *
-     * @param otherActor the Actor that might be performing attack
-     * @param direction  String representing the direction of the other Actor
-     * @param map        current GameMap
-     * @return a list of Actions
-     */
     @Override
-    public ActionList allowableActions(Actor otherActor, String direction, GameMap map){
-        ActionList actionList = new ActionList();
-        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)){
-            actionList.add(new AttackAction(this, direction));
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = new ActionList();
+
+        if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
+            actions.add(new AttackAction(this, direction));
         }
-        return actionList;
+
+        if (this.hasCapability(Ability.SPEAK_ABILITY)) {
+            actions.add(new ListenToAction(this));
+        }
+
+        return actions;
     }
 }
