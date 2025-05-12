@@ -2,6 +2,7 @@ package game.actors;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
@@ -53,7 +54,8 @@ public class Player extends Actor {
                 this.getAttribute(BaseActorAttributes.HEALTH) + "/" +
                 this.getAttributeMaximum(BaseActorAttributes.HEALTH) + ", Stamina: " +
                 this.getAttribute(BaseActorAttributes.STAMINA) + "/" +
-                this.getAttributeMaximum(BaseActorAttributes.STAMINA);
+                this.getAttributeMaximum(BaseActorAttributes.STAMINA) + ", Current Balance: " +
+                this.getBalance() + " runes";
     }
 
     /**
@@ -79,7 +81,7 @@ public class Player extends Actor {
         // When health points reaches 0 player will be non-conscious, then print died message and exit program
         if (!this.isConscious()) {
             display.println(FancyMessage.YOU_DIED);
-            System.exit(0);
+            return new DoNothingAction();
         }
 
         // return/print the console menu
