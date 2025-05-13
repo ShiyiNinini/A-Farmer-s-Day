@@ -8,9 +8,20 @@ import edu.monash.fit2099.engine.actors.attributes.ActorAttribute;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.displays.Menu;
+import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
+
+
+
+import game.FollowBehaviour;
+import game.action.Ability;
+import game.action.ListenToAction;
 import game.system.FancyMessage;
 import game.weapon.BareFist;
+
+import java.util.List;
 
 
 /**
@@ -38,6 +49,8 @@ public class Player extends Actor {
         this.setIntrinsicWeapon(new BareFist());
         this.addAttribute(BaseActorAttributes.STAMINA, stamina);
         this.addCapability(Status.FARMER);
+        this.addCapability(Status.FOLLOWABLE);
+
 
     }
 
@@ -74,9 +87,7 @@ public class Player extends Actor {
 
         display.println(toString());
 
-        // Handle multi-turn Actions
-        if (lastAction.getNextAction() != null)
-            return lastAction.getNextAction();
+
 
         // When health points reaches 0 player will be non-conscious, then print died message and exit program
         if (!this.isConscious()) {
@@ -84,9 +95,38 @@ public class Player extends Actor {
             return new DoNothingAction();
         }
 
+        display.println("Inventory: ");
+        display.println("--------------------------------------");
+        List<Item> inventory = this.getItemInventory();
+        if (inventory.isEmpty()) {
+            display.println("(Inventory is empty)");
+        } else {
+            int count = 1;
+            for (Item item : inventory) {
+                display.println("(" + count + ") " + item);
+                count++;
+            }
+        }
+        display.println("--------------------------------------");
+
+
+
+
+        // Handle multi-turn Actions
+        if (lastAction.getNextAction() != null)
+            return lastAction.getNextAction();
+
+
+
+
+
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
     }
+
+
+
+
 }
 
