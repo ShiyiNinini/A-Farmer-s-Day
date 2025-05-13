@@ -9,14 +9,12 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.GameTime;
 import game.action.RecoverAbility;
-import game.actors.BeAttackedNPC;
-import game.weapon.BareFist;
 
 /**
  * A special creature in the game that has the ability to extend its existence time.
  * When activated with a talisman, it can reduce its game time counter.
  */
-public class SpiritGoats extends BeAttackedNPC implements RecoverAbility {
+public class SpiritGoats extends NPC implements RecoverAbility {
     protected GameTime gameTime;
     /**
      * Constructor for SpiritGoats.
@@ -32,13 +30,13 @@ public class SpiritGoats extends BeAttackedNPC implements RecoverAbility {
         this.gameTime  = new GameTime(gameTime);
     }
 
-    @Override
-    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        if (gameTime.turnTimer(this, map)){
-            return new DoNothingAction();
-        }
-        return super.playTurn(actions, lastAction, map, display);
-    }
+//    @Override
+//    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+//        if (gameTime.turnTimer(this, map)){
+//            return new DoNothingAction();
+//        }
+//        return super.playTurn(actions, lastAction, map, display);
+//    }
 
     /**
      * Implements the recovery ability of the SpiritGoats.

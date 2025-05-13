@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Status;
 import game.land.LandStatus;
 import game.land.Soil;
 
@@ -21,7 +22,9 @@ public class Inheritree extends Ground {
      */
     public Inheritree() {
         super('t', "Inheritree");
+        this.addCapability(Status.GRACE_INHERITREE);
     }
+
 
     /**
      * Performs the Inheritree's effect each turn.

@@ -11,6 +11,7 @@ import game.actors.Player;
 import game.actors.Sellen;
 import game.creature.GoldenBeetle;
 import game.creature.OmenSheep;
+import game.actors.Sellen;
 import game.creature.SpiritGoats;
 import game.item.BloodroseSeed;
 import game.item.InheritreeSeed;

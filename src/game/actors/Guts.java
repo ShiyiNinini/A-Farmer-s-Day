@@ -14,7 +14,6 @@ public class Guts extends AttackNPC implements Speakable{
         super("Guts", 'g', 500);
         this.monologue = new Monologue();
         initializeMonologues();
-        this.addCapability(Status.HOSTILE_TO_ENEMY);
         addCapability(Ability.SPEAK_ABILITY);
         this.weapon = new BareFist();
     }

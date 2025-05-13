@@ -1,18 +1,16 @@
 package game.creature;
 
-import edu.monash.fit2099.demo.huntsman.AttackAction;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
+import game.action.AttackAction;
 import game.action.ListenToAction;
 import game.actors.Status;
 import game.action.WanderBehaviour;
-import game.action.RecoverAbility;
-import game.action.WanderBehaviour;
-import game.actors.Status;
+
 
 /**
  * An abstract class representing a creature in the game.
