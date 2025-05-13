@@ -13,7 +13,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 
 
-import game.ConsumeAction;
+
 import game.FollowBehaviour;
 import game.action.Ability;
 import game.action.ListenToAction;
@@ -108,11 +108,7 @@ public class Player extends Actor {
         display.println("--------------------------------------");
 
 
-        for(Item item : inventory) {
-            if(item.getDisplayChar()=='0'){
-                actions.add(new ConsumeAction(item));
-            }
-        }
+
 
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
