@@ -8,6 +8,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
 
 
+import game.FollowBehaviour;
 import game.GoldenEgg;
 import game.action.*;
 import edu.monash.fit2099.engine.positions.GameMap;
@@ -38,26 +39,39 @@ public class GoldenBeetle extends Creature implements ProduceAbility,ConsumeAbil
     }
 
     @Override
-    public Action playTurn (ActionList actions, Action lastAction, GameMap map, Display display){
-        Location currentlocation= map.locationOf(this);
-        System.out.println(currentlocation);
-        if(currentlocation.containsAnActor() && currentlocation.getActor().hasCapability(Ability.IMMUNE)){
-            Actor actor = currentlocation.getActor();
-            if(offSpring(actor, currentlocation)){
-                canProduction(actor, currentlocation);
-                System.out.println("GOLDEN EGG HAS LAID EGG");
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if(offSpring(this,map.locationOf(this))){
+            canProduction(this,map.locationOf(this));
+        }
+        else {
+
+            // Check if there is a FOLLOWABLE Actor nearby and make GoldenBeetle follow
+            for (Exit exit : map.locationOf(this).getExits()) {
+                Location surroundingLocation = exit.getDestination();
+                if (surroundingLocation.containsAnActor() && surroundingLocation.getActor().hasCapability(Status.FOLLOWABLE)) {
+                    Actor target = surroundingLocation.getActor();
+                    FollowBehaviour followBehaviour = new FollowBehaviour(target);
+                    Action followAction = followBehaviour.getAction(this, map);
+                    if (followAction != null) {
+                        System.out.println(this + " is now following " + target);
+                        return followAction;
+                    }
+                }
             }
-
-
         }
 
 
 
 
-        return super.playTurn(actions, lastAction, map, display);
 
 
+
+
+        return super.playTurn(actions, lastAction, map, display);  // Call the superclass playTurn
     }
+
+
+
 
 
 
@@ -76,14 +90,15 @@ public class GoldenBeetle extends Creature implements ProduceAbility,ConsumeAbil
 
     @Override
     public String canProduction(Actor actor, Location location) {
-        if (this.offSpring(actor, location)) {
-            GoldenEgg goldenEgg = new GoldenEgg();
-            location.addItem(goldenEgg);
-            return actor + " laid an Golden egg.";
-        }
+        GoldenEgg goldenEgg = new GoldenEgg();
+        Location newLocation = location;
+        newLocation.addItem(goldenEgg);
+        System.out.println("Golden Beetle has produced an Egg");
 
-        return actor + " is busy following.";
+        return actor + " laid a golden egg";
     }
+
+
 
 
 
@@ -107,19 +122,24 @@ public class GoldenBeetle extends Creature implements ProduceAbility,ConsumeAbil
     //The effects after consuming this entity
     @Override
     public String canConsume(Actor actor, Location location) {
-        if (ifConsume(actor, location)) {
+        if (actor.hasCapability(Status.FARMER)) {
             actor.heal(15);
             actor.addBalance(1000);
-
         }
+
         return actor + " consumed Golden Beetle and healed by 15 points and gained 1000 runes " ;
     }
 
+
+
+
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = new ActionList(); // Create a new list of actions
-        actions.add(new ProduceAction(this));
-        actions.add(new ConsumeAction(this));// Add the produce action to the list
-        return super.allowableActions(otherActor, direction, map); // Return the allowed actions from the parent class
+        ActionList actions = new ActionList();// Create a new list of actions
+
+
+        actions.add(new ConsumeAction(this));
+
+        return actions; // Return the allowed actions from the parent class
     }
 }
