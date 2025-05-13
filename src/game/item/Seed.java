@@ -17,9 +17,9 @@ public abstract class Seed extends Item implements Plantable {
     /**
      * Constructor for Seed.
      *
-     * @param name the name of the seed
+     * @param name        the name of the seed
      * @param displayChar the character to display for this seed
-     * @param portable whether this seed can be picked up
+     * @param portable    whether this seed can be picked up
      */
     public Seed(String name, char displayChar, boolean portable) {
         super(name, displayChar, portable);
@@ -30,23 +30,13 @@ public abstract class Seed extends Item implements Plantable {
      * Adds the ability to plant the seed.
      *
      * @param owner the actor who owns this seed
-     * @param map the game map
+     * @param map   the game map
      * @return a list of actions that can be performed
      */
     @Override
-    public ActionList allowableActions(Actor owner, GameMap map){
+    public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actionList = new ActionList();
         actionList.add(new PlantAction(this));
         return actionList;
     }
-
-    /**
-     * Abstract method to be implemented by subclasses.
-     * Defines what happens when the seed is planted.
-     *
-     * @param location the location where the seed will be planted
-     * @param actor the actor planting the seed
-     */
-    @Override
-    public abstract void plant(Location location, Actor actor);
 }
