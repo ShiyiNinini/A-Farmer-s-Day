@@ -1,4 +1,4 @@
-package game;
+package game.action;
 
 
 import edu.monash.fit2099.engine.actions.Action;
@@ -8,8 +8,6 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.Status;
-
 
 
 public class FollowBehaviour implements Behaviour {
