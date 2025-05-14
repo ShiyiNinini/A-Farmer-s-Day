@@ -20,7 +20,7 @@ public class GoldenEgg extends Egg {
         // Hatch into GoldenBeetle if the surrounding tiles have cursed entities
         for (Exit exit : currentLocation.getExits()) {
             Location surroundingLocation = exit.getDestination();
-            if (surroundingLocation.getGround().hasCapability(Status.CURSED_ENTITIES)) {
+            if (surroundingLocation.getGround().hasCapability(Status.CURSED_ENTITIES) && !(surroundingLocation.containsAnActor())) {
                 GoldenBeetle newBeetle = new GoldenBeetle("Golden Beetle", 'b', 24);
                 surroundingLocation.addActor(newBeetle);
                 currentLocation.removeItem(this);
