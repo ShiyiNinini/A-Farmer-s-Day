@@ -55,7 +55,6 @@ public abstract class NPC extends Actor {
             actions.add(new ListenToAction(this));
         }
 
-        actions.add(new ProduceAction(this));
         return actions;
     }
 }
