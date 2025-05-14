@@ -84,11 +84,11 @@ public class Application {
 
         //Create Sellen information.
         Sellen sellen = new Sellen("Sellen", 's', 150);
-        gameMap.addActor(sellen, gameMap.at(19, 10));
+        gameMap.addActor(sellen, gameMap.at(19, 14));
 
         //Create Kale information.
         Kale kale = new Kale("Kale", 'k', 200);
-        gameMap.addActor(kale, gameMap.at(15, 5));
+        gameMap.addActor(kale, gameMap.at(15, 10));
 
         //Create Guts information.
         Guts guts = new Guts("Guts", 'g', 500);
