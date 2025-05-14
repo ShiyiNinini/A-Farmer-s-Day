@@ -8,12 +8,32 @@ import game.action.PurchaseAction;
 import game.weapon.Broadsword;
 import game.weapon.DragonslayerGreatsword;
 
-public class Kale extends NPC implements Speakable{
+/**
+ * Represents Kale, a merchant NPC in the game.
+ * Kale is a lonely merchant who sells weapons to other actors.
+ * He has various monologues that reflect his solitary life as a traveling merchant
+ * and can offer different dialogues based on the player's condition.
+ * 
+ * @author Wanyue Li
+ * @see NPC
+ * @see Speakable
+ * @see PurchaseAction
+ */
+public class Kale extends NPC implements Speakable {
     /**
-     * Constructor.
+     * The monologue system for Kale, containing his various dialogue options.
      */
     private Monologue monologue;
 
+    /**
+     * Constructor for Kale.
+     * Initializes Kale with the given parameters, sets up his speaking ability,
+     * merchant status, and initializes his monologues.
+     *
+     * @param name        the name of Kale
+     * @param displayChar the character that will represent Kale in the display
+     * @param hitPoints   Kale's starting hit points
+     */
     public Kale(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
         this.monologue = new Monologue();
@@ -22,6 +42,11 @@ public class Kale extends NPC implements Speakable{
         this.addCapability(Status.MERCHANT_KALE);
     }
 
+    /**
+     * Initializes Kale's monologues with his characteristic merchant dialogues.
+     * Sets up both his base monologue and various conditional monologues that
+     * respond to different player states (low runes, empty inventory, etc.).
+     */
     private void initializeMonologues() {
         monologue.addBaseMonologue("A merchant's life is a lonely one. But the roads… they whisper secrets to those who listen.");
 
@@ -35,6 +60,15 @@ public class Kale extends NPC implements Speakable{
                 "Rest by the flame when you can, friend. These lands will wear you thin.");
     }
 
+    /**
+     * Returns a random monologue from Kale's available dialogues.
+     * The returned monologue may be either his base monologue or a conditional one,
+     * depending on the current state of the interacting actor and the game world.
+     *
+     * @param actor the actor Kale is speaking to
+     * @param map   the game map where the interaction occurs
+     * @return a randomly selected appropriate monologue
+     */
     @Override
     public String getRandomMonologue(Actor actor, GameMap map) {
         return monologue.getRandomMonologue(actor, map);
@@ -50,6 +84,7 @@ public class Kale extends NPC implements Speakable{
      * @param direction The direction of interaction
      * @param map The current game map
      * @return ActionList containing available purchase options
+     * @author Shiyi Ni
      */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
@@ -63,5 +98,4 @@ public class Kale extends NPC implements Speakable{
 
         return actions;
     }
-
 }
