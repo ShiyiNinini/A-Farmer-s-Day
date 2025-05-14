@@ -1,27 +1,17 @@
 package game.creature;
-
-
 import edu.monash.fit2099.engine.actors.Actor;
-
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
-
-
 import game.FollowBehaviour;
 import game.GoldenEgg;
 import game.action.*;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
-
-
 import game.actors.Status;
 
-
-
-
-public class GoldenBeetle extends Creature implements ProduceAbility,ConsumeAbility {
+public class GoldenBeetle extends NPC implements ProduceAbility,ConsumeAbility {
     private int turnCounter;
 
     /**
