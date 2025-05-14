@@ -11,10 +11,9 @@ import game.actors.Player;
 import game.actors.Sellen;
 import game.creature.GoldenBeetle;
 import game.creature.OmenSheep;
-import game.actors.Sellen;
 import game.creature.SpiritGoats;
-import game.item.BloodroseSeed;
-import game.item.InheritreeSeed;
+import game.item.Bloodrose;
+import game.item.Inheritree;
 import game.item.Talisman;
 import game.land.Blight;
 import game.land.Floor;
@@ -80,7 +79,7 @@ public class Application {
         gameMap.addActor(spiritGoats, gameMap.at(23, 14));
 
         //Create GoldenBeetle information
-        GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25,5);
+        GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25);
         gameMap.addActor(goldenBeetle, gameMap.at(10, 1));
 
         //Create Sellen information.
@@ -96,8 +95,8 @@ public class Application {
         gameMap.addActor(guts, gameMap.at(10, 7));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
-        player.addItemToInventory(new InheritreeSeed());
-        player.addItemToInventory(new BloodroseSeed());
+        player.addItemToInventory(Inheritree.createInheritreeSeed());
+        player.addItemToInventory(Bloodrose.createBloodroseSeed());
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
