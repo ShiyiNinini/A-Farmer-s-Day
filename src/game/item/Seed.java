@@ -10,6 +10,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.PlantAction;
 import game.action.Plantable;
+import game.land.LandStatus;
 
 /**
  * An abstract base class for all seed types in the game.
@@ -41,7 +42,12 @@ public class Seed extends Item implements Plantable {
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actionList = new ActionList();
-        actionList.add(new PlantAction(this));
+        Location actorLocation = map.locationOf(owner);
+        
+        // Only add plant action if not on blight ground
+        if (actorLocation.getGround().hasCapability(LandStatus.SOIL)) {
+            actionList.add(new PlantAction(this));
+        }
         return actionList;
     }
 }
