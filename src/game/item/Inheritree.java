@@ -22,7 +22,7 @@ public class Inheritree extends Ground {
      */
     public Inheritree() {
         super('t', "Inheritree");
-        this.addCapability(Status.GRACE_INHERITREE);
+        this.addCapability(Status.GRACE_ENTITIES);
     }
 
 

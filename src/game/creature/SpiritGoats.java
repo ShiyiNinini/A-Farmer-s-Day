@@ -5,16 +5,21 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.displays.Display;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Ground;
+import edu.monash.fit2099.engine.positions.Location;
 import game.action.Ability;
 import game.action.GameTime;
+import game.action.ProduceAbility;
 import game.action.RecoverAbility;
+import game.actors.Status;
 
 /**
  * A special creature in the game that has the ability to extend its existence time.
  * When activated with a talisman, it can reduce its game time counter.
  */
-public class SpiritGoats extends NPC implements RecoverAbility {
+public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
     protected GameTime gameTime;
     /**
      * Constructor for SpiritGoats.
@@ -30,13 +35,33 @@ public class SpiritGoats extends NPC implements RecoverAbility {
         this.gameTime  = new GameTime(gameTime);
     }
 
-//    @Override
-//    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-//        if (gameTime.turnTimer(this, map)){
-//            return new DoNothingAction();
-//        }
-//        return super.playTurn(actions, lastAction, map, display);
-//    }
+    @Override
+    public boolean offSpring(Actor actor, Location location) {
+        for (Exit exit : location.getExits()) {
+            Location nextLocation = exit.getDestination();
+            Ground ground = nextLocation.getGround();
+            if (ground.hasCapability(Status.GRACE_ENTITIES)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public String canProduction(Actor actor, Location location) {
+        if (this.offSpring(actor, location)){
+            for (Exit exit: location.getExits()){
+                Location nextLocation = exit.getDestination();
+                if(!nextLocation.containsAnActor()){
+                    SpiritGoats newGoats = new SpiritGoats("Spirit Goat", 'y', 50, 10);
+                    nextLocation.addActor(newGoats);
+                    return actor + " produced a new Spirit Goat.";
+                }
+            }
+            return actor + " tried to produce a Spirit Goat but found no empty space.";
+        }
+        return "Spirit Goat production new Spirit Goat.";
+    }
 
     /**
      * Implements the recovery ability of the SpiritGoats.

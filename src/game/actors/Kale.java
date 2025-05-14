@@ -5,10 +5,11 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.PurchaseAction;
+import game.creature.NPC;
 import game.weapon.Broadsword;
 import game.weapon.DragonslayerGreatsword;
 
-public class Kale extends BeAttackedNPC implements Speakable{
+public class Kale extends NPC implements Speakable{
     /**
      * Constructor.
      */
@@ -53,7 +54,7 @@ public class Kale extends BeAttackedNPC implements Speakable{
      */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = new ActionList();
+        ActionList actions = super.allowableActions(otherActor, direction, map);
 
         Broadsword broadsword = new Broadsword();
         actions.add(new PurchaseAction(broadsword, this));

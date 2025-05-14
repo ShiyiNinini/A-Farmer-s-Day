@@ -9,18 +9,19 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.action.Ability;
-import game.action.GameTime;
-import game.action.RecoverAbility;
+import game.action.*;
 import game.item.Inheritree;
+import game.item.OmenSheepEgg;
 import game.land.LandStatus;
 
 /**
  * A special creature in the game that has the ability to transform surrounding ground into Inheritree.
  * When activated with a talisman, it can create Inheritree on adjacent non-wall and non-floor locations.
  */
-public class OmenSheep extends NPC implements RecoverAbility {
+public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
     protected GameTime gameTime;
+    private int turnCount= 0;
+    private static final int MAX_TURN_COUNT = 7;
     /**
      * Constructor for OmenSheep.
      * Initializes the sheep with a name, display character, hit points, and recovery ability.
@@ -56,12 +57,34 @@ public class OmenSheep extends NPC implements RecoverAbility {
         return actor + "use talisman to omen sheep";
     }
 
-//    @Override
-//    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-//        if (gameTime.turnTimer(this, map)){
-//            return new DoNothingAction();
-//        }
-//        return super.playTurn(actions, lastAction, map, display);
-//    }
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (gameTime.turnTimer(this, map)){
+            return new DoNothingAction();
+        }
+        return super.playTurn(actions, lastAction, map, display);
+    }
+
+
+    @Override
+    public boolean offSpring(Actor actor, Location location) {
+        turnCount++;
+        if(turnCount >= MAX_TURN_COUNT){
+            turnCount = 0;
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public String canProduction(Actor actor, Location location) {
+        if(this.offSpring(actor, location)){
+            OmenSheepEgg omenSheepEgg = new OmenSheepEgg();
+            location.addItem(omenSheepEgg);
+            return actor + " laid an Omen Sheep egg.";
+        }
+        return actor + " is not ready to lay an egg yet.";
+    }
+
 }
 
