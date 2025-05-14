@@ -80,7 +80,7 @@ public class Application {
 
         //Create GoldenBeetle information
         GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25);
-        gameMap.addActor(goldenBeetle, gameMap.at(10, 1));
+        gameMap.addActor(goldenBeetle, gameMap.at(20, 10));
 
         //Create Sellen information.
         Sellen sellen = new Sellen("Sellen", 's', 150);
