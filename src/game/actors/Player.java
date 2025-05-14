@@ -54,6 +54,7 @@ public class Player extends Actor {
      * current stamina, and maximum stamina.
      *
      * @return A string describing the player's current state
+     *  * @author Derun Yang
      */
     @Override
     public String toString(){
@@ -75,13 +76,12 @@ public class Player extends Actor {
      * @param map        the map containing the Actor
      * @param display    the I/O object to which messages may be written
      * @return the action to be performed
+     * @author Najah Zumana
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
 
         display.println(toString());
-
-
 
         // When health points reaches 0 player will be non-conscious, then print died message and exit program
         if (!this.isConscious()) {
@@ -103,24 +103,13 @@ public class Player extends Actor {
         }
         display.println("--------------------------------------");
 
-
-
-
         // Handle multi-turn Actions
         if (lastAction.getNextAction() != null)
             return lastAction.getNextAction();
-
-
-
-
 
         // return/print the console menu
         Menu menu = new Menu(actions);
         return menu.showMenu(this, display);
     }
-
-
-
-
 }
 
