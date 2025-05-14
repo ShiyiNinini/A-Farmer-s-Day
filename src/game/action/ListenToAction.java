@@ -15,7 +15,7 @@ public class ListenToAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         if (target.hasCapability(Ability.SPEAK_ABILITY)) {
-            return ((Speakable)target).getRandomMonologue(actor, map); // Hard code
+            return ((Speakable)target).getRandomMonologue(actor, map);
         }
         return actor + " cannot listen to " + target;
     }

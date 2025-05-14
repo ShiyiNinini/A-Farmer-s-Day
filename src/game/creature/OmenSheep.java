@@ -56,12 +56,12 @@ public class OmenSheep extends NPC implements RecoverAbility {
         return actor + "use talisman to omen sheep";
     }
 
-//    @Override
-//    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-//        if (gameTime.turnTimer(this, map)){
-//            return new DoNothingAction();
-//        }
-//        return super.playTurn(actions, lastAction, map, display);
-//    }
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (gameTime.turnTimer(this, map)){
+            return new DoNothingAction();
+        }
+        return super.playTurn(actions, lastAction, map, display);
+    }
 }
 

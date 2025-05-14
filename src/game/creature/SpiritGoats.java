@@ -30,13 +30,13 @@ public class SpiritGoats extends NPC implements RecoverAbility {
         this.gameTime  = new GameTime(gameTime);
     }
 
-//    @Override
-//    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-//        if (gameTime.turnTimer(this, map)){
-//            return new DoNothingAction();
-//        }
-//        return super.playTurn(actions, lastAction, map, display);
-//    }
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (gameTime.turnTimer(this, map)){
+            return new DoNothingAction();
+        }
+        return super.playTurn(actions, lastAction, map, display);
+    }
 
     /**
      * Implements the recovery ability of the SpiritGoats.
