@@ -84,10 +84,10 @@ public class Sellen extends NPC implements Speakable {
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = super.allowableActions(otherActor, direction, map);
 
-        Broadsword broadsword = new Broadsword();
+        Broadsword broadsword = new Broadsword(Status.MERCHANT_SELLEN);
         actions.add(new PurchaseAction(broadsword, this));
 
-        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword();
+        DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword(Status.MERCHANT_SELLEN);
         actions.add(new PurchaseAction(dragonslayerGreatsword, this));
 
         Katana katana = new Katana();
