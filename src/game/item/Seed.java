@@ -10,21 +10,18 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.PlantAction;
 import game.action.Plantable;
-import game.actors.Status;
 
+/**
+ * An abstract base class for all seed types in the game.
+ * Seeds can be planted to create various types of ground.
+ */
 public class Seed extends Item implements Plantable {
-    private final String name;
-    private final char displayChar;
-    private final boolean portable;
     private final int staminaCost;
     private final int healthCost;
     private final Ground plantType;
 
     public Seed(String name, char displayChar, Ground plantType, int staminaCost, int healthCost) {
         super(name, displayChar, true);
-        this.name = name;
-        this.displayChar = displayChar;
-        this.portable = true;
         this.plantType = plantType;
         this.staminaCost = staminaCost;
         this.healthCost = healthCost;
@@ -47,12 +44,4 @@ public class Seed extends Item implements Plantable {
         actionList.add(new PlantAction(this));
         return actionList;
     }
-
-//    public static Seed createBloodroseSeed() {
-//        return new Seed("Bloodrose Seed", '*', new Bloodrose(), 75, 5);
-//    }
-//
-//    public static Seed createInheritreeSeed() {
-//        return new Seed("Inheritree Seed", '*', new Inheritree(), 25, 0);
-//    }
 }
