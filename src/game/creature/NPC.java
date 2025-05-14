@@ -14,7 +14,7 @@ import game.actors.Status;
  * This class serves as a base for all creatures in the game, providing common functionality
  * such as wandering behavior and time-based actions.
  */
-public abstract class NPC extends Actor implements ProduceAbility {
+public abstract class NPC extends Actor {
     /**
      * Constructor for the Creature class.
      * Initializes a creature with a name, display character, hit points, and game time.
@@ -55,7 +55,6 @@ public abstract class NPC extends Actor implements ProduceAbility {
             actions.add(new ListenToAction(this));
         }
 
-        actions.add(new ProduceAction(this));
         return actions;
     }
 }
