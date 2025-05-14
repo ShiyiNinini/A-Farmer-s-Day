@@ -1,4 +1,4 @@
-package game.item;
+package game.land;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
@@ -7,8 +7,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actors.Status;
-import game.land.LandStatus;
-import game.land.Soil;
+import game.item.Seed;
 
 /**
  * A beneficial ground type that heals actors in adjacent locations and purifies blighted ground.
