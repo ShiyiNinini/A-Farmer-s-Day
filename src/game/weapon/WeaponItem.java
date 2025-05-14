@@ -1,9 +1,13 @@
 package game.weapon;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
+import game.action.AttackAction;
+import game.actors.Status;
 
 import java.util.Random;
 
@@ -55,5 +59,16 @@ public class WeaponItem extends Item implements Weapon {
         target.hurt(Math.round(damage * damageMultiplier));
 
         return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, Location location) {
+        ActionList actions = super.allowableActions(otherActor, location);
+
+        if (location.containsAnActor()){
+            actions.add(new AttackAction(location.getActor(), location.toString(), this));
+        }
+
+        return actions;
     }
 }
