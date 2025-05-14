@@ -1,6 +1,33 @@
-package game;
+package game.item;
 
+import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
+import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.positions.Location;
+import game.HatchConditions;
 
+public class GoldenEgg extends Egg {
+    public GoldenEgg() {
+        super("Golden Egg", '0', true);
+    }
+
+    @Override
+    public void tick(Location currentLocation) {
+        HatchConditions hatchConditions = new HatchConditions(currentLocation);
+        if (hatchConditions.shouldHatch()) {
+            hatchConditions.hatch();
+            currentLocation.removeItem(this);
+        }
+    }
+
+    @Override
+    public String canConsume(Actor actor, Location location) {
+        actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 20);
+        return actor + " consumes Golden Egg, stamina increased by 20.";
+    }
+}
+
+/*
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
@@ -83,3 +110,4 @@ public class GoldenEgg extends Egg implements ConsumeAbility {
         return actor + "don't consumes golden egg";
     }
 }
+*/
