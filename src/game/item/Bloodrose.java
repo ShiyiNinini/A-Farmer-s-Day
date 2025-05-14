@@ -37,4 +37,8 @@ public class Bloodrose extends Ground {
             }
         }
     }
+
+    public static Seed createBloodroseSeed() {
+        return new Seed("Bloodrose Seed", '*', new Bloodrose(), 75, 5);
+    }
 }
