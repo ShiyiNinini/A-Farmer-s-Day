@@ -8,7 +8,8 @@ import game.weapon.Purchasable;
 
 /**
  * An action representing the purchase of a Purchasable item from a merchant.
- * Handles the transaction logic including balance checking, payment processing,
+ * Handles the transaction logic including balance checking, payment processing
+ * @author Shiyi Ni
  */
 public class PurchaseAction extends Action {
     private Purchasable purchasable;

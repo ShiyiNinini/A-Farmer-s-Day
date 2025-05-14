@@ -13,6 +13,7 @@ import game.creature.GoldenBeetle;
  * A powerful greatsword specialized for slaying dragons, which can be purchased from merchants.
  * Implements the Purchasable interface to support in-game transactions.
  * Grants bonus effects upon purchase, depending on the merchant.
+ * @author Shiyi Ni
  */
 public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
     private Status status;
@@ -30,7 +31,7 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
      * Gets the purchase price of the greatsword.
      * - Cheaper when sold by Sellen (1500)
      * - More expensive Kale (1700)
-     * @return The price in gold
+     * @return The price
      */
     @Override
     public int getPrice() {

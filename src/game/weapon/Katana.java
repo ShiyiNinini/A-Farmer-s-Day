@@ -12,6 +12,7 @@ import game.creature.OmenSheep;
  * A deadly Katana weapon that can be purchased, featuring a unique risk-reward mechanic.
  * Purchasing this weapon harms the buyer initially but grants long-term benefits.
  * Implements Purchasable for merchant transactions.
+ * @author Shiyi Ni
  */
 public class Katana extends WeaponItem implements Purchasable {
     /**
@@ -24,7 +25,7 @@ public class Katana extends WeaponItem implements Purchasable {
     /**
      * Returns the fixed purchase price of the Katana.
      * Can only sell by Sellen
-     * @return 500 gold
+     * @return 500 runes
      */
     @Override
     public int getPrice() {

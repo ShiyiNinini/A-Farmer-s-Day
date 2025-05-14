@@ -9,6 +9,7 @@ import game.actors.Status;
 /**
  * A broadsword weapon that can be purchased from merchants in the game.
  * Extends WeaponItem and implements Purchasable interface to enable buying functionality.
+ * @author Shiyi Ni
  */
 public class Broadsword extends WeaponItem implements Purchasable {
     private Status status;

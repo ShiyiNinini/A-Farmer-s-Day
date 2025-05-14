@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 /**
  * An interface defining the contract for items that can be bought or sold in the game.
  * Classes implementing this interface must provide pricing logic and purchase effects.
+ * @author Shiyi Ni
  */
 public interface Purchasable {
 
