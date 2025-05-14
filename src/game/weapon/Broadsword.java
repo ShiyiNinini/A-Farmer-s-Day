@@ -4,15 +4,14 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actors.Merchant;
-import game.item.WeaponItem;
+import game.actors.Status;
 
 /**
  * A broadsword weapon that can be purchased from merchants in the game.
  * Extends WeaponItem and implements Purchasable interface to enable buying functionality.
  */
 public class Broadsword extends WeaponItem implements Purchasable {
-    private Merchant merchant;
+    private Status status;
 
     /**
      * Constructs a new Broadsword with default properties
@@ -28,7 +27,7 @@ public class Broadsword extends WeaponItem implements Purchasable {
      */
     @Override
     public int getPrice() {
-        return merchant == Merchant.SELLEN ? 100 : 150;
+        return status == Status.MERCHANT_SELLEN ? 100 : 150;
     }
 
     /**
@@ -44,10 +43,10 @@ public class Broadsword extends WeaponItem implements Purchasable {
     public void applyPurchase(Actor buyer, GameMap map, Actor seller) {
         buyer.heal(10);
 
-        if (merchant == Merchant.SELLEN) {
+        if (status == Status.MERCHANT_SELLEN) {
             buyer.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 20);
         }
-        if (merchant == Merchant.KALE) {
+        if (status == Status.MERCHANT_KALE) {
             buyer.modifyAttributeMaximum(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 30);
         }
     }

@@ -6,9 +6,8 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actors.Merchant;
+import game.actors.Status;
 import game.creature.GoldenBeetle;
-import game.item.WeaponItem;
 
 /**
  * A powerful greatsword specialized for slaying dragons, which can be purchased from merchants.
@@ -16,7 +15,7 @@ import game.item.WeaponItem;
  * Grants bonus effects upon purchase, depending on the merchant.
  */
 public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
-    private Merchant merchant;
+    private Status status;
 
     /**
      * Constructor.
@@ -33,7 +32,7 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
      */
     @Override
     public int getPrice() {
-        return merchant == Merchant.SELLEN ? 1500 : 1700;
+        return status == Status.MERCHANT_SELLEN ? 1500 : 1700;
     }
 
     /**
@@ -49,13 +48,13 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
     public void applyPurchase(Actor buyer, GameMap map, Actor seller) {
         buyer.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 15);
 
-        if (merchant == Merchant.SELLEN ) {
+        if (status == Status.MERCHANT_SELLEN ) {
             Location buyerLocation = map.locationOf(buyer);
             if (buyerLocation != null) {
                 spawnGoldenBeetle(buyerLocation);
             }
         }
-        if (merchant == Merchant.KALE) {
+        if (status == Status.MERCHANT_KALE) {
             buyer.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 20);
         }
     }

@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.PurchaseAction;
-import game.creature.NPC;
 import game.weapon.Broadsword;
 import game.weapon.DragonslayerGreatsword;
 import game.weapon.Katana;
@@ -18,7 +17,7 @@ public class Sellen extends NPC implements Speakable{
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
-        this.addCapability(Merchant.SELLEN);
+        this.addCapability(Status.MERCHANT_SELLEN);
     }
 
     private void initializeMonologues() {

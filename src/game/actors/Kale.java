@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.PurchaseAction;
-import game.creature.NPC;
 import game.weapon.Broadsword;
 import game.weapon.DragonslayerGreatsword;
 
@@ -20,7 +19,7 @@ public class Kale extends NPC implements Speakable{
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
-        this.addCapability(Merchant.KALE);
+        this.addCapability(Status.MERCHANT_KALE);
     }
 
     private void initializeMonologues() {

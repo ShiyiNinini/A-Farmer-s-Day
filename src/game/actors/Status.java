@@ -10,5 +10,7 @@ public enum Status {
     FARMER,
     CURSED_ENTITIES,
     GRACE_ENTITIES,
-    FOLLOWABLE
+    FOLLOWABLE,
+    MERCHANT_SELLEN,
+    MERCHANT_KALE
 }
