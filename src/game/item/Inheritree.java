@@ -51,4 +51,23 @@ public class Inheritree extends Ground {
             }
         }
     }
+
+    public static Seed createInheritreeSeed() {
+        return new Seed("Inheritree Seed", '*', new Inheritree(), 25, 0);
+    }
+
+//    private class InheritreeSeed extends Seed {
+//        public InheritreeSeed() {
+//            super("Inheritree Seed", '*');
+//        }
+//
+//        @Override
+//        public void plant(Location location, Actor actor) {
+//            location.setGround(new Inheritree());
+//            actor.modifyAttribute(BaseActorAttributes.STAMINA,
+//                    ActorAttributeOperations.DECREASE, 25);
+//        }
+//    }
+//
+
 }
