@@ -9,5 +9,5 @@ public enum Status {
     HOSTILE_TO_ENEMY,
     FARMER,
     CURSED_ENTITIES,
-    GRACE_INHERITREE
+    GRACE_ENTITIES
 }
