@@ -5,11 +5,12 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.PurchaseAction;
+import game.creature.NPC;
 import game.weapon.Broadsword;
 import game.weapon.DragonslayerGreatsword;
 import game.weapon.Katana;
 
-public class Sellen extends BeAttackedNPC implements Speakable{
+public class Sellen extends NPC implements Speakable{
     private Monologue monologue;
 
     public Sellen(String name, char displayChar, int hitPoints) {
