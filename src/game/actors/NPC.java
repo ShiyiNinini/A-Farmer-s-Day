@@ -7,28 +7,35 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.*;
 
-
 /**
- * An abstract class representing a creature in the game.
- * This class serves as a base for all creatures in the game, providing common functionality
- * such as wandering behavior and time-based actions.
+ * An abstract class representing a Non-Player Character (NPC) in the game.
+ * This class serves as a base for all NPCs in the game, providing common functionality
+ * such as wandering behavior and basic actions.
+ * NPCs can have the following characteristics:
+ * <ul>
+ *   <li>Autonomous movement (implemented through WanderBehaviour)</li>
+ *   <li>Can be attacked by players (if they have HOSTILE_TO_ENEMY capability)</li>
+ *   <li>Can engage in dialogue (if they have SPEAK_ABILITY capability)</li>
+ * </ul>
+ * 
+ * @author Wanyue Li
  */
 public abstract class NPC extends Actor {
     /**
-     * Constructor for the Creature class.
-     * Initializes a creature with a name, display character, hit points, and game time.
+     * Constructor for the NPC class.
+     * Initializes an NPC with basic attributes.
      *
-     * @param name        the name of the Creature
-     * @param displayChar the character that will represent the Creature in the display
-     * @param hitPoints   the Creature's starting hit points
+     * @param name        the name of the NPC
+     * @param displayChar the character that will represent the NPC in the display
+     * @param hitPoints   the NPC's starting hit points
      */
     public NPC(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
     }
 
     /**
-     * Handles the creature's turn in the game.
-     * Implements wandering behavior and checks if the creature's time limit has been reached.
+     * Handles the NPC's turn in the game.
+     * Implements basic wandering behavior.
      *
      * @param actions    collection of possible Actions for this Actor
      * @param lastAction The Action this Actor took last turn
@@ -42,6 +49,19 @@ public abstract class NPC extends Actor {
         return wanderBehaviour.getAction(this, map);
     }
 
+    /**
+     * Defines the actions that other actors can perform on this NPC.
+     * Includes:
+     * <ul>
+     *   <li>Attack action if the other actor has HOSTILE_TO_ENEMY capability</li>
+     *   <li>Dialogue interaction if this NPC has SPEAK_ABILITY capability</li>
+     * </ul>
+     *
+     * @param otherActor the Actor that might perform an action on this NPC
+     * @param direction  the direction of the other Actor relative to this NPC
+     * @param map        the game map
+     * @return list of allowable actions
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actions = new ActionList();
