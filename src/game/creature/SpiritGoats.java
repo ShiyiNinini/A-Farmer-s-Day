@@ -1,10 +1,6 @@
 package game.creature;
 
-import edu.monash.fit2099.engine.actions.Action;
-import edu.monash.fit2099.engine.actions.ActionList;
-import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
@@ -13,6 +9,7 @@ import game.action.Ability;
 import game.action.GameTime;
 import game.action.ProduceAbility;
 import game.action.RecoverAbility;
+import game.actors.NPC;
 import game.actors.Status;
 
 /**

@@ -10,7 +10,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
-import game.item.Inheritree;
+import game.actors.NPC;
+import game.land.Inheritree;
 import game.item.OmenSheepEgg;
 import game.land.LandStatus;
 

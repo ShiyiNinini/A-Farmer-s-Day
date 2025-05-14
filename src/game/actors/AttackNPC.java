@@ -9,7 +9,6 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.action.AttackAction;
-import game.creature.NPC;
 
 public abstract class AttackNPC extends NPC {
     protected Weapon weapon;
