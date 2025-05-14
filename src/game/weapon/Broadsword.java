@@ -15,9 +15,11 @@ public class Broadsword extends WeaponItem implements Purchasable {
 
     /**
      * Constructs a new Broadsword with default properties
+     * @param merchantStatus The status of the merchant selling this weapon
      */
-    public Broadsword() {
+    public Broadsword(Status merchantStatus) {
         super("Broadsword", 'b', 30, "slashes", 50);
+        this.status = merchantStatus;
     }
 
     /**

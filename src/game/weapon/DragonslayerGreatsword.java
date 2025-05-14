@@ -19,9 +19,11 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
 
     /**
      * Constructor.
+     * @param merchantStatus The status of the merchant selling this weapon
      */
-    public DragonslayerGreatsword() {
+    public DragonslayerGreatsword(Status merchantStatus) {
         super("Dragonslayer Greatsword", 'D', 70, "strikes", 75);
+        this.status = merchantStatus;
     }
 
     /**
