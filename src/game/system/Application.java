@@ -76,7 +76,7 @@ public class Application {
 
         //Create spiritGoats information.
         SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
-        gameMap.addActor(spiritGoats, gameMap.at(13, 14));
+        gameMap.addActor(spiritGoats, gameMap.at(24, 14));
 
         //Create GoldenBeetle information
         GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25);
