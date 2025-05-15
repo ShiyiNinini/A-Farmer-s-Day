@@ -72,7 +72,7 @@ public class Application {
 
         //Create omen sheep information.
         OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
-        gameMap.addActor(omenSheep, gameMap.at(13, 13));
+        gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
         //Create spiritGoats information.
         SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
@@ -80,7 +80,7 @@ public class Application {
 
         //Create GoldenBeetle information
         GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25);
-        gameMap.addActor(goldenBeetle, gameMap.at(10, 10));
+        gameMap.addActor(goldenBeetle, gameMap.at(23,14));
 
         //Create Sellen information.
         Sellen sellen = new Sellen("Sellen", 's', 150);
