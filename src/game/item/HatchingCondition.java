@@ -26,7 +26,7 @@ public class HatchingCondition {
         if (eggType.equals("GoldenEgg")) {
             for (Exit exit : currentLocation.getExits()) {
                 Location surrounding = exit.getDestination();
-                if (surrounding.getGround().hasCapability(Status.CURSED_ENTITIES)) {
+                if (surrounding.getGround().hasCapability(Status.CURSED_ENTITIES) && !surrounding.containsAnActor()) {
                     GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25);
                     surrounding.addActor(beetle);
                     currentLocation.removeItem(egg);
