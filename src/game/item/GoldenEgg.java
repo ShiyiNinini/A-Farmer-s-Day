@@ -4,12 +4,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Location;
-import edu.monash.fit2099.engine.positions.Exit;
-import game.creature.GoldenBeetle;
-import game.creature.OmenSheep;
-import game.creature.SpiritGoats;
-import game.actors.Status;
-import game.item.HatchingCondition;
 
 public class GoldenEgg extends Egg {
     public GoldenEgg() {
