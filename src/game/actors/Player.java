@@ -86,7 +86,8 @@ public class Player extends Actor {
         // When health points reaches 0 player will be non-conscious, then print died message and exit program
         if (!this.isConscious()) {
             display.println(FancyMessage.YOU_DIED);
-            return new DoNothingAction();
+            map.removeActor(this);
+            System.exit(0);
         }
 
         display.println("Inventory: ");
