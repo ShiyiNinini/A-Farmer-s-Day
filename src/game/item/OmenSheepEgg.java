@@ -15,8 +15,9 @@ public class OmenSheepEgg extends Egg {
     public String canConsume(Actor actor, Location location) {
         if (ifConsume(actor, location)){
             actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 10);
+            actor.removeItemFromInventory(this);
             return actor + " consume omen sheep egg, so Max HP add 20";
         }
-        return actor + " don't consumes omen sheep egg";
+        return actor + " cannot consume Golden Egg";
     }
 }

@@ -15,8 +15,9 @@ public class GoldenEgg extends Egg {
     public String canConsume(Actor actor, Location location) {
         if(ifConsume(actor, location)){
             actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 20);
+            actor.removeItemFromInventory(this);
             return actor + " consumes Golden Egg, stamina increased by 20.";
         }
-        return actor + " don't consumes golden egg";
+        return actor + " cannot consume Golden Egg";
     }
 }
