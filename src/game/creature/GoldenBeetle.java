@@ -50,9 +50,8 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         Location currentLocation = map.locationOf(this);
 
-        if (this.offSpring(this, currentLocation)) {
-            this.canProduction(this, currentLocation);
-            return new DoNothingAction();
+        if (this.offSpring(this, currentLocation)){
+            return new ProduceAction(this);
         }
 
         if (isFollowing && followTarget != null && map.contains(followTarget)) {
@@ -94,13 +93,10 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
 
     @Override
     public String canConsume(Actor actor, Location location) {
-        if(this.ifConsume(actor, location)){
-            actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 15);
-            actor.addBalance(1000);
-            location.map().removeActor(this);
-            return actor + " consume golden beetle, so stamina increase 20";
-        }
-        return actor + "don't consumes omen golden beetle";
+        actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 15);
+        actor.addBalance(1000);
+        location.map().removeActor(this);
+        return actor + " consume golden beetle, so stamina increase 20";
     }
 
     @Override
