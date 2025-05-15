@@ -10,12 +10,10 @@ import game.creature.OmenSheep;
 public class HatchingCondition {
     private int turnCount = 0;
     private int hatchAfterTurns = -1;
-//    private Status requiredGroundType;
     private EggType eggType;
 
 
     public HatchingCondition(int hatchAfterTurns, EggType eggType) {
-//        this.requiredGroundType = requiredGroundType;
         this.hatchAfterTurns = hatchAfterTurns;
         this.eggType = eggType;
     }
@@ -26,7 +24,6 @@ public class HatchingCondition {
             return;
         }
 
-        // Check surrounding locations for the required ground type
         for (Exit exit : currentLocation.getExits()) {
             Location surrounding = exit.getDestination();
 
@@ -51,7 +48,6 @@ public class HatchingCondition {
             }
         }
 
-        // If no suitable location found, handle timed hatching for OmenSheep egg
         if (eggType == EggType.OMEN_SHEEP && hatchAfterTurns > 0) {
             turnCount++;
             if (turnCount >= hatchAfterTurns && !currentLocation.containsAnActor()) {
