@@ -1,15 +1,23 @@
 package game.action;
 
-
-import edu.monash.fit2099.engine.actions.Action;
-import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
+import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import edu.monash.fit2099.engine.actions.MoveActorAction;
+import edu.monash.fit2099.engine.actors.Behaviour;
 
-
+/**
+ * A class that figures out a MoveAction that will move the actor one step
+ * closer to a target Actor.
+ * @see edu.monash.fit2099.demo.mars.Application
+ *
+ * Created by:
+ * @author Riordan D. Alfredo
+ * Modified by:
+ *
+ */
 public class FollowBehaviour implements Behaviour {
 
     private final Actor target;
@@ -37,7 +45,6 @@ public class FollowBehaviour implements Behaviour {
             if (destination.canActorEnter(actor)) {
                 int newDistance = distance(destination, there);
                 if (newDistance < currentDistance) {
-                    System.out.println(actor + " has started following" + target);
                     return new MoveActorAction(destination, exit.getName());
                 }
             }

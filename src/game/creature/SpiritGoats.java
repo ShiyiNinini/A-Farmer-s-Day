@@ -1,14 +1,15 @@
 package game.creature;
 
+import edu.monash.fit2099.engine.actions.Action;
+import edu.monash.fit2099.engine.actions.ActionList;
+import edu.monash.fit2099.engine.actions.DoNothingAction;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.action.Ability;
-import game.action.GameTime;
-import game.action.ProduceAbility;
-import game.action.RecoverAbility;
+import game.action.*;
 import game.actors.NPC;
 import game.actors.Status;
 
@@ -72,5 +73,19 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
     public String recover(Actor actor, GameMap map) {
         gameTime.resetGameTime(-1);
         return actor + "use talisman to omen sheep";
+    }
+
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        Location currentLocation = map.locationOf(this);
+        this.canProduction(this, currentLocation);
+        return super.playTurn(actions, lastAction, map, display);
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actionList = super.allowableActions(otherActor, direction, map);
+        actionList.add(new ProduceAction(this));
+        return actionList;
     }
 }

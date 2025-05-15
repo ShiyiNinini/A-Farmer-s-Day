@@ -63,6 +63,8 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
         if (gameTime.turnTimer(this, map)){
             return new DoNothingAction();
         }
+        Location currentLocation = map.locationOf(this);
+        this.canProduction(this, currentLocation);
         return super.playTurn(actions, lastAction, map, display);
     }
 
@@ -87,5 +89,11 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
         return actor + " is not ready to lay an egg yet.";
     }
 
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actionList = super.allowableActions(otherActor, direction, map);
+        actionList.add(new ProduceAction(this));
+        return actionList;
+    }
 }
 
