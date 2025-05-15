@@ -34,9 +34,9 @@ public class Egg extends Item implements ConsumeAbility {
 
     @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
-        ActionList actions = new ActionList();
+        ActionList actions = super.allowableActions(owner, map);
         actions.add(new ConsumeAction(this));
-        return super.allowableActions(owner, map);
+        return actions;
     }
 
     @Override
