@@ -77,6 +77,9 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
 
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (gameTime.turnTimer(this, map)){
+            return new DoNothingAction();
+        }
         Location currentLocation = map.locationOf(this);
         this.canProduction(this, currentLocation);
         return super.playTurn(actions, lastAction, map, display);
