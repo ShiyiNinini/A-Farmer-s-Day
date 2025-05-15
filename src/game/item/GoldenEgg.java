@@ -9,7 +9,7 @@ import game.creature.GoldenBeetle;
 import game.creature.OmenSheep;
 import game.creature.SpiritGoats;
 import game.actors.Status;
-import game.actors.HatchingCondition;
+import game.item.HatchingCondition;
 
 public class GoldenEgg extends Egg {
     public GoldenEgg() {

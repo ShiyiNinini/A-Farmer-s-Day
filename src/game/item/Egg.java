@@ -28,6 +28,11 @@ public class Egg extends Item implements ConsumeAbility {
     }
 
     @Override
+    public String canConsume(Actor actor, Location location) {
+        return actor + "consume finished!";
+    }
+
+    @Override
     public ActionList allowableActions(Actor owner, GameMap map) {
         ActionList actions = new ActionList();
         actions.add(new ConsumeAction(this));
