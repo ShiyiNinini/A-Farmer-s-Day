@@ -12,6 +12,7 @@ import edu.monash.fit2099.engine.positions.Location;
 import game.action.*;
 import game.actors.NPC;
 import game.actors.Status;
+import game.land.LandStatus;
 
 /**
  * A special creature in the game that has the ability to extend its existence time.
@@ -50,7 +51,7 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
         if (this.offSpring(actor, location)){
             for (Exit exit: location.getExits()){
                 Location nextLocation = exit.getDestination();
-                if(!nextLocation.containsAnActor()){
+                if(!nextLocation.containsAnActor() && !nextLocation.getGround().hasCapability(LandStatus.WALL)){
                     SpiritGoats newGoats = new SpiritGoats("Spirit Goat", 'y', 50, 10);
                     nextLocation.addActor(newGoats);
                     return actor + " produced a new Spirit Goat.";
