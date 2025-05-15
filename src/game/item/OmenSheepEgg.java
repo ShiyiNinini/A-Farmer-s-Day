@@ -4,10 +4,11 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Status;
 
 public class OmenSheepEgg extends Egg {
     public OmenSheepEgg() {
-        super("Omen Sheep Egg", '0', true, new HatchingCondition("OmenSheepEgg", 3));
+        super("Omen Sheep Egg", '0', true, new HatchingCondition(3, EggType.OMEN_SHEEP));
     }
 
     @Override

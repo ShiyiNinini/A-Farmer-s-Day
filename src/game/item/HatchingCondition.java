@@ -10,11 +10,14 @@ import game.creature.OmenSheep;
 public class HatchingCondition {
     private int turnCount = 0;
     private int hatchAfterTurns = -1;
-    private String eggType;
+//    private Status requiredGroundType;
+    private EggType eggType;
 
-    public HatchingCondition(String eggType, int hatchAfterTurns) {
-        this.eggType = eggType;
+
+    public HatchingCondition(int hatchAfterTurns, EggType eggType) {
+//        this.requiredGroundType = requiredGroundType;
         this.hatchAfterTurns = hatchAfterTurns;
+        this.eggType = eggType;
     }
 
     public void tick(Location currentLocation, Egg egg) {
@@ -23,24 +26,38 @@ public class HatchingCondition {
             return;
         }
 
-        if (eggType.equals("GoldenEgg")) {
-            for (Exit exit : currentLocation.getExits()) {
-                Location surrounding = exit.getDestination();
-                if (surrounding.getGround().hasCapability(Status.CURSED_ENTITIES) && !surrounding.containsAnActor()) {
-                    GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25);
-                    surrounding.addActor(beetle);
-                    currentLocation.removeItem(egg);
-                    return;
-                }
+        // Check surrounding locations for the required ground type
+        for (Exit exit : currentLocation.getExits()) {
+            Location surrounding = exit.getDestination();
+
+            switch (eggType) {
+                case GOLDEN_BEETLE:
+                    if (surrounding.getGround().hasCapability(Status.CURSED_ENTITIES) && !surrounding.containsAnActor()) {
+                        GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25);
+                        surrounding.addActor(beetle);
+                        currentLocation.removeItem(egg);
+                        return;
+                    }
+                    break;
+
+                case OMEN_SHEEP:
+                    if (surrounding.getGround().hasCapability(Status.GRACE_ENTITIES) && !surrounding.containsAnActor()) {
+                        OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
+                        surrounding.addActor(sheep);
+                        currentLocation.removeItem(egg);
+                        return;
+                    }
+                    break;
             }
-        } else if (eggType.equals("OmenSheepEgg")) {
-            if (!currentLocation.containsAnActor()) {
-                turnCount++;
-                if (turnCount >= hatchAfterTurns) {
-                    OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
-                    currentLocation.addActor(sheep);
-                    currentLocation.removeItem(egg);
-                }
+        }
+
+        // If no suitable location found, handle timed hatching for OmenSheep egg
+        if (eggType == EggType.OMEN_SHEEP && hatchAfterTurns > 0) {
+            turnCount++;
+            if (turnCount >= hatchAfterTurns && !currentLocation.containsAnActor()) {
+                OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
+                currentLocation.addActor(sheep);
+                currentLocation.removeItem(egg);
             }
         }
     }

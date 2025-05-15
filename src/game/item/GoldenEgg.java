@@ -4,10 +4,11 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Status;
 
 public class GoldenEgg extends Egg {
     public GoldenEgg() {
-        super("Golden Egg", '0', true, new HatchingCondition("GoldenEgg", -1));
+        super("Golden Egg", '0', true, new HatchingCondition(-1, EggType.GOLDEN_BEETLE));
     }
 
     @Override
