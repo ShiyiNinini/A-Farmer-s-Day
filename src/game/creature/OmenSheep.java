@@ -88,5 +88,14 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
         return actor + " laid an Omen Sheep egg.";
     }
 
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        if(otherActor.hasCapability(Ability.RECOVER_ABILITY)){
+            ActionList actions = new ActionList();
+            actions.add(new RecoverAction(this));
+            return actions;
+        }
+        return super.allowableActions(otherActor, direction, map);
+    }
 }
 

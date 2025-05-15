@@ -12,17 +12,14 @@ import edu.monash.fit2099.engine.positions.Location;
 public class RecoverAction extends Action {
 
     private RecoverAbility target;
-    private Location direction;
 
     /**
      * Constructor for RecoverAction.
      *
      * @param target the entity with recovery ability that will be used
-     * @param direction the location where the recovery action will take place
      */
-    public RecoverAction(RecoverAbility target, Location direction) {
+    public RecoverAction(RecoverAbility target) {
         this.target = target;
-        this.direction = direction;
     }
 
     /**

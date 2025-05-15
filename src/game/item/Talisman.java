@@ -25,6 +25,11 @@ public class Talisman extends Item{
         super("Talisman", 'o', true);
     }
 
+    @Override
+    public void tick(Location currentLocation, Actor actor) {
+        actor.addCapability(Ability.RECOVER_ABILITY);
+    }
+
     /**
      * Returns a list of actions that can be performed with this talisman.
      * Adds recovery actions for any recoverable entities in the current location or adjacent locations.
@@ -33,25 +38,27 @@ public class Talisman extends Item{
      * @param map the game map
      * @return a list of actions that can be performed
      */
-    @Override
-    public ActionList allowableActions(Actor owner, GameMap map) {
-        ActionList actions = new ActionList();
-        Location location = map.locationOf(owner);
+//    @Override
+//    public ActionList allowableActions(Actor owner, GameMap map) {
+//
+//        ActionList actions = new ActionList();
+//        actions.add();
+//        Location location = map.locationOf(owner);
+//
+//        if (location.getGround().hasCapability(Ability.RECOVER_ABILITY)) {
+//            RecoverAbility recoverAbility = (RecoverAbility) location.getGround();
+//            actions.add(new RecoverAction(recoverAbility, location));
+//        }
+//
+//        for (Exit exit : location.getExits()) {
+//            Location nextLocation = exit.getDestination();
+//            if (nextLocation.containsAnActor() && nextLocation.getActor().hasCapability(Ability.RECOVER_ABILITY)) {
+//                RecoverAbility recoverAbility = (RecoverAbility) nextLocation.getActor();
+//                actions.add(new RecoverAction(recoverAbility, nextLocation));
+//            }
+//        }
+//
+//        return actions;
 
-        if (location.getGround().hasCapability(Ability.RECOVER_ABILITY)) {
-            RecoverAbility recoverAbility = (RecoverAbility) location.getGround();
-            actions.add(new RecoverAction(recoverAbility, location));
-        }
-
-        for (Exit exit : location.getExits()) {
-            Location nextLocation = exit.getDestination();
-            if (nextLocation.containsAnActor() && nextLocation.getActor().hasCapability(Ability.RECOVER_ABILITY)) {
-                RecoverAbility recoverAbility = (RecoverAbility) nextLocation.getActor();
-                actions.add(new RecoverAction(recoverAbility, nextLocation));
-            }
-        }
-
-        return actions;
-    }
 }
 
