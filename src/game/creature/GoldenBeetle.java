@@ -44,8 +44,6 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
         GoldenEgg goldenEgg = new GoldenEgg();
         location.addItem(goldenEgg);
         return actor + " laid an golden beetle egg.";
-//        }
-//        return actor + " is not ready to lay an egg yet.";
     }
 
     @Override
@@ -98,7 +96,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
     public String canConsume(Actor actor, Location location) {
         if(this.ifConsume(actor, location)){
             actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 15);
-            actor.addBalance(100);
+            actor.addBalance(1000);
             return actor + " consume golden beetle, so stamina increase 20";
         }
         return actor + "don't consumes omen golden beetle";
