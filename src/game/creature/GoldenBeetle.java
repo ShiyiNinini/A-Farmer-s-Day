@@ -97,6 +97,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
         if(this.ifConsume(actor, location)){
             actor.modifyAttribute(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 15);
             actor.addBalance(1000);
+            location.map().removeActor(this);
             return actor + " consume golden beetle, so stamina increase 20";
         }
         return actor + "don't consumes omen golden beetle";
