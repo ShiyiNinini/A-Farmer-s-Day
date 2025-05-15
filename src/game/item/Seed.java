@@ -35,6 +35,9 @@ public class Seed extends Item implements Plantable {
         if (healthCost > 0) {
             actor.hurt(healthCost);
         }
+
+        actor.removeItemFromInventory(this);
+
         actor.modifyAttribute(BaseActorAttributes.STAMINA,
                 ActorAttributeOperations.DECREASE, staminaCost);
     }
@@ -50,4 +53,6 @@ public class Seed extends Item implements Plantable {
         }
         return actionList;
     }
+
+
 }
