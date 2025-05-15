@@ -40,25 +40,23 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
 
     @Override
     public String canProduction(Actor actor, Location location) {
-        if(this.offSpring(actor, location)){
-            GoldenEgg goldenEgg = new GoldenEgg();
-            location.addItem(goldenEgg);
-            return actor + " laid an golden beetle egg.";
-        }
-        return actor + " is not ready to lay an egg yet.";
+
+        GoldenEgg goldenEgg = new GoldenEgg();
+        location.addItem(goldenEgg);
+        return actor + " laid an golden beetle egg.";
+//        }
+//        return actor + " is not ready to lay an egg yet.";
     }
 
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         Location currentLocation = map.locationOf(this);
 
-        // First check if we can produce an egg
         if (this.offSpring(this, currentLocation)) {
             this.canProduction(this, currentLocation);
             return new DoNothingAction();
         }
 
-        // If we're already following someone, continue following
         if (isFollowing && followTarget != null && map.contains(followTarget)) {
             FollowBehaviour followBehaviour = new FollowBehaviour(followTarget);
             Action followAction = followBehaviour.getAction(this, map);
@@ -67,12 +65,10 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
             }
         }
 
-        // Check surrounding exits for followable actors
         for (Exit exit : currentLocation.getExits()) {
             Location destination = exit.getDestination();
             if (map.isAnActorAt(destination)) {
                 Actor actor = map.getActorAt(destination);
-                // Check if the actor is a Farmer
                 if (actor.hasCapability(Status.FOLLOWABLE)) {
                     followTarget = actor;
                     isFollowing = true;
@@ -85,7 +81,6 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
             }
         }
 
-        // If no followable actor found and not following, do default action
         return super.playTurn(actions, lastAction, map, display);
     }
 
