@@ -26,6 +26,7 @@ import game.item.GoldenEgg;
  * </ul>
  *
  * Implements {@link ProduceAbility} and {@link ConsumeAbility}.
+ * @author Najah Tasfia Zumana
  */
 public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility {
     /**

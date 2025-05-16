@@ -22,6 +22,7 @@ public class GoldenEgg extends Egg {
      *     <li>Portable: true</li>
      *     <li>Hatching condition: Never hatches automatically but can hatch under special conditions into a {@link game.creature.GoldenBeetle}.</li>
      * </ul>
+     * @author Najah Tasfia Zumana
      */
     public GoldenEgg() {
         super("Golden Egg", '0', true, new HatchingCondition(-1, EggType.GOLDEN_BEETLE));
