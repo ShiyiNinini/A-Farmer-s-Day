@@ -1,9 +1,11 @@
 package game.actors;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
+import game.action.ListenToAction;
 import game.weapon.BareFist;
 
 /**
@@ -79,5 +81,14 @@ public class Guts extends AttackNPC implements Speakable {
     protected boolean canAttack(Actor target) {
         return target != this &&
                 target.getAttribute(BaseActorAttributes.HEALTH) > 50;
+    }
+
+    @Override
+    public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
+        ActionList actions = super.allowableActions(otherActor, direction, map);
+        if (this.hasCapability(Ability.SPEAK_ABILITY)) {
+            actions.add(new ListenToAction(this));
+        }
+        return actions;
     }
 }

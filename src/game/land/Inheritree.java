@@ -39,9 +39,11 @@ public class Inheritree extends Ground {
 
             if (adjacentLocation.containsAnActor()){
                 Actor actor = adjacentLocation.getActor();
-                actor.heal(5);
-                if (actor.hasAttribute(BaseActorAttributes.STAMINA)){
-                    actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 5);
+                if (actor.getAttribute(BaseActorAttributes.HEALTH) > 0){
+                    actor.heal(5);
+                    if (actor.hasAttribute(BaseActorAttributes.STAMINA)){
+                        actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 5);
+                    }
                 }
             }
 

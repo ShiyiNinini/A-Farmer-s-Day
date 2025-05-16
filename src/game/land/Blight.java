@@ -1,5 +1,6 @@
 package game.land;
 
+import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
@@ -8,6 +9,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.action.Ability;
 import game.action.RecoverAbility;
+import game.action.RecoverAction;
 import game.actors.Status;
 
 /**
@@ -43,4 +45,13 @@ public class Blight extends Ground implements RecoverAbility {
         return actor + " used Talisman to cure the blight and turn it into soil";
     }
 
+    @Override
+    public ActionList allowableActions(Actor actor, Location location, String direction) {
+        if(actor.hasCapability(Ability.RECOVER_ABILITY) && location.containsAnActor() && location.getActor() == actor){
+            ActionList actions = new ActionList();
+            actions.add(new RecoverAction(this));
+            return actions;
+        }
+        return super.allowableActions(actor, location, direction);
+    }
 }

@@ -63,8 +63,10 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
         if (gameTime.turnTimer(this, map)){
             return new DoNothingAction();
         }
-        Location currentLocation = map.locationOf(this);
-        this.canProduction(this, currentLocation);
+
+        if (this.offSpring(this, map.locationOf(this))) {
+            return new ProduceAction(this);
+        }
         return super.playTurn(actions, lastAction, map, display);
     }
 
@@ -81,19 +83,19 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
 
     @Override
     public String canProduction(Actor actor, Location location) {
-        if(this.offSpring(actor, location)){
-            OmenSheepEgg omenSheepEgg = new OmenSheepEgg();
-            location.addItem(omenSheepEgg);
-            return actor + " laid an Omen Sheep egg.";
-        }
-        return actor + " is not ready to lay an egg yet.";
+        OmenSheepEgg omenSheepEgg = new OmenSheepEgg();
+        location.addItem(omenSheepEgg);
+        return actor + " laid an Omen Sheep egg.";
     }
 
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actionList = super.allowableActions(otherActor, direction, map);
-        actionList.add(new ProduceAction(this));
-        return actionList;
+        if(otherActor.hasCapability(Ability.RECOVER_ABILITY)){
+            ActionList actions = new ActionList();
+            actions.add(new RecoverAction(this));
+            return actions;
+        }
+        return super.allowableActions(otherActor, direction, map);
     }
 }
 

@@ -70,9 +70,9 @@ public abstract class NPC extends Actor {
             actions.add(new AttackAction(this, direction));
         }
 
-        if (this.hasCapability(Ability.SPEAK_ABILITY)) {
-            actions.add(new ListenToAction(this));
-        }
+//        if (this.hasCapability(Ability.SPEAK_ABILITY)) {
+//            actions.add(new ListenToAction(this));
+//        }
 
         return actions;
     }

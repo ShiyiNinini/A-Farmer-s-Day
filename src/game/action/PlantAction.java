@@ -19,8 +19,8 @@ public class PlantAction extends Action {
      *
      * @param seed the seed item to be planted
      */
-    public PlantAction(Item seed) {
-        this.seed = (Plantable) seed;
+    public PlantAction(Plantable seed) {
+        this.seed = seed;
     }
 
     /**
@@ -37,7 +37,7 @@ public class PlantAction extends Action {
         if (!(location.getGround().hasCapability(LandStatus.SOIL))) {
             return actor + " cannot plant here. Seeds can only be planted on soil.";
         }
-        actor.removeItemFromInventory((Item) seed);
+//        actor.removeItemFromInventory(this);
         seed.plant(location, actor);
         return actor + " planted " + seed;
     }
