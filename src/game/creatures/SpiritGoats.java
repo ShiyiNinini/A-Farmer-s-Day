@@ -31,6 +31,7 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
     public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime) {
         super(name, displayChar, hitPoints);
         this.addCapability(Ability.RECOVER_ABILITY);
+        this.behaviours.add(new WanderBehaviour());
         this.gameTime  = new GameTime(gameTime);
     }
 

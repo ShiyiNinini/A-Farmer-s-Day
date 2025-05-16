@@ -1,4 +1,4 @@
-package game.creatures;
+package game.creature;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
@@ -6,14 +6,14 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actions.*;
+import game.action.*;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 
 import game.actors.NPC;
 import game.actors.Status;
-import game.items.GoldenEgg;
+import game.item.GoldenEgg;
 
 /**
  * A special type of NPC called GoldenBeetle that can both produce items and be consumed by actors.
@@ -24,8 +24,9 @@ import game.items.GoldenEgg;
  *     <li>Follow actors with the FOLLOWABLE status</li>
  *     <li>Be consumed by FARMER actors, granting health and money</li>
  * </ul>
+ *
  * Implements {@link ProduceAbility} and {@link ConsumeAbility}.
- * @author Najah Tasfia Zumana
+ * @author Najah Zumana
  */
 public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility {
     /**
@@ -54,10 +55,10 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      * @param name        the name of the GoldenBeetle
      * @param displayChar the character to display on the map
      * @param hitPoints   the starting hit points of the beetle
+     * @author Najah Zumana
      */
     public GoldenBeetle(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
-        this.addCapability(Status.HOSTILE_TO_ENEMY);
     }
 
     /**
@@ -66,6 +67,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      * @param actor    the actor performing the check
      * @param location the location of the actor
      * @return true if the beetle can produce an egg this turn
+     * @author Najah Zumana
      */
     @Override
     public boolean offSpring(Actor actor, Location location) {
@@ -83,6 +85,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      * @param actor    the actor performing the action
      * @param location the location to add the egg
      * @return description of the action
+     * @author Najah Zumana
      */
     @Override
     public String canProduction(Actor actor, Location location) {
