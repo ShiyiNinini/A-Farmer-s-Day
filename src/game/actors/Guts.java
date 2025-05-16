@@ -6,7 +6,6 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.ListenToAction;
-import game.action.WanderBehaviour;
 import game.weapon.BareFist;
 
 /**
@@ -40,7 +39,6 @@ public class Guts extends AttackNPC implements Speakable {
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
-        this.behaviours.add(new WanderBehaviour());
         this.weapon = new BareFist();
     }
 

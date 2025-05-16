@@ -1,18 +1,11 @@
 package game.actors;
 
-import edu.monash.fit2099.demo.huntsman.AttackAction;
-import edu.monash.fit2099.demo.huntsman.WanderBehaviour;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
-import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.Ability;
-import game.action.ListenToAction;
-
-import java.util.ArrayList;
-import java.util.List;
+import game.action.*;
 
 /**
  * An abstract class representing a Non-Player Character (NPC) in the game.
@@ -28,7 +21,6 @@ import java.util.List;
  * @author Wanyue Li
  */
 public abstract class NPC extends Actor {
-    protected List<Behaviour> behaviours = new ArrayList<>();
     /**
      * Constructor for the NPC class.
      * Initializes an NPC with basic attributes.
@@ -53,12 +45,8 @@ public abstract class NPC extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        for (Behaviour behaviour : behaviours) {
-            Action action = behaviour.getAction(this, map);
-            if (action != null)
-                return action;
-        }
-        return playTurn(actions, lastAction, map, display);
+        WanderBehaviour wanderBehaviour = new WanderBehaviour();
+        return wanderBehaviour.getAction(this, map);
     }
 
     /**
@@ -76,7 +64,7 @@ public abstract class NPC extends Actor {
      */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
-        ActionList actions = super.allowableActions(otherActor, direction, map);
+        ActionList actions = new ActionList();
 
         if (otherActor.hasCapability(Status.HOSTILE_TO_ENEMY)) {
             actions.add(new AttackAction(this, direction));
