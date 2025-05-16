@@ -55,6 +55,8 @@ public class Katana extends WeaponItem implements Purchasable {
                 spawnOmenSheep(sellerLocation);
             }
         }
+
+        buyer.addItemToInventory(this);
     }
 
     /**
