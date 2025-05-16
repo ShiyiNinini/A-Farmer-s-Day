@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.positions.Location;
 /**
  * An interface that represents items that can be planted in the game.
  * Classes implementing this interface can be planted at specific locations by actors.
+ *
+ * @author Yang Derun
  */
 public interface Plantable {
 

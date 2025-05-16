@@ -8,6 +8,8 @@ import edu.monash.fit2099.engine.positions.Location;
 /**
  * An action that allows an actor to use a recovery ability on a target.
  * This action represents the use of a Talisman for recovery purposes.
+ *
+ * @author Yang Derun
  */
 public class RecoverAction extends Action {
 
