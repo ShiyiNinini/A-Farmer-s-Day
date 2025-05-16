@@ -7,9 +7,9 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.action.Ability;
-import game.action.RecoverAbility;
-import game.action.RecoverAction;
+import game.actions.Ability;
+import game.actions.RecoverAbility;
+import game.actions.RecoverAction;
 import game.actors.Status;
 
 /**
