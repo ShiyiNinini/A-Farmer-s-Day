@@ -8,7 +8,12 @@ package game.item;
  *     <li>{@link #GOLDEN_BEETLE}: Hatches into a {@code GoldenBeetle} when near cursed grounds and no actor is present.</li>
  *     <li>{@link #OMEN_SHEEP}: Hatches into an {@code OmenSheep} when near grace grounds, or after a certain number of turns if conditions are not met.</li>
  * </ul>
+ * Created by:
+ * @author Najah Zumana
+ * Modified by:
+ * @author Yang Derun
  */
+
 
 public enum EggType {
     /**

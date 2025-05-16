@@ -12,6 +12,8 @@ import edu.monash.fit2099.engine.positions.Location;
  * When consumed by an actor, the actor's maximum health is increased by 10.
  * The egg is also removed from the actor's inventory after consumption.
  * </p>
+ *
+ * @author Yang Derun
  */
 public class OmenSheepEgg extends Egg {
     /**

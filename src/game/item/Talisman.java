@@ -8,7 +8,10 @@ import game.action.Ability;
 
 /**
  * A class representing a Talisman that an actor can pick up and drop
+ * Created by:
  * @author Adrian Kristanto
+ * Modify by:
+ * @author Yang Derun
  */
 public class Talisman extends Item{
 

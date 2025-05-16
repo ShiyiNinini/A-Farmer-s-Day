@@ -15,6 +15,7 @@ import game.land.LandStatus;
 /**
  * An abstract base class for all seed types in the game.
  * Seeds can be planted to create various types of ground.
+ * @author Yang Derun
  */
 public class Seed extends Item implements Plantable {
     private final int staminaCost;

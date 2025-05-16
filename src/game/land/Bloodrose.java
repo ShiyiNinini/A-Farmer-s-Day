@@ -8,7 +8,13 @@ import game.item.Seed;
 
 /**
  * A dangerous ground type that damages actors in adjacent locations.
- * Each turn, it deals damage to any actor standing next to it.
+ * Each turn, it deals 10 damage points to any actor standing next to it.
+ * Bloodrose can be planted using its seed.
+ *
+ * Created by:
+ * @author Yang Derun
+ * Modify by:
+ * @author Li Wanyue
  */
 public class Bloodrose extends Ground {
 
@@ -24,11 +30,10 @@ public class Bloodrose extends Ground {
      * Performs the Bloodrose's effect each turn.
      * Damages any actor in adjacent locations by 10 hit points.
      *
-     * @param location the location of this Bloodrose
+     * @param location The location of this Bloodrose
      */
     @Override
     public void tick(Location location) {
-
         for (Exit exit : location.getExits()) {
             Location adjacentLocation = exit.getDestination();
 
@@ -39,6 +44,12 @@ public class Bloodrose extends Ground {
         }
     }
 
+    /**
+     * Creates a new Bloodrose seed.
+     * The seed can be used to plant a new Bloodrose.
+     *
+     * @return A new Seed object representing a Bloodrose seed
+     */
     public static Seed createBloodroseSeed() {
         return new Seed("Bloodrose Seed", '*', new Bloodrose(), 75, 5);
     }

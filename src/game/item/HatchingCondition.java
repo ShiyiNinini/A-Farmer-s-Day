@@ -17,6 +17,11 @@ import game.creature.OmenSheep;
  * </ul>
  * If the egg is picked up by  Actor Farmer {@code FARMER} , hatching will be prevented for that tick.
  * </p>
+ *
+ * Created by:
+ * @author Najah Zumana
+ * Modified by:
+ * @author Yang Derun
  */
 
 public class HatchingCondition {
