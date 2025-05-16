@@ -79,7 +79,7 @@ public class Sellen extends NPC implements Speakable {
      * @param direction The direction of interaction
      * @param map The current game map
      * @return ActionList containing available purchase options
-     * @author Shiyi Ni
+     * @author Shiyi Ni, Wanyue Li
      */
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
