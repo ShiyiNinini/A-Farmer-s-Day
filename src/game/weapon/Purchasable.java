@@ -1,6 +1,7 @@
 package game.weapon;
 
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 /**
@@ -25,4 +26,13 @@ public interface Purchasable {
      * @param seller The merchant selling the item
      */
     void applyPurchase(Actor buyer, GameMap map, Actor seller);
+
+    /**
+     * Returns the actual item instance that will be added to the buyer's inventory.
+     * This method provides a way to access the purchasable object in its Item form,
+     * allowing PurchaseAction to handle inventory management without hardcoding.
+     *
+     * @return The Item instance that represents this purchasable object
+     */
+    Item getPurchased();
 }
