@@ -60,6 +60,8 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
         if (status == Status.MERCHANT_KALE) {
             buyer.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 20);
         }
+
+        buyer.addItemToInventory(this);
     }
 
     /**
