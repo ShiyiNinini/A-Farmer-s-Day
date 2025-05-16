@@ -52,8 +52,12 @@ public abstract class NPC extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        WanderBehaviour wanderBehaviour = new WanderBehaviour();
-        return wanderBehaviour.getAction(this, map);
+        for (Behaviour behaviour : behaviours) {
+            Action action = behaviour.getAction(this, map);
+            if (action != null)
+                return action;
+        }
+        return playTurn(actions, lastAction, map, display);
     }
 
     /**
