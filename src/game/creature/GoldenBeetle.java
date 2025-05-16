@@ -59,6 +59,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      */
     public GoldenBeetle(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
+        this.behaviours.add(new WanderBehaviour());
     }
 
     /**

@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
 import game.action.ListenToAction;
 import game.action.PurchaseAction;
+import game.action.WanderBehaviour;
 import game.weapon.Broadsword;
 import game.weapon.DragonslayerGreatsword;
 
@@ -41,6 +42,7 @@ public class Kale extends NPC implements Speakable {
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
         this.addCapability(Status.MERCHANT_KALE);
+        this.behaviours.add(new WanderBehaviour());
     }
 
     /**
