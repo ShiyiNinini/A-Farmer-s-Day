@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.action.Ability;
+import game.action.ListenToAction;
 import game.action.PurchaseAction;
 import game.weapon.Broadsword;
 import game.weapon.DragonslayerGreatsword;
@@ -96,6 +97,9 @@ public class Kale extends NPC implements Speakable {
         DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword(Status.MERCHANT_KALE);
         actions.add(new PurchaseAction(dragonslayerGreatsword, this));
 
+        if (this.hasCapability(Ability.SPEAK_ABILITY)) {
+            actions.add(new ListenToAction(this));
+        }
         return actions;
     }
 }
