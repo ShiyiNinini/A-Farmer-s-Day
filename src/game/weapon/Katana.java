@@ -3,6 +3,7 @@ package game.weapon;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -55,8 +56,14 @@ public class Katana extends WeaponItem implements Purchasable {
                 spawnOmenSheep(sellerLocation);
             }
         }
+    }
 
-        buyer.addItemToInventory(this);
+    /**
+     * Returns the actual item instance that will be added to the buyer's inventory.
+     */
+    @Override
+    public Item getPurchased() {
+        return this;
     }
 
     /**

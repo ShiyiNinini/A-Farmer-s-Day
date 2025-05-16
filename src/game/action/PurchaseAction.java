@@ -44,6 +44,7 @@ public class PurchaseAction extends Action {
             return actor + " doesn't have enough runes to purchase " + purchasable;
         }
         actor.deductBalance(price);
+        actor.addItemToInventory(purchasable.getPurchased());
 
         purchasable.applyPurchase(actor, map, merchant);
 
