@@ -3,10 +3,14 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.AttackAction;
 import game.actions.WanderBehaviour;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * An abstract class representing a Non-Player Character (NPC) in the game.
@@ -22,6 +26,8 @@ import game.actions.WanderBehaviour;
  * @author Wanyue Li
  */
 public abstract class NPC extends Actor {
+    protected List<Behaviour> behaviours = new ArrayList<>();
+
     /**
      * Constructor for the NPC class.
      * Initializes an NPC with basic attributes.

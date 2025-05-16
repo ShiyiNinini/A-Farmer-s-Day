@@ -3,12 +3,13 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.Ability;
-import game.action.ListenToAction;
-import game.action.PurchaseAction;
-import game.weapon.Broadsword;
-import game.weapon.DragonslayerGreatsword;
-import game.weapon.Katana;
+import game.actions.Ability;
+import game.actions.ListenToAction;
+import game.actions.PurchaseAction;
+import game.actions.WanderBehaviour;
+import game.weapons.Broadsword;
+import game.weapons.DragonslayerGreatsword;
+import game.weapons.Katana;
 
 /**
  * Represents Sellen, a merchant NPC in the game who specializes in selling weapons.
@@ -42,6 +43,7 @@ public class Sellen extends NPC implements Speakable {
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
         this.addCapability(Status.MERCHANT_SELLEN);
+        this.behaviours.add(new WanderBehaviour());
     }
 
     /**

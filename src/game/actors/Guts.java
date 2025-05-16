@@ -4,9 +4,10 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.Ability;
-import game.action.ListenToAction;
-import game.weapon.BareFist;
+import game.actions.Ability;
+import game.actions.ListenToAction;
+import game.actions.WanderBehaviour;
+import game.weapons.BareFist;
 
 /**
  * Represents Guts, a powerful warrior NPC in the game.
@@ -39,6 +40,7 @@ public class Guts extends AttackNPC implements Speakable {
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
+        this.behaviours.add(new WanderBehaviour());
         this.weapon = new BareFist();
     }
 

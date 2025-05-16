@@ -1,4 +1,4 @@
-package game.creature;
+package game.creatures;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
@@ -6,14 +6,14 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
-import game.action.*;
+import game.actions.*;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 
 import game.actors.NPC;
 import game.actors.Status;
-import game.item.GoldenEgg;
+import game.items.GoldenEgg;
 
 /**
  * A special type of NPC called GoldenBeetle that can both produce items and be consumed by actors.
@@ -59,6 +59,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      */
     public GoldenBeetle(String name, char displayChar, int hitPoints) {
         super(name, displayChar, hitPoints);
+        this.behaviours.add(new WanderBehaviour());
     }
 
     /**
