@@ -61,6 +61,16 @@ public class WeaponItem extends Item implements Weapon {
         return String.format("%s %s %s for %d damage", attacker, verb, target, damage);
     }
 
+    /**
+     * Returns a collection of allowable actions for this weapon item.
+     * This method determines what actions are available to actors who can interact with the weapon.
+     *
+     * @param otherActor The actor who owns or is interacting with this weapon
+     * @param location The location of the weapon in the game map (if the weapon is on the ground)
+     * @return A collection of Actions that can be performed on this weapon
+     *
+     * @author Shiyi Ni
+     */
     @Override
     public ActionList allowableActions(Actor otherActor, Location location) {
         ActionList actions = super.allowableActions(otherActor, location);
