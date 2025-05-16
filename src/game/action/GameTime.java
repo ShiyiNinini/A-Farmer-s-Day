@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
 /**
  * A class that manages the game time and turn-based timing system.
  * This class keeps track of the game time and can remove actors when the maximum time is reached.
+ *
+ * @author Yang Derun
  */
 public class GameTime {
     private int maxTime;

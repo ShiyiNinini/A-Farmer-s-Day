@@ -16,6 +16,8 @@ import game.action.ConsumeAction;
  * The egg is also consumable by actors, offering a simple consumption mechanic
  * that removes the egg from the actor's inventory upon consumption.
  * </p>
+ *
+ *@author Yang Derun
  */
 public class Egg extends Item implements ConsumeAbility {
     /**

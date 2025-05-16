@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
 /**
  * An interface that represents entities with the ability to recover or heal.
  * Classes implementing this interface can perform recovery actions on actors.
+ *
+ * @author Yang Derun
  */
 public interface RecoverAbility {
 

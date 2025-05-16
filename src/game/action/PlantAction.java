@@ -10,6 +10,8 @@ import game.land.LandStatus;
 /**
  * An action that allows an actor to plant a seed in the game.
  * This action can only be performed on soil ground and requires the actor to have the seed in their inventory.
+ *
+ * @author Yang Derun
  */
 public class PlantAction extends Action {
     private Plantable seed;

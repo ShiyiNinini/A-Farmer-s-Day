@@ -3,6 +3,7 @@ package game.weapon;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.Status;
 
@@ -52,6 +53,13 @@ public class Broadsword extends WeaponItem implements Purchasable {
         if (status == Status.MERCHANT_KALE) {
             buyer.modifyAttributeMaximum(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 30);
         }
+    }
+
+    /**
+     * Returns the actual item instance that will be added to the buyer's inventory.
+     */
+    public Item getPurchased() {
+        return this;
     }
 }
 

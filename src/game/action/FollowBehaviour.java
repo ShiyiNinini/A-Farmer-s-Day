@@ -18,6 +18,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
  * Modified by:
  * @author Najah Tasfia Zumana
  *
+ * @author Najah Zumana
  */
 public class FollowBehaviour implements Behaviour {
 

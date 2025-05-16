@@ -22,16 +22,16 @@ public class ListenToAction extends Action {
     /**
      * The actor that will be listened to.
      */
-    private Actor target;
+    private Speakable speakable;
 
     /**
      * Constructor for ListenToAction.
      * Creates a new action to listen to the specified target actor.
      *
-     * @param target the actor whose monologue will be listened to
+     * @param speakable the actor whose monologue will be listened to
      */
-    public ListenToAction(Actor target) {
-        this.target = target;
+    public ListenToAction(Speakable speakable) {
+        this.speakable = speakable;
     }
 
     /**
@@ -45,10 +45,7 @@ public class ListenToAction extends Action {
      */
     @Override
     public String execute(Actor actor, GameMap map) {
-        if (target.hasCapability(Ability.SPEAK_ABILITY)) {
-            return ((Speakable)target).getRandomMonologue(actor, map);
-        }
-        return actor + " cannot listen to " + target;
+        return speakable.getRandomMonologue(actor, map);
     }
 
     /**
@@ -59,6 +56,6 @@ public class ListenToAction extends Action {
      */
     @Override
     public String menuDescription(Actor actor) {
-        return actor + " listens to " + target;
+        return actor + " listens to " + speakable;
     }
 }

@@ -11,6 +11,11 @@ import edu.monash.fit2099.engine.positions.Location;
  * Upon consumption, the farmer's stamina is increased by 20. The egg also has a {@link HatchingCondition} set to hatch into
  * a {@link game.creature.GoldenBeetle}, but it will not hatch automatically as the hatching turns are set to {@code -1}.
  * </p>
+ *
+ * Created by:
+ * @author Najah Zumana
+ * Modified by:
+ * @author Yang Derun
  */
 public class GoldenEgg extends Egg {
     /**
