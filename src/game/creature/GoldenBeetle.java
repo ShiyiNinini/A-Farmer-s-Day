@@ -24,7 +24,6 @@ import game.item.GoldenEgg;
  *     <li>Follow actors with the FOLLOWABLE status</li>
  *     <li>Be consumed by FARMER actors, granting health and money</li>
  * </ul>
- *
  * Implements {@link ProduceAbility} and {@link ConsumeAbility}.
  * @author Najah Tasfia Zumana
  */
