@@ -43,8 +43,6 @@ public class Player extends Actor {
         this.addAttribute(BaseActorAttributes.STAMINA, stamina);
         this.addCapability(Status.FARMER);
         this.addCapability(Status.FOLLOWABLE);
-
-
     }
 
     /**
@@ -53,7 +51,7 @@ public class Player extends Actor {
      * current stamina, and maximum stamina.
      *
      * @return A string describing the player's current state
-     *  * @author Derun Yang
+     * @author Derun Yang
      */
     @Override
     public String toString(){
@@ -85,8 +83,7 @@ public class Player extends Actor {
         // When health points reaches 0 player will be non-conscious, then print died message and exit program
         if (!this.isConscious()) {
             display.println(FancyMessage.YOU_DIED);
-            map.removeActor(this);
-            System.exit(0);
+            return new DoNothingAction();
         }
 
         display.println("Inventory: ");
