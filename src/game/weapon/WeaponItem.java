@@ -66,7 +66,7 @@ public class WeaponItem extends Item implements Weapon {
         ActionList actions = super.allowableActions(otherActor, location);
 
         if (location.containsAnActor()){
-            actions.add(new AttackAction(location.getActor(), location.toString(), this));
+            actions.add(new AttackAction(otherActor, location.toString(), this));
         }
 
         return actions;
