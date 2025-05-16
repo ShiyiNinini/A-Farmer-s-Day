@@ -47,7 +47,7 @@ public class Blight extends Ground implements RecoverAbility {
 
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
-        if(actor.hasCapability(Ability.RECOVER_ABILITY)){
+        if(actor.hasCapability(Ability.RECOVER_ABILITY) && location.containsAnActor() && location.getActor() == actor){
             ActionList actions = new ActionList();
             actions.add(new RecoverAction(this));
             return actions;
