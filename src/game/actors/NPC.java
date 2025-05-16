@@ -3,9 +3,14 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.action.*;
+import game.actions.AttackAction;
+import game.actions.WanderBehaviour;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * An abstract class representing a Non-Player Character (NPC) in the game.
@@ -21,6 +26,8 @@ import game.action.*;
  * @author Wanyue Li
  */
 public abstract class NPC extends Actor {
+    protected List<Behaviour> behaviours = new ArrayList<>();
+
     /**
      * Constructor for the NPC class.
      * Initializes an NPC with basic attributes.
@@ -35,7 +42,7 @@ public abstract class NPC extends Actor {
 
     /**
      * Handles the NPC's turn in the game.
-     * Implements basic wandering behavior.
+     * Implements basic behavior.
      *
      * @param actions    collection of possible Actions for this Actor
      * @param lastAction The Action this Actor took last turn
@@ -45,8 +52,12 @@ public abstract class NPC extends Actor {
      */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        WanderBehaviour wanderBehaviour = new WanderBehaviour();
-        return wanderBehaviour.getAction(this, map);
+        for (Behaviour behaviour : behaviours) {
+            Action action = behaviour.getAction(this, map);
+            if (action != null)
+                return action;
+        }
+        return playTurn(actions, lastAction, map, display);
     }
 
     /**

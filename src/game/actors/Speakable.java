@@ -15,8 +15,8 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * - Environmental conditions
  * 
  * @author Wanyue Li
- * @see game.action.ListenToAction
- * @see game.action.Ability#SPEAK_ABILITY
+ * @see game.actions.ListenToAction
+ * @see game.actions.Ability#SPEAK_ABILITY
  */
 public interface Speakable {
     /**
