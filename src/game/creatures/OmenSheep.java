@@ -11,9 +11,9 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.*;
 import game.actors.NPC;
-import game.land.Inheritree;
+import game.lands.Inheritree;
 import game.items.OmenSheepEgg;
-import game.land.LandStatus;
+import game.lands.LandStatus;
 
 /**
  * A special creature in the game that has the ability to transform surrounding ground into Inheritree.
