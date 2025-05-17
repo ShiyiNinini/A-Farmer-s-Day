@@ -1,4 +1,4 @@
-package game.items;
+package game.actions;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.positions.Exit;
 import game.actors.Status;
 import game.creatures.GoldenBeetle;
 import game.creatures.OmenSheep;
+import game.items.Egg;
+import game.items.EggType;
 
 /**
  * {@code HatchingCondition} is responsible for handling the hatching logic of an {@link Egg}.

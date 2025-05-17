@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.ConsumeAbility;
 import game.actions.ConsumeAction;
+import game.actions.HatchingCondition;
 
 /**
  * The {@code Egg} class represents an item that can hatch under certain conditions
