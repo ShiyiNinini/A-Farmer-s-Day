@@ -65,11 +65,9 @@ public class HatchingCondition {
     public void tick(Location currentLocation, Egg egg) {
         Actor actor = currentLocation.getActor();
         if (actor != null && actor.hasCapability(Status.FARMER)) {
-            // Prevent hatching if a Farmer is present at the current location
             return;
         }
 
-        // Check surrounding tiles for hatching conditions
         for (Exit exit : currentLocation.getExits()) {
             Location surrounding = exit.getDestination();
 
@@ -94,14 +92,5 @@ public class HatchingCondition {
             }
         }
 
-        // Special condition: OMEN_SHEEP hatches after specific turns if not near GRACE_ENTITIES
-        if (eggType == EggType.OMEN_SHEEP && hatchAfterTurns > 0) {
-            turnCount++;
-            if (turnCount >= hatchAfterTurns && !currentLocation.containsAnActor()) {
-                OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
-                currentLocation.addActor(sheep);
-                currentLocation.removeItem(egg);
-            }
-        }
     }
 }
