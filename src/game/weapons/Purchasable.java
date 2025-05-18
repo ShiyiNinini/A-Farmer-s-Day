@@ -34,5 +34,5 @@ public interface Purchasable {
      *
      * @return The Item instance that represents this purchasable object
      */
-    Item getPurchased();
+    WeaponItem getPurchased();
 }

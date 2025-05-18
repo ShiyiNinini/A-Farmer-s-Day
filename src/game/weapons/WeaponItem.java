@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.AttackAction;
 import game.actors.Status;
 
+import java.util.List;
 import java.util.Random;
 
 /**
@@ -21,6 +22,7 @@ public class WeaponItem extends Item implements Weapon {
     private int hitRate;
     private final String verb;
     private float damageMultiplier;
+    private int quantity;
 
     /**
      * Constructor.
@@ -37,6 +39,7 @@ public class WeaponItem extends Item implements Weapon {
         this.verb = verb;
         this.hitRate = hitRate;
         this.damageMultiplier = DEFAULT_DAMAGE_MULTIPLIER;
+        this.quantity = 1;
     }
 
     /**
@@ -85,4 +88,17 @@ public class WeaponItem extends Item implements Weapon {
 
         return actions;
     }
+
+    public int getQuantity() {
+        return quantity;
+    }
+
+    public void increaseQuantity(int amount) {
+        this.quantity += amount;
+    }
+
+    public String toString() {
+        return super.toString() + " x" + this.getQuantity();
+    }
+
 }

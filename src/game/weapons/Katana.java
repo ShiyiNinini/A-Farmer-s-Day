@@ -62,7 +62,7 @@ public class Katana extends WeaponItem implements Purchasable {
      * Returns the actual item instance that will be added to the buyer's inventory.
      */
     @Override
-    public Item getPurchased() {
+    public WeaponItem getPurchased() {
         return this;
     }
 
