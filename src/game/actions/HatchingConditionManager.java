@@ -18,7 +18,7 @@ import java.util.function.Consumer;
  * will check all applicable conditions when determining if an egg should hatch.
  * </p>
  *
- * @author Yang Fucheng
+ * @author Yang Derun
  */
 public class HatchingConditionManager implements HatchingCondition {
 
