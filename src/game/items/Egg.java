@@ -84,8 +84,8 @@ public class Egg extends Item implements ConsumeAbility {
      */
     @Override
     public String canConsume(Actor actor, Location location) {
-        actor.removeItemFromInventory(this);
-        return actor + " consume finished!";
+//        actor.removeItemFromInventory(this);
+        return canConsume(actor, location);
     }
 
     /**
