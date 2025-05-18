@@ -47,22 +47,6 @@ public class Egg extends Item implements ConsumeAbility {
     }
 
     /**
-     * Constructor for the Egg with multiple hatching conditions.
-     *
-     * @param name              the name of this item
-     * @param displayChar       the character used to represent this item when on the ground
-     * @param portable          true if the item can be picked up, false otherwise
-     * @param hatchingConditions the list of conditions that govern when this egg will hatch
-     */
-    public Egg(String name, char displayChar, boolean portable, List<HatchingCondition> hatchingConditions) {
-        super(name, displayChar, portable);
-        this.hatchingConditions = new ArrayList<>();
-        if (hatchingConditions != null) {
-            this.hatchingConditions.addAll(hatchingConditions);
-        }
-    }
-
-    /**
      * Adds a new hatching condition to this egg.
      *
      * @param condition the hatching condition to add
