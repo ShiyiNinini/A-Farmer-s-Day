@@ -10,7 +10,7 @@ import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
 import game.actions.PlantAction;
 import game.actions.Plantable;
-import game.land.LandStatus;
+import game.lands.LandStatus;
 
 /**
  * An abstract base class for all seed types in the game.

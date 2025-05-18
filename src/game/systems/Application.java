@@ -1,4 +1,4 @@
-package game.system;
+package game.systems;
 
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
@@ -12,13 +12,13 @@ import game.actors.Sellen;
 import game.creatures.GoldenBeetle;
 import game.creatures.OmenSheep;
 import game.creatures.SpiritGoats;
-import game.land.Bloodrose;
-import game.land.Inheritree;
+import game.lands.Bloodrose;
+import game.lands.Inheritree;
 import game.items.Talisman;
-import game.land.Blight;
-import game.land.Floor;
-import game.land.Soil;
-import game.land.Wall;
+import game.lands.Blight;
+import game.lands.Floor;
+import game.lands.Soil;
+import game.lands.Wall;
 
 import java.util.Arrays;
 import java.util.List;

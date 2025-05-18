@@ -1,4 +1,4 @@
-package game.land;
+package game.lands;
 
 /**
  * An enumeration representing different types of ground status in the game.

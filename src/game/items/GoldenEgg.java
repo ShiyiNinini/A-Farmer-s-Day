@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actions.HatchingCondition;
 
 /**
  * {@code GoldenEgg} is a special type of {@link Egg} that can be consumed by Farmer {@link Actor} for benefits.

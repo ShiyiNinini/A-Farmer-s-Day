@@ -1,4 +1,4 @@
-package game.land;
+package game.lands;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Exit;

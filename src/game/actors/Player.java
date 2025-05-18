@@ -12,7 +12,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 
 
-import game.system.FancyMessage;
+import game.systems.FancyMessage;
 import game.weapons.BareFist;
 
 import java.util.List;

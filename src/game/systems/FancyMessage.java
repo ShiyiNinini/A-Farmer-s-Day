@@ -1,4 +1,4 @@
-package game.system;
+package game.systems;
 
 /**
  * Fancy messages used to print the game title

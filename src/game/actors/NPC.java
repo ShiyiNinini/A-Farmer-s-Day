@@ -42,7 +42,7 @@ public abstract class NPC extends Actor {
 
     /**
      * Handles the NPC's turn in the game.
-     * Implements basic wandering behavior.
+     * Implements basic behavior.
      *
      * @param actions    collection of possible Actions for this Actor
      * @param lastAction The Action this Actor took last turn
