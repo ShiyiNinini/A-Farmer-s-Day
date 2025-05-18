@@ -93,6 +93,7 @@ public class WeaponItem extends Item implements Weapon {
      * Returns the current quantity of this weapon in the inventory.
      *
      * @return the quantity of this weapon
+     * @author Shiyi Ni
      */
     public int getQuantity() {
         return quantity;
@@ -102,6 +103,7 @@ public class WeaponItem extends Item implements Weapon {
      * Increases the quantity of this weapon by the specified amount.
      *
      * @param amount the amount to increase the quantity by
+     * @author Shiyi Ni
      */
     public void increaseQuantity(int amount) {
         this.quantity += amount;
@@ -111,12 +113,21 @@ public class WeaponItem extends Item implements Weapon {
      * Returns a string representation of this weapon, including its name and quantity.
      *
      * @return a string describing this weapon and its quantity
+     * @author Shiyi Ni
      */
     @Override
     public String toString() {
         return super.toString() + " x" + this.getQuantity();
     }
 
+    /**
+     * Ensures that only one instance of each weapon type exists in the actor's inventory by merging quantities.
+     * This method checks the actor's inventory for other WeaponItem instances of the same class (excluding itself).
+     *
+     * @param currentLocation the current location of the actor (not used in merging logic, but required by engine)
+     * @param actor the actor whose inventory is being checked and potentially updated
+     * @author Shiyi Ni
+     */
     @Override
     public void tick(Location currentLocation, Actor actor) {
         List<Item> inventory = actor.getItemInventory();
