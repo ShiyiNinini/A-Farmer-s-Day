@@ -50,19 +50,12 @@ public class OmenSheepEgg extends Egg {
     private static HatchingConditionManager createHatchingConditionManager() {
         HatchingConditionManager manager = new HatchingConditionManager();
 
-        // Add environment-based spawners for different ground types
-
         // Regular Omen Sheep near grace ground
         manager.addEnvironmentCondition(Status.GRACE_ENTITIES, location -> {
             OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
             location.addActor(sheep);
         });
 
-        // Cursed variant near cursed ground
-        manager.addEnvironmentCondition(Status.CURSED_ENTITIES, location -> {
-            OmenSheep cursedSheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
-            location.addActor(cursedSheep);
-        });
 
         // Add time-based spawner for default hatching after 3 turns
         manager.addTimeCondition(3, location -> {

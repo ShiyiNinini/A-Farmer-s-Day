@@ -43,19 +43,9 @@ public class GoldenEgg extends Egg {
      */
     private static HatchingConditionManager createHatchingConditionManager() {
         HatchingConditionManager manager = new HatchingConditionManager();
-
-        // Add environment-based spawners for different ground types
-
-        // Regular Golden Beetle near cursed ground
         manager.addEnvironmentCondition(Status.CURSED_ENTITIES, location -> {
             GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25);
             location.addActor(beetle);
-        });
-
-        // Blessed variant near grace ground
-        manager.addEnvironmentCondition(Status.GRACE_ENTITIES, location -> {
-            GoldenBeetle blessedBeetle = new GoldenBeetle("Golden Beetle", 'b', 25);
-            location.addActor(blessedBeetle);
         });
 
         return manager;
