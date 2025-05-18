@@ -2,22 +2,16 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Location;
-import edu.monash.fit2099.engine.positions.Exit;
-import game.actors.Status;
-import game.creatures.GoldenBeetle;
-import game.creatures.OmenSheep;
 import game.items.Egg;
-import game.items.EggType;
-
 /**
- * {@code HatchingCondition} is responsible for handling the hatching logic of an {@link Egg}.
+ * {@code HatchingCondition} is an interface defining the hatching behavior for an {@link Egg}.
  * <p>
- * Depending on the {@link EggType}, the egg can hatch when:
+ * Different egg types can implement their own hatching conditions, such as:
  * <ul>
- *     <li>It is near specific ground types (e.g., CURSED_ENTITIES or GRACE_ENTITIES) with no actor present.</li>
- *     <li>For certain egg types like {@code OMEN_SHEEP}, it can also hatch after a certain number of turns have passed.</li>
+ *     <li>Hatching near specific ground types (e.g., CURSED_ENTITIES or GRACE_ENTITIES) with no actor present.</li>
+ *     <li>Hatching after a certain number of turns.</li>
+ *     <li>Hatching under other environmental conditions.</li>
  * </ul>
- * If the egg is picked up by  Actor Farmer {@code FARMER} , hatching will be prevented for that tick.
  * </p>
  *
  * Created by:
@@ -26,73 +20,49 @@ import game.items.EggType;
  * @author Yang Derun
  */
 
-public class HatchingCondition {
-    /**
-     * Counter to track how many turns the egg has been on the ground.
-     */
-    private int turnCount = 0;
-    /**
-     * Number of turns after which the egg should hatch (only applies to certain egg types like OmenSheep Egg).
-     * If negative, hatching by turns is disabled.
-     */
-    private int hatchAfterTurns = -1;
-    /**
-     * The type of the egg, which determines the creature that will hatch.
-     */
-    private EggType eggType;
-
+public interface HatchingCondition {
 
     /**
-     * Constructor to initialize the hatching condition.
-     *
-     * @param hatchAfterTurns number of turns after which the egg should hatch (if applicable)
-     * @param eggType         the type of the egg, determining what will hatch
-     */
-    public HatchingCondition(int hatchAfterTurns, EggType eggType) {
-        this.hatchAfterTurns = hatchAfterTurns;
-        this.eggType = eggType;
-    }
-
-    /**
-     * Called every game tick to trigger the egg's hatching process.
+     * Called every game tick to determine if the egg should hatch according to its conditions.
      * <p>
-     * The egg will check surrounding locations for specific ground capabilities.
-     * If conditions are met and the surrounding location is unoccupied, the corresponding creature is spawned.
-     * For {@code OMEN_SHEEP} eggs, the egg will also hatch after the configured number of turns if no actor is present.
+     * Each implementation will define specific conditions for hatching.
      * </p>
      *
      * @param currentLocation the current location of the egg
-     * @param egg             the egg item being monitored
+     * @param egg the egg item being monitored
+     * @return true if the egg should hatch, false otherwise
      */
-    public void tick(Location currentLocation, Egg egg) {
+    boolean canHatch(Location currentLocation, Egg egg);
+
+    /**
+     * Performs the hatching process when conditions are met.
+     * <p>
+     * Implementations should create the appropriate creature and place it in the correct location.
+     * </p>
+     *
+     * @param currentLocation the current location of the egg
+     * @param egg the egg that is hatching
+     */
+    void hatch(Location currentLocation, Egg egg);
+
+    /**
+     * Utility method to check if the egg's current location has a farmer.
+     *
+     * @param currentLocation the current location of the egg
+     * @return true if a farmer is present at the location, false otherwise
+     */
+    default boolean isPickedUpByFarmer(Location currentLocation) {
         Actor actor = currentLocation.getActor();
-        if (actor != null && actor.hasCapability(Status.FARMER)) {
-            return;
-        }
+        return actor != null && actor.hasCapability(game.actors.Status.FARMER);
+    }
 
-        for (Exit exit : currentLocation.getExits()) {
-            Location surrounding = exit.getDestination();
-
-            switch (eggType) {
-                case GOLDEN_BEETLE:
-                    if (surrounding.getGround().hasCapability(Status.CURSED_ENTITIES) && !surrounding.containsAnActor()) {
-                        GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25);
-                        surrounding.addActor(beetle);
-                        currentLocation.removeItem(egg);
-                        return;
-                    }
-                    break;
-
-                case OMEN_SHEEP:
-                    if (surrounding.getGround().hasCapability(Status.GRACE_ENTITIES) && !surrounding.containsAnActor()) {
-                        OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
-                        surrounding.addActor(sheep);
-                        currentLocation.removeItem(egg);
-                        return;
-                    }
-                    break;
-            }
-        }
-
+    /**
+     * Utility method to check if a location is occupied by an actor.
+     *
+     * @param location the location to check
+     * @return true if the location contains an actor, false otherwise
+     */
+    default boolean isLocationOccupied(Location location) {
+        return location.containsAnActor();
     }
 }

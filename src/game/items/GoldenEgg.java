@@ -4,19 +4,22 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actions.HatchingCondition;
+import game.actions.HatchingConditionManager;
+import game.actors.Status;
+import game.creatures.GoldenBeetle;
 
 /**
  * {@code GoldenEgg} is a special type of {@link Egg} that can be consumed by Farmer {@link Actor} for benefits.
  * <p>
- * Upon consumption, the farmer's stamina is increased by 20. The egg also has a {@link HatchingCondition} set to hatch into
- * a {@link game.creatures.GoldenBeetle}, but it will not hatch automatically as the hatching turns are set to {@code -1}.
+ * Upon consumption, the farmer's stamina is increased by 20. The egg can hatch into
+ * different variants of {@link game.creatures.GoldenBeetle} depending on the surrounding ground type.
  * </p>
  *
  * Created by:
  * @author Najah Zumana
  * Modified by:
  * @author Yang Derun
+ * @author Yang Fucheng
  */
 public class GoldenEgg extends Egg {
     /**
@@ -26,13 +29,36 @@ public class GoldenEgg extends Egg {
      *     <li>Name: "Golden Egg"</li>
      *     <li>Display character: '0'</li>
      *     <li>Portable: true</li>
-     *     <li>Hatching condition: Never hatches automatically but can hatch under special conditions into a {@link game.creatures.GoldenBeetle}.</li>
+     *     <li>Hatching conditions: Different variants of Golden Beetle based on surrounding ground</li>
      * </ul>
-     *
-     * @author Najah Tasfia Zumana
      */
     public GoldenEgg() {
-        super("Golden Egg", '0', true, new HatchingCondition(-1, EggType.GOLDEN_BEETLE));
+        super("Golden Egg", '0', true, createHatchingConditionManager());
+    }
+
+    /**
+     * Creates and configures a HatchingConditionManager for the Golden Egg.
+     *
+     * @return a configured HatchingConditionManager
+     */
+    private static HatchingConditionManager createHatchingConditionManager() {
+        HatchingConditionManager manager = new HatchingConditionManager();
+
+        // Add environment-based spawners for different ground types
+
+        // Regular Golden Beetle near cursed ground
+        manager.addEnvironmentCondition(Status.CURSED_ENTITIES, location -> {
+            GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25);
+            location.addActor(beetle);
+        });
+
+        // Blessed variant near grace ground
+        manager.addEnvironmentCondition(Status.GRACE_ENTITIES, location -> {
+            GoldenBeetle blessedBeetle = new GoldenBeetle("Golden Beetle", 'b', 25);
+            location.addActor(blessedBeetle);
+        });
+
+        return manager;
     }
 
     /**
