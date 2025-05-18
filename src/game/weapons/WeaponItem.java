@@ -117,4 +117,23 @@ public class WeaponItem extends Item implements Weapon {
         return super.toString() + " x" + this.getQuantity();
     }
 
+    @Override
+    public void tick(Location currentLocation, Actor actor) {
+        List<Item> inventory = actor.getItemInventory();
+        boolean foundSameWeapon = false;
+
+        for (Item item : inventory) {
+            if (item != this && item.getClass().equals(this.getClass())) {
+                ((WeaponItem) item).increaseQuantity(1);
+                foundSameWeapon = true;
+                break;
+            }
+        }
+
+        if (!foundSameWeapon && !inventory.contains(this)) {
+            actor.addItemToInventory(this);
+        }
+        super.tick(currentLocation, actor);
+    }
+
 }

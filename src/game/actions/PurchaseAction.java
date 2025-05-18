@@ -48,24 +48,8 @@ public class PurchaseAction extends Action {
         }
         actor.deductBalance(price);
 
-        WeaponItem purchasedItem = purchasable.getPurchased();
-
-        List<Item> inventory = actor.getItemInventory();
-        boolean foundSameWeapon = false;
-
-//        if existed, just add the quantity
-        for (Item item : inventory) {
-            if (item.getClass().equals(purchasedItem.getClass())) {
-                purchasedItem.increaseQuantity(1);
-                foundSameWeapon = true;
-                break;
-            }
-        }
-
-//        if not exist, add it to inventory
-        if (!foundSameWeapon) {
-            actor.addItemToInventory(purchasedItem);
-        }
+        Item purchased = purchasable.getPurchased();
+        purchased.tick(map.locationOf(actor), actor);
 
         purchasable.applyPurchase(actor, map, merchant);
 
