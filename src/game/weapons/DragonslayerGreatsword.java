@@ -67,7 +67,7 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
      * Returns the actual item instance that will be added to the buyer's inventory.
      */
     @Override
-    public WeaponItem getPurchased() {
+    public Item getPurchased() {
         return this;
     }
 
