@@ -28,11 +28,11 @@ public interface Purchasable {
     void applyPurchase(Actor buyer, GameMap map, Actor seller);
 
     /**
-     * Returns the actual item instance that will be added to the buyer's inventory.
+     * Returns the actual weapon item instance that will be added to the buyer's inventory.
      * This method provides a way to access the purchasable object in its Item form,
      * allowing PurchaseAction to handle inventory management without hardcoding.
      *
-     * @return The Item instance that represents this purchasable object
+     * @return The WeaponItem instance that represents this purchasable object
      */
     WeaponItem getPurchased();
 }

@@ -89,14 +89,29 @@ public class WeaponItem extends Item implements Weapon {
         return actions;
     }
 
+    /**
+     * Returns the current quantity of this weapon in the inventory.
+     *
+     * @return the quantity of this weapon
+     */
     public int getQuantity() {
         return quantity;
     }
 
+    /**
+     * Increases the quantity of this weapon by the specified amount.
+     *
+     * @param amount the amount to increase the quantity by
+     */
     public void increaseQuantity(int amount) {
         this.quantity += amount;
     }
 
+    /**
+     * Returns a string representation of this weapon, including its name and quantity.
+     *
+     * @return a string describing this weapon and its quantity
+     */
     public String toString() {
         return super.toString() + " x" + this.getQuantity();
     }
