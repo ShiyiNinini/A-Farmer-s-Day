@@ -8,9 +8,6 @@ import game.actions.HatchingConditionManager;
 import game.actors.Status;
 import game.creatures.OmenSheep;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * {@code OmenSheepEgg} is a special type of {@link Egg} that can either hatch into an {@link game.creatures.OmenSheep}
  * after 3 turns or when near different types of ground, or be consumed by an {@link Actor} for health benefits.
