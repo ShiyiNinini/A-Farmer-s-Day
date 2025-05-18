@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import edu.monash.fit2099.engine.weapons.Weapon;
 import game.actions.AttackAction;
+import game.actors.Status;
 
 import java.util.Random;
 
@@ -53,6 +54,10 @@ public class WeaponItem extends Item implements Weapon {
         Random rand = new Random();
         if (!(rand.nextInt(100) < this.hitRate)) {
             return attacker + " misses " + target + ".";
+        }
+
+        if (!attacker.hasCapability(Status.HOSTILE_TO_ENEMY)) {
+            return attacker + " cannot attack " + target + ".";
         }
 
         target.hurt(Math.round(damage * damageMultiplier));
