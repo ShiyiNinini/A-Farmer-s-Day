@@ -48,12 +48,10 @@ public class Seed extends Item implements Plantable {
         ActionList actionList = new ActionList();
         Location actorLocation = map.locationOf(owner);
         
-        // Only add plant action if not on blight ground
+        // Only add plant action if on soil ground
         if (actorLocation.getGround().hasCapability(LandStatus.SOIL)) {
             actionList.add(new PlantAction(this));
         }
         return actionList;
     }
-
-
 }
