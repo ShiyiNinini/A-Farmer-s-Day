@@ -112,6 +112,7 @@ public class WeaponItem extends Item implements Weapon {
      *
      * @return a string describing this weapon and its quantity
      */
+    @Override
     public String toString() {
         return super.toString() + " x" + this.getQuantity();
     }
