@@ -2,8 +2,12 @@ package game.actions;
 
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
+import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.weapons.Purchasable;
+import game.weapons.WeaponItem;
+
+import java.util.List;
 
 /**
  * An action representing the purchase of a Purchasable item from a merchant.
@@ -43,7 +47,9 @@ public class PurchaseAction extends Action {
             return actor + " doesn't have enough runes to purchase " + purchasable;
         }
         actor.deductBalance(price);
-        actor.addItemToInventory(purchasable.getPurchased());
+
+        Item purchased = purchasable.getPurchased();
+        purchased.tick(map.locationOf(actor), actor);
 
         purchasable.applyPurchase(actor, map, merchant);
 
