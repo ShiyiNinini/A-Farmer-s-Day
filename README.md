@@ -12,3 +12,14 @@
 
 The contribute log
 https://docs.google.com/spreadsheets/d/1oxqJv_Z7RoSG4kZXJa6KOeflKH0wfnQt4D8eMA2q6mw/edit?gid=1582995291#gid=1582995291
+
+Add the affection rating system to NPCs:
+1. Add a favourability value to Sellen, Kale and display it with the current health point in each round. The initial value is 0.
+2. When a player takes and gives them OmenSheepEgg from the inventory, their favourability to the player will increase by 20 points. When the Broadsword, DragonslayerGreatsword is given, the favourability will increase by 50 points.
+When the player is taken out of the inventory and given GoldenEgg, their favourability to the player decreases by 30 points, and when they are given katana, their favourability to the player decreases by 10 points.
+These items should be removed from the eventory after they are taken out of the inventory. 
+3. The level of favourability can be negative, with an upper limit of 100 points and a lower limit of -100 points.
+4. When the player is near Sellen, Kale, there should be an option in the menu to give away items, giving away items will show the TRADABLE items that can be given away in the inventory, and you can choose which item to give away, in a similar way to LitstenToAction, which creates a GiveToAction for the giving away action.
+5. Immediately after gifting an item, determine how much the favourability of the item is increased or decreased and update the menu in time.
+6. Create FavorabilityNPC extends NPC, Sellen and Kale belong to the subclass of FavorabilityNPC, FavorabilityNPC needs to access the Favorability interface, which contains the methods of getting and modifying favorability, and the methods of checking whether it is the upper limit of favorability or not. 
+7. Add TRADABLE to enum Status, add this.addCapability(Status.TRADABLE) to OmenSheepEgg, Broadsword, DragonslayerGreatsword, GoldenEgg and Katana.
