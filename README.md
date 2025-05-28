@@ -23,3 +23,5 @@ These items should be removed from the eventory after they are taken out of the 
 5. Immediately after gifting an item, determine how much the favourability of the item is increased or decreased and update the menu in time.
 6. Create FavorabilityNPC extends NPC, Sellen and Kale belong to the subclass of FavorabilityNPC, FavorabilityNPC needs to access the Favorability interface, which contains the methods of getting and modifying favorability, and the methods of checking whether it is the upper limit of favorability or not. 
 7. Add TRADABLE to enum Status, add this.addCapability(Status.TRADABLE) to OmenSheepEgg, Broadsword, DragonslayerGreatsword, GoldenEgg and Katana.
+
+Approved by Umi and Chong (28/05/2025) - REQ3 only
