@@ -56,6 +56,26 @@ public class Application {
         GameMap gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
         world.addGameMap(gameMap);
 
+
+
+
+        List<String> Limveldmap = Arrays.asList(
+                ".............xxxx",
+                "..............xxx",
+                "................x",
+                ".................",
+                "................x",
+                "...............xx",
+                "..............xxx",
+                "..............xxx",
+                "..............xxx",
+                ".............xxxx",
+                ".............xxxx",
+                "....xxx.....xxxxx",
+                "....xxxx...xxxxxx");
+        GameMap Limveld = new GameMap("Limveld", groundFactory, Limveldmap);
+        world.addGameMap(Limveld);
+
         // BEHOLD, ELDEN THING!
         for (String line : FancyMessage.TITLE.split("\n")) {
             new Display().println(line);
@@ -65,6 +85,10 @@ public class Application {
                 exception.printStackTrace();
             }
         }
+
+
+
+
 
         //Create player information.
         Player player = new Player("Farmer", '@', 100, new BaseActorAttribute(200));
