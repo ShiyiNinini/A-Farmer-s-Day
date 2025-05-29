@@ -1,5 +1,6 @@
 package game.systems;
 
+import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
@@ -12,6 +13,7 @@ import game.actors.Sellen;
 import game.creatures.GoldenBeetle;
 import game.creatures.OmenSheep;
 import game.creatures.SpiritGoats;
+import game.items.Teleport;
 import game.lands.Bloodrose;
 import game.lands.Inheritree;
 import game.items.Talisman;
@@ -35,6 +37,7 @@ public class Application {
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Blight(),
                 new Wall(), new Floor(), new Soil());
+        GameMap gameMap;
 
         List<String> map = Arrays.asList(
                 "xxxx...xxxxxxxxxxxxxxxxxxxxxxx........xx",
@@ -53,7 +56,7 @@ public class Application {
                 "xxxxx..xxxxxxxxxxx.........xxxxx......xx",
                 "xxxxx..xxxxxxxxxxxx.......xxxxxx......xx");
 
-        GameMap gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
+        gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
         world.addGameMap(gameMap);
 
 
@@ -85,6 +88,18 @@ public class Application {
                 exception.printStackTrace();
             }
         }
+
+        Teleport teleportCircle = new Teleport("Teleport Circle",'a',false);
+        teleportCircle.addTeleportAction(new MoveActorAction(Limveld.at(1,1),"LIVLEND"));
+        gameMap.at(14,12).addItem(teleportCircle);
+
+        Teleport teleportCircleLimveld = new Teleport("Teleport Circle Livelend",'a',false);
+        teleportCircleLimveld.addTeleportAction(new MoveActorAction(gameMap.at(1,1)," to Valeey !"));
+        Limveld.at(1,12).addItem(teleportCircleLimveld);
+
+
+
+
 
 
 
