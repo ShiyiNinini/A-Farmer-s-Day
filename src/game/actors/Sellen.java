@@ -18,11 +18,11 @@ import game.weapons.Katana;
  * her monologues about the academy and the nature of knowledge.
  * 
  * @author Wanyue Li
- * @see NPC
+ * @see FavorabilityNPC
  * @see Speakable
  * @see PurchaseAction
  */
-public class Sellen extends NPC implements Speakable {
+public class Sellen extends FavorabilityNPC implements Speakable {
     /**
      * The monologue system for Sellen, containing her various dialogue options.
      */
