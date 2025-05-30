@@ -18,8 +18,8 @@ import game.creatures.GoldenBeetle;
  * Created by:
  * @author Najah Zumana
  * Modified by:
+ * @authorLi Wanyue
  * @author Yang Derun
- * @author Yang Fucheng
  */
 public class GoldenEgg extends Egg {
     /**
@@ -34,6 +34,7 @@ public class GoldenEgg extends Egg {
      */
     public GoldenEgg() {
         super("Golden Egg", '0', true, createHatchingConditionManager());
+        this.addCapability(Status.TRADABLE);
     }
 
     /**
