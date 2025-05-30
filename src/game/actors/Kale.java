@@ -17,11 +17,11 @@ import game.weapons.DragonslayerGreatsword;
  * and can offer different dialogues based on the player's condition.
  * 
  * @author Wanyue Li
- * @see NPC
+ * @see FavorabilityNPC
  * @see Speakable
  * @see PurchaseAction
  */
-public class Kale extends NPC implements Speakable {
+public class Kale extends FavorabilityNPC implements Speakable {
     /**
      * The monologue system for Kale, containing his various dialogue options.
      */
