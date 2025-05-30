@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Status;
 import game.creatures.OmenSheep;
 
 /**
@@ -21,6 +22,7 @@ public class Katana extends WeaponItem implements Purchasable {
      */
     public Katana() {
         super("Katana", 'j', 50, "delivers", 60);
+        this.addCapability(Status.TRADABLE);
     }
 
     /**
