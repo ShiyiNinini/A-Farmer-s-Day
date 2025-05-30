@@ -16,7 +16,7 @@ import game.creatures.OmenSheep;
  * The egg is also removed from the actor's inventory after consumption.
  * </p>
  *
- * @author Yang Derun
+ * @author Yang Derun, Li Wanyue
  */
 public class OmenSheepEgg extends Egg {
     /**
@@ -37,6 +37,7 @@ public class OmenSheepEgg extends Egg {
      */
     public OmenSheepEgg() {
         super("Omen Sheep Egg", '0', true, createHatchingConditionManager());
+        this.addCapability(Status.TRADABLE);
     }
 
     /**
