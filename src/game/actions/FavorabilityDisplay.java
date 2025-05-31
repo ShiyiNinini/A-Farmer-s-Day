@@ -1,6 +1,7 @@
-package game.actors;
+package game.actions;
 
 import edu.monash.fit2099.engine.items.Item;
+import game.actors.FavorabilityNPC;
 
 public class FavorabilityDisplay {
     private static final String FAVORABILITY_FORMAT = "Favorability: %d";
