@@ -1,4 +1,4 @@
-package game.actors;
+package game.actions;
 
 /**
  * Interface representing an actor's favorability system.
