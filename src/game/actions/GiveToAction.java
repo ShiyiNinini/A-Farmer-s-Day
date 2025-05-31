@@ -5,8 +5,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actors.FavorabilityNPC;
-import game.actors.FavorabilityManager;
-import game.actors.FavorabilityDisplay;
 
 public class GiveToAction extends Action {
     private final FavorabilityNPC target;
