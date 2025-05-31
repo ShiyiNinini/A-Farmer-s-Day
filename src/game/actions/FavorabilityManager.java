@@ -1,4 +1,4 @@
-package game.actors;
+package game.actions;
 
 import edu.monash.fit2099.engine.items.Item;
 import game.items.OmenSheepEgg;
