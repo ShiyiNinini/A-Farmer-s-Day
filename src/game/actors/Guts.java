@@ -31,11 +31,8 @@ public class Guts extends AttackNPC implements Speakable {
      * Initializes Guts with predefined stats (500 HP), his speaking ability,
      * and his basic weapon (BareFist). Also sets up his monologues.
      *
-     * @param name        ignored as Guts always uses "Guts" as his name
-     * @param displayChar ignored as Guts always uses 'g' as his display character
-     * @param hitPoints   ignored as Guts always has 500 hit points
      */
-    public Guts(String name, char displayChar, int hitPoints) {
+    public Guts() {
         super("Guts", 'g', 500);
         this.monologue = new Monologue();
         initializeMonologues();
