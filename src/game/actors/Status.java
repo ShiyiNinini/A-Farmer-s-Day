@@ -12,5 +12,7 @@ public enum Status {
     GRACE_ENTITIES,
     FOLLOWABLE,
     MERCHANT_SELLEN,
-    MERCHANT_KALE
+    MERCHANT_KALE,
+    AXE,
+    CAN
 }
