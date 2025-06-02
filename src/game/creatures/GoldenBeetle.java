@@ -125,6 +125,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
             }
         }
 
+        /*
         for (Exit exit : currentLocation.getExits()) {
             Location destination = exit.getDestination();
             if (map.isAnActorAt(destination)) {
@@ -140,6 +141,8 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
                 }
             }
         }
+
+         */
 
         return super.playTurn(actions, lastAction, map, display);
     }
@@ -194,7 +197,28 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actionList = super.allowableActions(otherActor, direction, map);
+
         actionList.add(new ConsumeAction(this));
+
+        Location currentLocation = map.locationOf(this);
+
+        for (Exit exit : currentLocation.getExits()) {
+            Location destination = exit.getDestination();
+            if (map.isAnActorAt(destination)) {
+                Actor actor = map.getActorAt(destination);
+                if (actor.hasCapability(Status.FOLLOWABLE)) {
+                    followTarget = actor;
+                    isFollowing = true;
+                    break;
+                    //FollowBehaviour followBehaviour = new FollowBehaviour(followTarget);
+                   // Action followAction = followBehaviour.getAction(this, map);
+                    //if (followAction != null) {
+                        //return followAction;
+                    //}
+                }
+            }
+        }
+
         return actionList;
     }
 }
