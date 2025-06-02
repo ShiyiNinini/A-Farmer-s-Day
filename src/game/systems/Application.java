@@ -89,13 +89,15 @@ public class Application {
             }
         }
 
-        Teleport teleportCircle = new Teleport("Teleport Circle",'a',false);
-        teleportCircle.addTeleportAction(new MoveActorAction(Limveld.at(1,1),"LIVLEND"));
+        Teleport teleportCircle = new Teleport("Teleport Circle",'A',false);
+        teleportCircle.addTeleportAction(new MoveActorAction(Limveld.at(1,12),"Limveld"));
         gameMap.at(14,12).addItem(teleportCircle);
 
-        Teleport teleportCircleLimveld = new Teleport("Teleport Circle Livelend",'a',false);
-        teleportCircleLimveld.addTeleportAction(new MoveActorAction(gameMap.at(1,1)," to Valeey !"));
+
+        Teleport teleportCircleLimveld = new Teleport("Teleport Circle Livelend",'A',false);
+        teleportCircleLimveld.addTeleportAction(new MoveActorAction(gameMap.at(14,12)," to Valeey !"));
         Limveld.at(1,12).addItem(teleportCircleLimveld);
+
 
 
 
@@ -109,9 +111,11 @@ public class Application {
         Player player = new Player("Farmer", '@', 100, new BaseActorAttribute(200));
         world.addPlayer(player, gameMap.at(23, 10));
 
+
         //Create omen sheep information.
         OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
+
 
         //Create spiritGoats information.
         SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
@@ -139,6 +143,19 @@ public class Application {
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
+
+        //Creatures for Limveld
+        OmenSheep omenSheep1= new OmenSheep("Omen sheep", 'm', 75,15);
+        Limveld.addActor(omenSheep1, Limveld.at(1, 1));
+
+        SpiritGoats spiritGoats1 = new SpiritGoats("Spirit goats", 'y', 50, 10);
+        Limveld.addActor(spiritGoats1, Limveld.at(3, 4));
+
+        //Create GoldenBeetle information
+        GoldenBeetle goldenBeetle1 = new GoldenBeetle("Golden Beetle",'b',25);
+        Limveld.addActor(goldenBeetle1, Limveld.at(2,9));
+
+
 
         world.run();
     }
