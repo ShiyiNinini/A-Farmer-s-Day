@@ -7,6 +7,7 @@ import game.actions.Ability;
 import game.actions.ListenToAction;
 import game.actions.PurchaseAction;
 import game.actions.WanderBehaviour;
+import game.items.WateringCan;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
 
@@ -82,6 +83,7 @@ public class Kale extends NPC implements Speakable {
      * Currently, offers:
      * 1. Broadsword
      * 2. Dragonslayer Greatsword
+     * 3. Watering Can
      *
      * @param otherActor The actor interacting with Kale (farmer)
      * @param direction The direction of interaction
@@ -98,6 +100,10 @@ public class Kale extends NPC implements Speakable {
 
         DragonslayerGreatsword dragonslayerGreatsword = new DragonslayerGreatsword(Status.MERCHANT_KALE);
         actions.add(new PurchaseAction(dragonslayerGreatsword, this));
+
+        // Add watering can for sale
+        WateringCan wateringCan = new WateringCan();
+        actions.add(new PurchaseAction(wateringCan, this));
 
         if (this.hasCapability(Ability.SPEAK_ABILITY)) {
             actions.add(new ListenToAction(this));
