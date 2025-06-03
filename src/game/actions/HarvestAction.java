@@ -4,6 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.Plants.FruitTree;
+import game.Plants.Pickable;
 
 /**
  * An action that allows an actor to harvest fruit from a tree.
@@ -13,25 +14,25 @@ import game.Plants.FruitTree;
  */
 public class HarvestAction extends Action {
 
-    private FruitTree tree;
+    private Pickable pickable;
     private boolean isChoppingWithAxe;
 
-    public HarvestAction(FruitTree tree, boolean isChoppingWithAxe) {
-        this.tree = tree;
+    public HarvestAction(FruitTree pickable, boolean isChoppingWithAxe) {
+        this.pickable = pickable;
         this.isChoppingWithAxe = isChoppingWithAxe;
     }
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        return tree.harvest(actor, map);
+        return pickable.harvest(actor, map);
     }
 
     @Override
     public String menuDescription(Actor actor) {
         if (isChoppingWithAxe) {
-            return actor + " chops down the " + tree + " with an axe";
+            return actor + " chops down the " + pickable + " with an axe";
         } else {
-            return actor + " chops down the " + tree + " and gets its fruit";
+            return actor + " chops down the " + pickable + " and gets its fruit";
         }
     }
 }
