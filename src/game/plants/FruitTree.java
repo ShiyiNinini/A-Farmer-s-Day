@@ -1,4 +1,4 @@
-package game.Plants;
+package game.plants;
 
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.actions.HarvestAction;
+import game.actions.CropAction;
 import game.actions.WaterAction;
 import game.actors.Status;
 import game.lands.Soil;
@@ -63,7 +63,7 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
         }
     }
 
-    public String harvest(Actor actor, GameMap map) {
+    public String crop(Actor actor, GameMap map) {
         int staminaCost = this.getHarvestStaminaCost();
 
         if (actor.getAttribute(BaseActorAttributes.STAMINA) < staminaCost) {
@@ -107,11 +107,11 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
         // Check if actor has axe
         boolean hasAxe = actor.hasCapability(Status.AXE);
         if (hasAxe && !hasFruit) {
-            actions.add(new HarvestAction(this, true)); // chopping
+            actions.add(new CropAction(this, true)); // chopping
         }
 
         if (hasAxe && hasFruit) {
-            actions.add(new HarvestAction(this, false)); // harvesting
+            actions.add(new CropAction(this, false)); // harvesting
         }
 
         return actions;

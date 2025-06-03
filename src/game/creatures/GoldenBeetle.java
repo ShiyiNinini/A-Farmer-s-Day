@@ -6,7 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
-import game.Plants.PearTree;
+import game.plants.PearTree;
 import game.actions.*;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actions.Action;
@@ -15,7 +15,6 @@ import edu.monash.fit2099.engine.actions.ActionList;
 import game.actors.NPC;
 import game.actors.Status;
 import game.items.GoldenEgg;
-import game.items.Pear;
 
 /**
  * A special type of NPC called GoldenBeetle that can both produce items and be consumed by actors.

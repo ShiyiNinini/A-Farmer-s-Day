@@ -9,7 +9,6 @@ import edu.monash.fit2099.engine.positions.Location;
  * An apple fruit that can be consumed.
  * Eating an apple restores 20 stamina and 10 health.
  *
- * @author Assistant
  */
 public class Apple extends Fruit {
 

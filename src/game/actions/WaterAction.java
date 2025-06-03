@@ -4,8 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.Plants.FruitTree;
-import game.Plants.Waterable;
+import game.plants.Waterable;
 
 /**
  * An action that allows an actor to water a tree using a watering can.

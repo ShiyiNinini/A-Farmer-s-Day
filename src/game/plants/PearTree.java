@@ -1,4 +1,4 @@
-package game.Plants;
+package game.plants;
 
 import edu.monash.fit2099.engine.items.Item;
 import game.items.Pear;

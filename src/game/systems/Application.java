@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.plants.AppleTree;
 import game.actors.Guts;
 import game.actors.Kale;
 import game.actors.Player;
@@ -12,6 +13,8 @@ import game.actors.Sellen;
 import game.creatures.GoldenBeetle;
 import game.creatures.OmenSheep;
 import game.creatures.SpiritGoats;
+import game.items.Axe;
+import game.items.WateringCan;
 import game.lands.Bloodrose;
 import game.lands.Inheritree;
 import game.items.Talisman;
@@ -91,12 +94,19 @@ public class Application {
         gameMap.addActor(kale, gameMap.at(15, 10));
 
         //Create Guts information.
-        Guts guts = new Guts("Guts", 'g', 500);
+        Guts guts = new Guts();
         gameMap.addActor(guts, gameMap.at(10, 7));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(Inheritree.createInheritreeSeed());
         player.addItemToInventory(Bloodrose.createBloodroseSeed());
+        player.addItemToInventory(AppleTree.createAppleSeed());
+
+        Axe axe = new Axe();
+        player.addItemToInventory(axe);
+
+        WateringCan wateringCan = new WateringCan();
+        player.addItemToInventory(wateringCan);
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());

@@ -9,7 +9,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
-import game.Plants.BananaTree;
+import game.plants.BananaTree;
 import game.actions.*;
 import game.actors.NPC;
 import game.actors.Status;

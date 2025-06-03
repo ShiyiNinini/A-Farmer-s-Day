@@ -23,7 +23,7 @@ public class Banana extends Fruit {
     public String canConsume(Actor actor, Location location){
         if(ifConsume(actor, location)){
             actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 50);
-            actor.modifyAttributeMaximum(BaseActorAttributes.STAMINA, ActorAttributeOperations.INCREASE, 20);
+            actor.modifyAttributeMaximum(BaseActorAttributes.HEALTH, ActorAttributeOperations.INCREASE, 20);
             actor.removeItemFromInventory(this);
             return actor + " consumes Banana and stamina increased by 50.";
         }
