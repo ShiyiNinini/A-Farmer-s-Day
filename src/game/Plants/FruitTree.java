@@ -78,14 +78,13 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
         actor.modifyAttribute(BaseActorAttributes.STAMINA, ActorAttributeOperations.DECREASE, staminaCost);
 
         // Convert back to soil and remove from management
-        Location treeLocation = map.locationOf(actor);
-        for (Exit exit : treeLocation.getExits()) {
-            if (exit.getDestination().getGround() == this) {
-                treeLocation = exit.getDestination();
+        Location actorLocation = map.locationOf(actor);
+        if (actorLocation != null) {
+            for (Exit exit : actorLocation.getExits()) {
+                if (exit.getDestination().getGround() == this) {
+                    actorLocation.setGround(new Soil());
+                }
             }
-        }
-        if (treeLocation != null) {
-            treeLocation.setGround(new Soil());
         }
 
         return actor + " chops the " + this + ".";
