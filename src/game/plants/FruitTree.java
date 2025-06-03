@@ -19,7 +19,7 @@ import game.lands.Soil;
  * This serves as the abstraction that the high-level FarmingManager depends on.
  * All operations are delegated to FarmingManager for centralized management.
  *
- * @author Assistant
+ * @author Shiyi Ni
  */
 public abstract class FruitTree extends Ground implements Waterable, Pickable {
     private int waterCount = 0;
@@ -46,7 +46,16 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
     // Abstract methods that concrete tree classes must implement
     public abstract Item createFruit();
 
-    // Core operations delegated to FarmingManager
+    /**
+     * Waters this tree, potentially causing it to bear fruit.
+     *
+     * If the tree already has fruit, no additional watering is needed.
+     * Otherwise, increments the water count and checks if the tree should now bear fruit.
+     * Provides feedback on watering progress to the player.
+     *
+     * @param actor The actor performing the watering action
+     * @return A string describing the result of the watering action
+     */
     public String water(Actor actor) {
         if (hasFruit) {
             return "The " + this + " already has fruit!";
@@ -63,6 +72,19 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
         }
     }
 
+    /**
+     * Harvests fruit from this tree and/or chops it down, converting the location back to soil.
+     * This method handles both harvesting (if fruit is present) and chopping down the tree.
+     * The actor must have sufficient stamina to perform the action. If the tree has fruit,
+     * it will be added to the actor's inventory before the tree is removed.
+     * <p>
+     * After cropping, the tree location is converted back to {@link Soil}, making the
+     * land available for replanting.
+     *
+     * @param actor The actor performing the crop action
+     * @param map The game map where the action is taking place
+     * @return A string describing the result of the crop action
+     */
     public String crop(Actor actor, GameMap map) {
         int staminaCost = this.getHarvestStaminaCost();
 
@@ -82,7 +104,7 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
         if (actorLocation != null) {
             for (Exit exit : actorLocation.getExits()) {
                 if (exit.getDestination().getGround() == this) {
-                    actorLocation.setGround(new Soil());
+                    exit.getDestination().setGround(new Soil());
                 }
             }
         }
@@ -90,13 +112,27 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
         return actor + " chops the " + this + ".";
     }
 
+    /**
+     * Returns a list of actions that can be performed on this tree by the given actor.
+     * <p>
+     * Available actions depend on the actor's capabilities and the tree's current state:
+     * <ul>
+     *     <li>{@link WaterAction} - Available if actor has a watering can ({@link Status#CAN})
+     *         and tree doesn't have fruit yet</li>
+     *     <li>{@link CropAction} (chopping) - Available if actor has an axe ({@link Status#AXE})
+     *         and tree doesn't have fruit</li>
+     *     <li>{@link CropAction} (harvesting) - Available if actor has an axe and tree has fruit</li>
+     * </ul>
+     * </p>
+     *
+     * @param actor The actor who might perform actions on this tree
+     * @param location The location of this tree
+     * @param direction The direction from the actor to this tree (unused in current implementation)
+     * @return An ActionList containing all valid actions the actor can perform on this tree
+     */
     @Override
     public ActionList allowableActions(Actor actor, Location location, String direction) {
         ActionList actions = new ActionList();
-
-        if (direction.isEmpty()) {
-            return actions;
-        }
 
         // Check if actor has watering can and tree can be watered
         boolean hasWateringCan = actor.hasCapability(Status.CAN);
