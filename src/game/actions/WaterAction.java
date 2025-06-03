@@ -5,7 +5,6 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
 import game.Plants.FruitTree;
-import game.Plants.FarmingManager;
 
 /**
  * An action that allows an actor to water a tree using a watering can.
@@ -25,10 +24,8 @@ public class WaterAction extends Action {
 
     @Override
     public String execute(Actor actor, GameMap map) {
-        String result = tree.water(actor, map);
-
-        FarmingManager manager = new FarmingManager();
-        String tip = manager.getFarmingTip(tree);
+        String result = tree.water(actor);
+        String tip = tree.getFarmingTip(tree);
 
         return result + " " + tip;
     }
