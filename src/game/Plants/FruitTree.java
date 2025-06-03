@@ -5,6 +5,7 @@ import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.actors.attributes.ActorAttributeOperations;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.items.Item;
+import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
@@ -43,8 +44,6 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
     }
 
     // Abstract methods that concrete tree classes must implement
-    public abstract int getRequiredWaterCount();
-    public abstract int getHarvestStaminaCost();
     public abstract Item createFruit();
 
     // Core operations delegated to FarmingManager
@@ -80,30 +79,16 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
 
         // Convert back to soil and remove from management
         Location treeLocation = map.locationOf(actor);
+        for (Exit exit : treeLocation.getExits()) {
+            if (exit.getDestination().getGround() == this) {
+                treeLocation = exit.getDestination();
+            }
+        }
         if (treeLocation != null) {
             treeLocation.setGround(new Soil());
         }
 
-        return actor + " harvests the " + this + ".";
-    }
-
-    public int getWaterCount() {
-        return waterCount;
-    }
-
-    /**
-     * Get farming tip for a FruitTree.
-     */
-    public String getFarmingTip(FruitTree tree) {
-
-        if (waterCount == 0) {
-            return "Tip: Start watering this tree to help it grow!";
-        } else if (waterCount < tree.getRequiredWaterCount()) {
-            int needed = tree.getRequiredWaterCount() - waterCount;
-            return "Tip: " + needed + " more waterings needed for fruit!";
-        } else {
-            return "Tip: This tree is ready to harvest!";
-        }
+        return actor + " chops the " + this + ".";
     }
 
     @Override
