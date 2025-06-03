@@ -6,4 +6,6 @@ import edu.monash.fit2099.engine.positions.GameMap;
 
 public interface Pickable {
     String harvest(Actor actor, GameMap map);
+
+    int getHarvestStaminaCost();
 }
