@@ -3,9 +3,7 @@ package game.actions;
 import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import edu.monash.fit2099.engine.positions.Location;
 import game.Plants.FruitTree;
-import game.Plants.FarmingManager;
 
 /**
  * An action that allows an actor to harvest fruit from a tree.
