@@ -84,6 +84,7 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
             return new DoNothingAction();
         }
         if (this.offSpring(this, map.locationOf(this))) {
+            actionList.add(new ProduceAction(this));
             return new ProduceAction(this);
         }
         return super.playTurn(actions, lastAction, map, display);
