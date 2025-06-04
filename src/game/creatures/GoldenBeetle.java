@@ -60,6 +60,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
     public GoldenBeetle(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
         super(name, displayChar, hitPoints,randomBehaviour);
         this.behaviours.add(new WanderBehaviour());
+
     }
 
     /**
@@ -114,11 +115,13 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
         Location currentLocation = map.locationOf(this);
 
         if (this.offSpring(this, currentLocation)) {
+            actionList.add(new ProduceAction(this));
             return new ProduceAction(this);
         }
 
         if (isFollowing && followTarget != null && map.contains(followTarget)) {
             FollowBehaviour followBehaviour = new FollowBehaviour(followTarget);
+            actionList.add(followBehaviour.getAction(this,map));
             Action followAction = followBehaviour.getAction(this, map);
             if (followAction != null) {
                 return followAction;
