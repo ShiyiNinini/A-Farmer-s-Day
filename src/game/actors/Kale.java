@@ -36,8 +36,8 @@ public class Kale extends NPC implements Speakable {
      * @param displayChar the character that will represent Kale in the display
      * @param hitPoints   Kale's starting hit points
      */
-    public Kale(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public Kale(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);

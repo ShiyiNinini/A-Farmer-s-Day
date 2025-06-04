@@ -36,7 +36,7 @@ public class Guts extends AttackNPC implements Speakable {
      * @param hitPoints   ignored as Guts always has 500 hit points
      */
     public Guts(String name, char displayChar, int hitPoints) {
-        super("Guts", 'g', 500);
+        super("Guts", 'g', 500,false);
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
