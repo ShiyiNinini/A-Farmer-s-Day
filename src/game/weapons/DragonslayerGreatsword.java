@@ -36,7 +36,14 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
      */
     @Override
     public int getPrice() {
-        return status == Status.MERCHANT_SELLEN ? 1500 : 1700;
+        if (status == Status.MERCHANT_KALE) {
+            return 1700;
+        }
+
+        if (status == Status.MERCHANT_SELLEN) {
+            return 1500;
+        }
+        return 0;
     }
 
     /**
