@@ -10,6 +10,7 @@ import game.actors.Kale;
 import game.actors.Player;
 import game.actors.Sellen;
 import game.creatures.GoldenBeetle;
+import game.creatures.Limveld;
 import game.creatures.OmenSheep;
 import game.creatures.SpiritGoats;
 import game.lands.Bloodrose;
@@ -93,6 +94,11 @@ public class Application {
         //Create Guts information.
         Guts guts = new Guts("Guts", 'g', 500);
         gameMap.addActor(guts, gameMap.at(10, 7));
+
+        //Create Limveld information.
+        Limveld limveld = new Limveld("Limveld", 'T', 1000);
+        gameMap.addActor(limveld, gameMap.at(262
+                , 11));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(Inheritree.createInheritreeSeed());
