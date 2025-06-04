@@ -114,16 +114,12 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
 
     /**
      * Returns a list of actions that can be performed on this tree by the given actor.
-     * <p>
      * Available actions depend on the actor's capabilities and the tree's current state:
-     * <ul>
-     *     <li>{@link WaterAction} - Available if actor has a watering can ({@link Status#CAN})
-     *         and tree doesn't have fruit yet</li>
-     *     <li>{@link CropAction} (chopping) - Available if actor has an axe ({@link Status#AXE})
-     *         and tree doesn't have fruit</li>
-     *     <li>{@link CropAction} (harvesting) - Available if actor has an axe and tree has fruit</li>
-     * </ul>
-     * </p>
+     * {@link WaterAction} - Available if actor has a watering can ({@link Status#CAN})
+     * and tree doesn't have fruit yet
+     * {@link CropAction} (chopping) - Available if actor has an axe ({@link Status#AXE})
+     *  and tree doesn't have fruit
+     * {@link CropAction} (harvesting) - Available if actor has an axe and tree has fruit
      *
      * @param actor The actor who might perform actions on this tree
      * @param location The location of this tree
