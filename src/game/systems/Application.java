@@ -113,24 +113,24 @@ public class Application {
 
 
         //Create omen sheep information.
-        OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
+        OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15,false);
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
 
         //Create spiritGoats information.
-        SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
+        SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10,false);
         gameMap.addActor(spiritGoats, gameMap.at(24, 14));
 
         //Create GoldenBeetle information
-        GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25);
+        GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25,false);
         gameMap.addActor(goldenBeetle, gameMap.at(23,14));
 
         //Create Sellen information.
-        Sellen sellen = new Sellen("Sellen", 's', 150);
+        Sellen sellen = new Sellen("Sellen", 's', 150,false);
         gameMap.addActor(sellen, gameMap.at(19, 14));
 
         //Create Kale information.
-        Kale kale = new Kale("Kale", 'k', 200);
+        Kale kale = new Kale("Kale", 'k', 200,false);
         gameMap.addActor(kale, gameMap.at(15, 10));
 
         //Create Guts information.
@@ -145,14 +145,14 @@ public class Application {
         gameMap.at(24, 11).addItem(new Talisman());
 
         //Creatures for Limveld
-        OmenSheep omenSheep1= new OmenSheep("Omen sheep", 'm', 75,15);
+        OmenSheep omenSheep1= new OmenSheep("Omen sheep", 'm', 75,15,true);
         Limveld.addActor(omenSheep1, Limveld.at(1, 1));
 
-        SpiritGoats spiritGoats1 = new SpiritGoats("Spirit goats", 'y', 50, 10);
+        SpiritGoats spiritGoats1 = new SpiritGoats("Spirit goats", 'y', 50, 10,true);
         Limveld.addActor(spiritGoats1, Limveld.at(3, 4));
 
         //Create GoldenBeetle information
-        GoldenBeetle goldenBeetle1 = new GoldenBeetle("Golden Beetle",'b',25);
+        GoldenBeetle goldenBeetle1 = new GoldenBeetle("Golden Beetle",'b',25,true);
         Limveld.addActor(goldenBeetle1, Limveld.at(2,9));
 
 
