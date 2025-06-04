@@ -48,7 +48,6 @@ public abstract class FruitTree extends Ground implements Waterable, Pickable {
 
     /**
      * Waters this tree, potentially causing it to bear fruit.
-     *
      * If the tree already has fruit, no additional watering is needed.
      * Otherwise, increments the water count and checks if the tree should now bear fruit.
      * Provides feedback on watering progress to the player.
