@@ -57,8 +57,8 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      * @param hitPoints   the starting hit points of the beetle
      * @author Najah Zumana
      */
-    public GoldenBeetle(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public GoldenBeetle(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.behaviours.add(new WanderBehaviour());
     }
 
@@ -90,7 +90,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      */
     @Override
     public String canProduction(Actor actor, Location location) {
-        GoldenEgg goldenEgg = new GoldenEgg();
+        GoldenEgg goldenEgg = new GoldenEgg(this.randomBehaviour);
         location.addItem(goldenEgg);
         return actor + " laid a golden beetle egg.";
     }
@@ -125,24 +125,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
             }
         }
 
-        /*
-        for (Exit exit : currentLocation.getExits()) {
-            Location destination = exit.getDestination();
-            if (map.isAnActorAt(destination)) {
-                Actor actor = map.getActorAt(destination);
-                if (actor.hasCapability(Status.FOLLOWABLE)) {
-                    followTarget = actor;
-                    isFollowing = true;
-                    FollowBehaviour followBehaviour = new FollowBehaviour(followTarget);
-                    Action followAction = followBehaviour.getAction(this, map);
-                    if (followAction != null) {
-                        return followAction;
-                    }
-                }
-            }
-        }
 
-         */
 
         return super.playTurn(actions, lastAction, map, display);
     }
@@ -210,11 +193,6 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
                     followTarget = actor;
                     isFollowing = true;
                     break;
-                    //FollowBehaviour followBehaviour = new FollowBehaviour(followTarget);
-                   // Action followAction = followBehaviour.getAction(this, map);
-                    //if (followAction != null) {
-                        //return followAction;
-                    //}
                 }
             }
         }
