@@ -8,10 +8,7 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.AttackAction;
-import game.actions.FollowBehaviour;
-import game.actions.ProduceAbility;
-import game.actions.ProduceAction;
-import game.creatures.GoldenBeetle;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,10 +24,12 @@ import java.util.Random;
  *   <li>Can be attacked by players (if they have HOSTILE_TO_ENEMY capability)</li>
  *   <li>Can engage in dialogue (if they have SPEAK_ABILITY capability)</li>
  * </ul>
- * 
+ *
  * @author Wanyue Li
  */
 public abstract class NPC extends Actor {
+    protected ActionList actionList = new ActionList();
+
     protected List<Behaviour> behaviours = new ArrayList<>();
     protected final boolean randomBehaviour;
     private final Random rand = new Random();
@@ -62,6 +61,7 @@ public abstract class NPC extends Actor {
      * @return the Action to be performed
      */
 
+    /*
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (randomBehaviour) {
@@ -104,43 +104,58 @@ public abstract class NPC extends Actor {
         System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
         return new DoNothingAction();
     }
+    */
 
-
-
-
-
-    /*
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (randomBehaviour) {
-            System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM behavior.");
-            if (!behaviours.isEmpty()) {
-                Behaviour chosenBehaviour = behaviours.get(rand.nextInt(behaviours.size()));
-                System.out.println("[DEBUG] Chosen Behavior: " + chosenBehaviour.getClass().getSimpleName());
-                Action action = chosenBehaviour.getAction(this, map);
+            System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM action.");
+
+            // Gather all possible actions from NPC itself
+            ActionList availableActions = new ActionList();
+
+            // Add behavior-based actions
+            for (Behaviour behaviour : behaviours) {
+                Action action = behaviour.getAction(this, map);
                 if (action != null) {
-                    return action;
+                    availableActions.add(action);
                 }
             }
-            System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
-            return new DoNothingAction(); // No valid behavior → do nothing
+
+            // Add dynamically assigned actions (registered by subclasses)
+            availableActions.add(actionList);
+
+            // Randomly select an action if available
+            if (availableActions.size() > 0) {
+                Action selectedAction = availableActions.get(rand.nextInt(availableActions.size()));
+                System.out.println("[DEBUG] Selected Action: " + selectedAction.menuDescription(this));
+                return selectedAction;
+            }
+
+            System.out.println("[DEBUG] No valid action found. Doing nothing.");
+            return new DoNothingAction();
         }
 
-        System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is executing behaviors SEQUENTIALLY.");
-        // Default sequential behavior execution
+        // Default sequential execution
         for (Behaviour behaviour : behaviours) {
             Action action = behaviour.getAction(this, map);
             if (action != null) {
-                System.out.println("[DEBUG] Executing Behavior: " + behaviour.getClass().getSimpleName());
                 return action;
             }
         }
+
+
 
         System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
         return new DoNothingAction();
     }
 
-     */
+
+
+
+
+
+
 
 
 
