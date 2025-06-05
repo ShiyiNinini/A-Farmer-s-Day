@@ -17,13 +17,13 @@ import game.actions.Monologue;
  * Kale is a lonely merchant who sells weapons to other actors.
  * He has various monologues that reflect his solitary life as a traveling merchant
  * and can offer different dialogues based on the player's condition.
- * 
+ *
  * @author Wanyue Li
- * @see NPC
+ * @see FavorabilityNPC
  * @see Speakable
  * @see PurchaseAction
  */
-public class Kale extends NPC implements Speakable {
+public class Kale extends FavorabilityNPC implements Speakable {
     /**
      * The monologue system for Kale, containing his various dialogue options.
      */
@@ -55,7 +55,7 @@ public class Kale extends NPC implements Speakable {
     private void initializeMonologues() {
         // Basic monologue
         monologue.addBaseMonologue("A merchant's life is a lonely one. But the roads… they whisper secrets to those who listen.");
-        
+
         // Conditional monologue
         monologue.addConditionalMonologue("LOW_RUNES", "Ah, hard times, I see. Keep your head low and your blade sharp.");
         monologue.addConditionalMonologue("EMPTY_INVENTORY", "Not a scrap to your name? Even a farmer should carry a trinket or two.");
@@ -77,17 +77,17 @@ public class Kale extends NPC implements Speakable {
         if (actor.getBalance() < 500) {
             return monologue.getConditionalMonologue("LOW_RUNES");
         }
-        
+
         if (actor.getItemInventory().isEmpty()) {
             return monologue.getConditionalMonologue("EMPTY_INVENTORY");
         }
-        
+
         // check the surrounding environment
         Location actorLocation = map.locationOf(actor);
         if (actorLocation != null && actorLocation.getGround().hasCapability(Status.CURSED_ENTITIES)) {
             return monologue.getConditionalMonologue("SURROUND_CURSE");
         }
-        
+
         // Basic monologue
         return monologue.getRandomMonologue(actor, map);
     }

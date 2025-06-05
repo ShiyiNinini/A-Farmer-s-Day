@@ -18,8 +18,8 @@ import game.creatures.GoldenBeetle;
  * Created by:
  * @author Najah Zumana
  * Modified by:
+ * @authorLi Wanyue
  * @author Yang Derun
- * @author Yang Fucheng
  */
 public class GoldenEgg extends Egg {
     /**
