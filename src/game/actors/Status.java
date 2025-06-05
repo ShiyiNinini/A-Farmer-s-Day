@@ -13,6 +13,7 @@ public enum Status {
     FOLLOWABLE,
     MERCHANT_SELLEN,
     MERCHANT_KALE,
-    BOSS_LEAF,
-    BOSS_BRANCK
+    AXE,
+    TRADABLE,
+    CAN
 }

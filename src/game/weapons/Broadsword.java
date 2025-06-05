@@ -10,7 +10,7 @@ import game.actors.Status;
 /**
  * A broadsword weapon that can be purchased from merchants in the game.
  * Extends WeaponItem and implements Purchasable interface to enable buying functionality.
- * @author Shiyi Ni
+ * @author Shiyi Ni, Li Wanyue
  */
 public class Broadsword extends WeaponItem implements Purchasable {
     private Status status;
@@ -22,6 +22,7 @@ public class Broadsword extends WeaponItem implements Purchasable {
     public Broadsword(Status merchantStatus) {
         super("Broadsword", 'b', 30, "slashes", 50);
         this.status = merchantStatus;
+        this.addCapability(Status.TRADABLE);
     }
 
     /**
@@ -31,7 +32,14 @@ public class Broadsword extends WeaponItem implements Purchasable {
      */
     @Override
     public int getPrice() {
-        return status == Status.MERCHANT_SELLEN ? 100 : 150;
+        if (status == Status.MERCHANT_SELLEN) {
+            return 100;
+        }
+
+        if (status == Status.MERCHANT_KALE) {
+            return 150;
+        }
+        return 0;
     }
 
     /**
@@ -58,6 +66,7 @@ public class Broadsword extends WeaponItem implements Purchasable {
     /**
      * Returns the actual item instance that will be added to the buyer's inventory.
      */
+    @Override
     public Item getPurchased() {
         return this;
     }

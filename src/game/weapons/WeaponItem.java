@@ -16,7 +16,7 @@ import java.util.Random;
  * Class representing items that can be used as a weapon.
  * @author Adrian Kristanto
  */
-public class WeaponItem extends Item implements Weapon {
+public abstract class WeaponItem extends Item implements Weapon {
     private static final float DEFAULT_DAMAGE_MULTIPLIER = 1.0f;
     private int damage;
     private int hitRate;
@@ -135,7 +135,7 @@ public class WeaponItem extends Item implements Weapon {
 
         for (Item item : inventory) {
             if (item != this && item.getClass().equals(this.getClass())) {
-                ((WeaponItem) item).increaseQuantity(1);
+                this.increaseQuantity(1);
                 foundSameWeapon = true;
                 break;
             }

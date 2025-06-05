@@ -1,10 +1,12 @@
 package game.systems;
 
+import edu.monash.fit2099.engine.actions.MoveActorAction;
 import edu.monash.fit2099.engine.actors.attributes.BaseActorAttribute;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.plants.AppleTree;
 import game.actors.Guts;
 import game.actors.Kale;
 import game.actors.Player;
@@ -13,6 +15,7 @@ import game.creatures.GoldenBeetle;
 import game.creatures.Limveld;
 import game.creatures.OmenSheep;
 import game.creatures.SpiritGoats;
+import game.items.Teleport;
 import game.lands.Bloodrose;
 import game.lands.Inheritree;
 import game.items.Talisman;
@@ -36,6 +39,7 @@ public class Application {
 
         FancyGroundFactory groundFactory = new FancyGroundFactory(new Blight(),
                 new Wall(), new Floor(), new Soil());
+        GameMap gameMap;
 
         List<String> map = Arrays.asList(
                 "xxxx...xxxxxxxxxxxxxxxxxxxxxxx........xx",
@@ -54,8 +58,28 @@ public class Application {
                 "xxxxx..xxxxxxxxxxx.........xxxxx......xx",
                 "xxxxx..xxxxxxxxxxxx.......xxxxxx......xx");
 
-        GameMap gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
+        gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
         world.addGameMap(gameMap);
+
+
+
+
+        List<String> Limveldmap = Arrays.asList(
+                ".............xxxx",
+                "..............xxx",
+                "................x",
+                ".................",
+                "................x",
+                "...............xx",
+                "..............xxx",
+                "..............xxx",
+                "..............xxx",
+                ".............xxxx",
+                ".............xxxx",
+                "....xxx.....xxxxx",
+                "....xxxx...xxxxxx");
+        GameMap Limveld = new GameMap("Limveld", groundFactory, Limveldmap);
+        world.addGameMap(Limveld);
 
         // BEHOLD, ELDEN THING!
         for (String line : FancyMessage.TITLE.split("\n")) {
@@ -67,32 +91,52 @@ public class Application {
             }
         }
 
+        Teleport teleportCircle = new Teleport("Teleport Circle",'A',false);
+        teleportCircle.addTeleportAction(new MoveActorAction(Limveld.at(1,12),"Limveld"));
+        gameMap.at(14,12).addItem(teleportCircle);
+
+
+        Teleport teleportCircleLimveld = new Teleport("Teleport Circle Livelend",'A',false);
+        teleportCircleLimveld.addTeleportAction(new MoveActorAction(gameMap.at(14,12)," to Valeey !"));
+        Limveld.at(1,12).addItem(teleportCircleLimveld);
+
+
+
+
+
+
+
+
+
+
         //Create player information.
         Player player = new Player("Farmer", '@', 100, new BaseActorAttribute(200));
         world.addPlayer(player, gameMap.at(23, 10));
 
+
         //Create omen sheep information.
-        OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15);
+        OmenSheep omenSheep = new OmenSheep("Omen sheep", 'm', 75,15,false);
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
+
         //Create spiritGoats information.
-        SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10);
+        SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10,false);
         gameMap.addActor(spiritGoats, gameMap.at(24, 14));
 
         //Create GoldenBeetle information
-        GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25);
+        GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25,false);
         gameMap.addActor(goldenBeetle, gameMap.at(23,14));
 
         //Create Sellen information.
-        Sellen sellen = new Sellen("Sellen", 's', 150);
+        Sellen sellen = new Sellen("Sellen", 's', 150,false);
         gameMap.addActor(sellen, gameMap.at(19, 14));
 
         //Create Kale information.
-        Kale kale = new Kale("Kale", 'k', 200);
+        Kale kale = new Kale("Kale", 'k', 200,false);
         gameMap.addActor(kale, gameMap.at(15, 10));
 
         //Create Guts information.
-        Guts guts = new Guts("Guts", 'g', 500);
+        Guts guts = new Guts();
         gameMap.addActor(guts, gameMap.at(10, 7));
 
         //Create Limveld information.
@@ -102,9 +146,29 @@ public class Application {
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(Inheritree.createInheritreeSeed());
         player.addItemToInventory(Bloodrose.createBloodroseSeed());
+        player.addItemToInventory(AppleTree.createAppleSeed());
+
+        Axe axe = new Axe();
+        player.addItemToInventory(axe);
+
+        WateringCan wateringCan = new WateringCan();
+        player.addItemToInventory(wateringCan);
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
+
+        //Creatures for Limveld
+        OmenSheep omenSheep1= new OmenSheep("Omen sheep", 'm', 75,15,true);
+        Limveld.addActor(omenSheep1, Limveld.at(1, 1));
+
+        SpiritGoats spiritGoats1 = new SpiritGoats("Spirit goats", 'y', 50, 10,true);
+        Limveld.addActor(spiritGoats1, Limveld.at(3, 4));
+
+        //Create GoldenBeetle information
+        GoldenBeetle goldenBeetle1 = new GoldenBeetle("Golden Beetle",'b',25,true);
+        Limveld.addActor(goldenBeetle1, Limveld.at(2,9));
+
+
 
         world.run();
     }

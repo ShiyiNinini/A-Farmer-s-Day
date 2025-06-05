@@ -106,7 +106,7 @@ public class HatchingConditionManager implements HatchingCondition {
      * @param egg the egg that is hatching
      */
     @Override
-    public void hatch(Location currentLocation, Egg egg) {
+    public void hatch(Location currentLocation, Egg egg,boolean randomBehaviour) {
         // First try environment-based hatching
         for (Map.Entry<Status, Consumer<Location>> entry : environmentSpawners.entrySet()) {
             Status groundType = entry.getKey();

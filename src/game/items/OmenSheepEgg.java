@@ -16,9 +16,10 @@ import game.creatures.OmenSheep;
  * The egg is also removed from the actor's inventory after consumption.
  * </p>
  *
- * @author Yang Derun
+ * @author Yang Derun, Li Wanyue
  */
 public class OmenSheepEgg extends Egg {
+
     /**
      * Constructor for {@code OmenSheepEgg}.
      * Initializes the egg with:
@@ -35,8 +36,9 @@ public class OmenSheepEgg extends Egg {
      *     </li>
      * </ul>
      */
-    public OmenSheepEgg() {
-        super("Omen Sheep Egg", '0', true, createHatchingConditionManager());
+    public OmenSheepEgg(boolean randomBehaviour) {
+        super("Omen Sheep Egg", '0', true, createHatchingConditionManager(randomBehaviour),randomBehaviour);
+
     }
 
     /**
@@ -44,19 +46,19 @@ public class OmenSheepEgg extends Egg {
      *
      * @return a configured HatchingConditionManager
      */
-    private static HatchingConditionManager createHatchingConditionManager() {
+    private static HatchingConditionManager createHatchingConditionManager(boolean randomBehaviour) {
         HatchingConditionManager manager = new HatchingConditionManager();
 
         // Regular Omen Sheep near grace ground
         manager.addEnvironmentCondition(Status.GRACE_ENTITIES, location -> {
-            OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
+            OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15,randomBehaviour);
             location.addActor(sheep);
         });
 
 
         // Add time-based spawner for default hatching after 3 turns
         manager.addTimeCondition(3, location -> {
-            OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15);
+            OmenSheep sheep = new OmenSheep("Omen Sheep", 'm', 75, 15,randomBehaviour);
             location.addActor(sheep);
         });
 

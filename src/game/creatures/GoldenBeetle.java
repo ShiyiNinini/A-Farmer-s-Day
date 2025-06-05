@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
+import game.plants.PearTree;
 import game.actions.*;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actions.Action;
@@ -57,9 +58,10 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      * @param hitPoints   the starting hit points of the beetle
      * @author Najah Zumana
      */
-    public GoldenBeetle(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public GoldenBeetle(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.behaviours.add(new WanderBehaviour());
+
     }
 
     /**
@@ -90,7 +92,7 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
      */
     @Override
     public String canProduction(Actor actor, Location location) {
-        GoldenEgg goldenEgg = new GoldenEgg();
+        GoldenEgg goldenEgg = new GoldenEgg(this.randomBehaviour);
         location.addItem(goldenEgg);
         return actor + " laid a golden beetle egg.";
     }
@@ -114,32 +116,20 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
         Location currentLocation = map.locationOf(this);
 
         if (this.offSpring(this, currentLocation)) {
+            actionList.add(new ProduceAction(this));
             return new ProduceAction(this);
         }
 
         if (isFollowing && followTarget != null && map.contains(followTarget)) {
             FollowBehaviour followBehaviour = new FollowBehaviour(followTarget);
+            actionList.add(followBehaviour.getAction(this,map));
             Action followAction = followBehaviour.getAction(this, map);
             if (followAction != null) {
                 return followAction;
             }
         }
 
-        for (Exit exit : currentLocation.getExits()) {
-            Location destination = exit.getDestination();
-            if (map.isAnActorAt(destination)) {
-                Actor actor = map.getActorAt(destination);
-                if (actor.hasCapability(Status.FOLLOWABLE)) {
-                    followTarget = actor;
-                    isFollowing = true;
-                    FollowBehaviour followBehaviour = new FollowBehaviour(followTarget);
-                    Action followAction = followBehaviour.getAction(this, map);
-                    if (followAction != null) {
-                        return followAction;
-                    }
-                }
-            }
-        }
+
 
         return super.playTurn(actions, lastAction, map, display);
     }
@@ -194,7 +184,39 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
     @Override
     public ActionList allowableActions(Actor otherActor, String direction, GameMap map) {
         ActionList actionList = super.allowableActions(otherActor, direction, map);
+
         actionList.add(new ConsumeAction(this));
+
+        Location currentLocation = map.locationOf(this);
+
+        for (Exit exit : currentLocation.getExits()) {
+            Location destination = exit.getDestination();
+            if (map.isAnActorAt(destination)) {
+                Actor actor = map.getActorAt(destination);
+                if (actor.hasCapability(Status.FOLLOWABLE)) {
+                    followTarget = actor;
+                    isFollowing = true;
+                    break;
+                }
+            }
+        }
+
         return actionList;
+    }
+
+    /**
+     * Handles what happens when the GoldenBeetle dies.
+     * Drops a Pear Seed at its location before being removed from the map.
+     *
+     * @param actor the actor who killed this GoldenBeetle
+     * @param map   the game map where the death occurred
+     * @return a string describing what happened
+     */
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+        Location currentLocation = map.locationOf(this);
+        currentLocation.addItem(PearTree.createPearSeed());
+        map.removeActor(this);
+        return this + " met their demise in the hand of " + actor + " and dropped a Pear Seed.";
     }
 }

@@ -7,6 +7,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
+import game.actors.Status;
 import game.creatures.OmenSheep;
 
 /**
@@ -21,6 +22,7 @@ public class Katana extends WeaponItem implements Purchasable {
      */
     public Katana() {
         super("Katana", 'j', 50, "delivers", 60);
+        this.addCapability(Status.TRADABLE);
     }
 
     /**
@@ -74,7 +76,7 @@ public class Katana extends WeaponItem implements Purchasable {
         for (Exit exit : location.getExits()) {
             Location destination = exit.getDestination();
             if (!destination.containsAnActor()) {
-                destination.addActor(new OmenSheep("Omen Sheep", 'm', 75, 15));
+                destination.addActor(new OmenSheep("Omen Sheep", 'm', 75, 15,false));
                 break;
             }
         }

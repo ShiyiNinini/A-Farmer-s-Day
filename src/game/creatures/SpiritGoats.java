@@ -9,6 +9,7 @@ import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Ground;
 import edu.monash.fit2099.engine.positions.Location;
+import game.plants.BananaTree;
 import game.actions.*;
 import game.actors.NPC;
 import game.actors.Status;
@@ -28,8 +29,8 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
      * @param displayChar the character that will represent the SpiritGoats in the display
      * @param hitPoints   the SpiritGoats's starting hit points
      */
-    public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime) {
-        super(name, displayChar, hitPoints);
+    public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.behaviours.add(new WanderBehaviour());
         this.gameTime  = new GameTime(gameTime);
@@ -53,7 +54,8 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
             for (Exit exit: location.getExits()){
                 Location nextLocation = exit.getDestination();
                 if(!nextLocation.containsAnActor() && !nextLocation.getGround().hasCapability(LandStatus.WALL)){
-                    SpiritGoats newGoats = new SpiritGoats("Spirit Goat", 'y', 50, 10);
+                    //
+                    SpiritGoats newGoats = new SpiritGoats("Spirit Goat", 'y', 50, 10,this.randomBehaviour);
                     nextLocation.addActor(newGoats);
                     return actor + " produced a new Spirit Goat.";
                 }
@@ -83,6 +85,7 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
             return new DoNothingAction();
         }
         if (this.offSpring(this, map.locationOf(this))) {
+            actionList.add(new ProduceAction(this));
             return new ProduceAction(this);
         }
         return super.playTurn(actions, lastAction, map, display);
@@ -96,5 +99,21 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
             return actions;
         }
         return super.allowableActions(otherActor, direction, map);
+    }
+
+    /**
+     * Handles what happens when the SpiritGoats dies.
+     * Drops a Banana Seed at its location before being removed from the map.
+     *
+     * @param actor the actor who killed this SpiritGoats
+     * @param map   the game map where the death occurred
+     * @return a string describing what happened
+     */
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+        Location currentLocation = map.locationOf(this);
+        currentLocation.addItem(BananaTree.createBananaSeed());
+        map.removeActor(this);
+        return this + " met their demise in the hand of " + actor + " and dropped a Banana Seed.";
     }
 }

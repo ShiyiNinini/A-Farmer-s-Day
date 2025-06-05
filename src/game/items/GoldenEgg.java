@@ -18,8 +18,8 @@ import game.creatures.GoldenBeetle;
  * Created by:
  * @author Najah Zumana
  * Modified by:
+ * @authorLi Wanyue
  * @author Yang Derun
- * @author Yang Fucheng
  */
 public class GoldenEgg extends Egg {
     /**
@@ -32,8 +32,8 @@ public class GoldenEgg extends Egg {
      *     <li>Hatching conditions: Different variants of Golden Beetle based on surrounding ground</li>
      * </ul>
      */
-    public GoldenEgg() {
-        super("Golden Egg", '0', true, createHatchingConditionManager());
+    public GoldenEgg(boolean randomBehaviour) {
+        super("Golden Egg", '0', true, createHatchingConditionManager(randomBehaviour),randomBehaviour);
     }
 
     /**
@@ -41,10 +41,10 @@ public class GoldenEgg extends Egg {
      *
      * @return a configured HatchingConditionManager
      */
-    private static HatchingConditionManager createHatchingConditionManager() {
+    private static HatchingConditionManager createHatchingConditionManager(boolean randomBehaviour) {
         HatchingConditionManager manager = new HatchingConditionManager();
         manager.addEnvironmentCondition(Status.CURSED_ENTITIES, location -> {
-            GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25);
+            GoldenBeetle beetle = new GoldenBeetle("Golden Beetle", 'b', 25,randomBehaviour);
             location.addActor(beetle);
         });
 

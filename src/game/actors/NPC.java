@@ -8,10 +8,11 @@ import edu.monash.fit2099.engine.actors.Behaviour;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.GameMap;
 import game.actions.AttackAction;
-import game.actions.WanderBehaviour;
+
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * An abstract class representing a Non-Player Character (NPC) in the game.
@@ -23,11 +24,18 @@ import java.util.List;
  *   <li>Can be attacked by players (if they have HOSTILE_TO_ENEMY capability)</li>
  *   <li>Can engage in dialogue (if they have SPEAK_ABILITY capability)</li>
  * </ul>
- * 
+ *
  * @author Wanyue Li
  */
 public abstract class NPC extends Actor {
+    protected ActionList actionList = new ActionList();
+
     protected List<Behaviour> behaviours = new ArrayList<>();
+    protected final boolean randomBehaviour;
+    private final Random rand = new Random();
+
+    ////protected Map<Integer, Behaviour> behaviours = new TreeMap<>();
+    //protected BehaviorSelector behaviorSelector;
 
     /**
      * Constructor for the NPC class.
@@ -37,8 +45,9 @@ public abstract class NPC extends Actor {
      * @param displayChar the character that will represent the NPC in the display
      * @param hitPoints   the NPC's starting hit points
      */
-    public NPC(String name, char displayChar, int hitPoints) {
+    public NPC(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
         super(name, displayChar, hitPoints);
+        this.randomBehaviour = randomBehaviour;
     }
 
     /**
@@ -51,15 +60,105 @@ public abstract class NPC extends Actor {
      * @param display    the I/O object to which messages may be written
      * @return the Action to be performed
      */
+
+    /*
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (randomBehaviour) {
+            System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM action.");
+
+            // Create a list of all available actions: behaviours + class-specific actions
+            List<Action> allPossibleActions = new ArrayList<>();
+
+            // Add actions from behaviors
+            for (Behaviour behaviour : behaviours) {
+                Action action = behaviour.getAction(this, map);
+                if (action != null) {
+                    allPossibleActions.add(action);
+                }
+            }
+
+
+
+            // If valid actions exist, pick one at random
+            if (!allPossibleActions.isEmpty()) {
+                Action selectedAction = allPossibleActions.get(rand.nextInt(allPossibleActions.size()));
+                System.out.println("[DEBUG] Selected Action: " + selectedAction.getClass().getSimpleName());
+                return selectedAction;
+            }
+
+            System.out.println("[DEBUG] No valid action found. Doing nothing.");
+            return new DoNothingAction(); // No valid action → do nothing
+        }
+
+        // Default sequential behavior execution
+        System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is executing behaviors SEQUENTIALLY.");
         for (Behaviour behaviour : behaviours) {
             Action action = behaviour.getAction(this, map);
-            if (action != null)
+            if (action != null) {
+                System.out.println("[DEBUG] Executing Behavior: " + behaviour.getClass().getSimpleName());
                 return action;
+            }
         }
+
+        System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
         return new DoNothingAction();
     }
+    */
+
+    @Override
+    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
+        if (randomBehaviour) {
+            System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM action.");
+
+            // Gather all possible actions from NPC itself
+            ActionList availableActions = new ActionList();
+
+            // Add behavior-based actions
+            for (Behaviour behaviour : behaviours) {
+                Action action = behaviour.getAction(this, map);
+                if (action != null) {
+                    availableActions.add(action);
+                }
+            }
+
+            // Add dynamically assigned actions (registered by subclasses)
+            availableActions.add(actionList);
+
+            // Randomly select an action if available
+            if (availableActions.size() > 0) {
+                Action selectedAction = availableActions.get(rand.nextInt(availableActions.size()));
+                System.out.println("[DEBUG] Selected Action: " + selectedAction.menuDescription(this));
+                return selectedAction;
+            }
+
+            System.out.println("[DEBUG] No valid action found. Doing nothing.");
+            return new DoNothingAction();
+        }
+
+        // Default sequential execution
+        for (Behaviour behaviour : behaviours) {
+            Action action = behaviour.getAction(this, map);
+            if (action != null) {
+                return action;
+            }
+        }
+
+
+
+        System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
+        return new DoNothingAction();
+    }
+
+
+
+
+
+
+
+
+
+
 
     /**
      * Defines the actions that other actors can perform on this NPC.
