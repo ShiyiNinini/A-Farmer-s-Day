@@ -53,6 +53,13 @@ public class BananaTree extends FruitTree {
         return 4;
     }
 
+    /**
+     * Harvests fruit from this tree and/or chops it down, converting the location back to soil.
+     *
+     * @param actor The actor performing the crop action
+     * @param map The game map where the action is taking place
+     * @return A string describing the result of the crop action
+     */
     @Override
     public String crop(Actor actor, GameMap map) {
         String crop = super.crop(actor, map);
@@ -64,6 +71,10 @@ public class BananaTree extends FruitTree {
         return crop;
     }
 
+    /**
+     * Spawns a Spirit Goat at available adjacent location.
+     * @param location The center location around which to spawn the beetle
+     */
     private void spawnSpiritGoat(Location location) {
         for (Exit exit : location.getExits()) {
             Location destination = exit.getDestination();
