@@ -32,8 +32,8 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
      * @param displayChar the character that will represent the OmenSheep in the display
      * @param hitPoints   the OmenSheep's starting hit points
      */
-    public OmenSheep(String name, char displayChar, int hitPoints, int gameTime) {
-        super(name, displayChar, hitPoints);
+    public OmenSheep(String name, char displayChar, int hitPoints, int gameTime,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.behaviours.add(new WanderBehaviour());
         this.gameTime = new GameTime(gameTime);
@@ -67,6 +67,7 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
         }
 
         if (this.offSpring(this, map.locationOf(this))) {
+            actionList.add(new ProduceAction(this));
             return new ProduceAction(this);
         }
         return super.playTurn(actions, lastAction, map, display);
@@ -85,7 +86,7 @@ public class OmenSheep extends NPC implements RecoverAbility,ProduceAbility {
 
     @Override
     public String canProduction(Actor actor, Location location) {
-        OmenSheepEgg omenSheepEgg = new OmenSheepEgg();
+        OmenSheepEgg omenSheepEgg = new OmenSheepEgg(this.randomBehaviour);
         location.addItem(omenSheepEgg);
         return actor + " laid an Omen Sheep egg.";
     }

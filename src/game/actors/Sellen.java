@@ -17,13 +17,13 @@ import game.weapons.Katana;
  * Sellen is a mysterious merchant with deep connections to the academy and Glintstone magic.
  * She offers a variety of powerful weapons for sale and shares cryptic knowledge through
  * her monologues about the academy and the nature of knowledge.
- * 
+ *
  * @author Wanyue Li
- * @see NPC
+ * @see FavorabilityNPC
  * @see Speakable
  * @see PurchaseAction
  */
-public class Sellen extends NPC implements Speakable {
+public class Sellen extends FavorabilityNPC implements Speakable {
     /**
      * The monologue system for Sellen, containing her various dialogue options.
      */
@@ -38,8 +38,8 @@ public class Sellen extends NPC implements Speakable {
      * @param displayChar the character that will represent Sellen in the display
      * @param hitPoints   Sellen's starting hit points
      */
-    public Sellen(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public Sellen(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);

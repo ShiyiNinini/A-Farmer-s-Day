@@ -3,6 +3,7 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
+import edu.monash.fit2099.engine.positions.Location;
 import game.actions.Ability;
 import game.actions.ListenToAction;
 import game.actions.PurchaseAction;
@@ -10,19 +11,20 @@ import game.actions.WanderBehaviour;
 import game.items.WateringCan;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
+import game.actions.Monologue;
 
 /**
  * Represents Kale, a merchant NPC in the game.
  * Kale is a lonely merchant who sells weapons to other actors.
  * He has various monologues that reflect his solitary life as a traveling merchant
  * and can offer different dialogues based on the player's condition.
- * 
+ *
  * @author Wanyue Li
- * @see NPC
+ * @see FavorabilityNPC
  * @see Speakable
  * @see PurchaseAction
  */
-public class Kale extends NPC implements Speakable {
+public class Kale extends FavorabilityNPC implements Speakable {
     /**
      * The monologue system for Kale, containing his various dialogue options.
      */
@@ -37,8 +39,8 @@ public class Kale extends NPC implements Speakable {
      * @param displayChar the character that will represent Kale in the display
      * @param hitPoints   Kale's starting hit points
      */
-    public Kale(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public Kale(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);
@@ -52,16 +54,13 @@ public class Kale extends NPC implements Speakable {
      * respond to different player states (low runes, empty inventory, etc.).
      */
     private void initializeMonologues() {
+        // Basic monologue
         monologue.addBaseMonologue("A merchant's life is a lonely one. But the roads… they whisper secrets to those who listen.");
 
-        monologue.addConditionalMonologue("LOW_RUNES",
-                "Ah, hard times, I see. Keep your head low and your blade sharp.");
-
-        monologue.addConditionalMonologue("EMPTY_INVENTORY",
-                "Not a scrap to your name? Even a farmer should carry a trinket or two.");
-
-        monologue.addConditionalMonologue("SURROUND_CURSE",
-                "Rest by the flame when you can, friend. These lands will wear you thin.");
+        // Conditional monologue
+        monologue.addConditionalMonologue("LOW_RUNES", "Ah, hard times, I see. Keep your head low and your blade sharp.");
+        monologue.addConditionalMonologue("EMPTY_INVENTORY", "Not a scrap to your name? Even a farmer should carry a trinket or two.");
+        monologue.addConditionalMonologue("SURROUND_CURSE", "Rest by the flame when you can, friend. These lands will wear you thin.");
     }
 
     /**
@@ -75,6 +74,22 @@ public class Kale extends NPC implements Speakable {
      */
     @Override
     public String getRandomMonologue(Actor actor, GameMap map) {
+        // Check the status of player - conditional monologue
+        if (actor.getBalance() < 500) {
+            return monologue.getConditionalMonologue("LOW_RUNES");
+        }
+
+        if (actor.getItemInventory().isEmpty()) {
+            return monologue.getConditionalMonologue("EMPTY_INVENTORY");
+        }
+
+        // check the surrounding environment
+        Location actorLocation = map.locationOf(actor);
+        if (actorLocation != null && actorLocation.getGround().hasCapability(Status.CURSED_ENTITIES)) {
+            return monologue.getConditionalMonologue("SURROUND_CURSE");
+        }
+
+        // Basic monologue
         return monologue.getRandomMonologue(actor, map);
     }
 

@@ -43,7 +43,7 @@ public interface HatchingCondition {
      * @param currentLocation the current location of the egg
      * @param egg the egg that is hatching
      */
-    void hatch(Location currentLocation, Egg egg);
+    void hatch(Location currentLocation, Egg egg,boolean randomBehaviour);
 
     /**
      * Utility method to check if the egg's current location has a farmer.

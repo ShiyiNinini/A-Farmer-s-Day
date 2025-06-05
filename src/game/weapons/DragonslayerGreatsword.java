@@ -14,7 +14,7 @@ import game.creatures.GoldenBeetle;
  * A powerful greatsword specialized for slaying dragons, which can be purchased from merchants.
  * Implements the Purchasable interface to support in-game transactions.
  * Grants bonus effects upon purchase, depending on the merchant.
- * @author Shiyi Ni
+ * @author Shiyi Ni, Li Wanyue
  */
 public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
     private Status status;
@@ -26,6 +26,7 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
     public DragonslayerGreatsword(Status merchantStatus) {
         super("Dragonslayer Greatsword", 'D', 70, "strikes", 75);
         this.status = merchantStatus;
+        this.addCapability(Status.TRADABLE);
     }
 
     /**
@@ -86,7 +87,7 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
         for (Exit exit : location.getExits()) {
             Location destination = exit.getDestination();
             if (!destination.containsAnActor()) {
-                destination.addActor(new GoldenBeetle("Golden Beetle", 'b', 25));
+                destination.addActor(new GoldenBeetle("Golden Beetle", 'b', 25,false));
                 break;
             }
         }

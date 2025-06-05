@@ -36,8 +36,8 @@ public abstract class AttackNPC extends NPC {
      * @param displayChar the character that will represent the AttackNPC in the display
      * @param hitPoints   the AttackNPC's starting hit points
      */
-    public AttackNPC(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public AttackNPC(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,false);
         addCapability(Status.HOSTILE_TO_ENEMY);
     }
 
