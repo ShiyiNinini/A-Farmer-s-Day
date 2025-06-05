@@ -22,8 +22,8 @@ public abstract class FavorabilityNPC extends NPC implements Favorability {
     private final FavorabilityDisplay display;
     private Actor lastActor;
 
-    public FavorabilityNPC(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public FavorabilityNPC(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.favorability = 0;
         this.favorabilityManager = new FavorabilityManager();
         this.display = new FavorabilityDisplay();
