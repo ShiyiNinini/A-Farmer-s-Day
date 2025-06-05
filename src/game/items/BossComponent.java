@@ -23,15 +23,22 @@ public class BossComponent {
     public BossComponent(String name, Status type) {
         this.name = name;
         this.componentType = type;
-        synchronized (BossComponent.class) {
-            if (type == Status.BOSS_BRANCK) {
-                this.componentId = nextBranchId++;
-            } else if (type == Status.BOSS_LEAF) {
-                this.componentId = nextLeafId++;
-            } else {
-                // Fallback for other types (shouldn't happen in current design)
-                this.componentId = 1;
-            }
+        this.componentId = assignNextId(type);
+    }
+
+    /**
+     * Assigns the next available ID for the given component type
+     * @param type the component type
+     * @return the assigned ID
+     */
+    private static int assignNextId(Status type) {
+        if (type == Status.BOSS_BRANCK) {
+            return nextBranchId++;
+        } else if (type == Status.BOSS_LEAF) {
+            return nextLeafId++;
+        } else {
+            // Fallback for other types (shouldn't happen in current design)
+            return 1;
         }
     }
 
@@ -89,9 +96,7 @@ public class BossComponent {
      * Resets the ID counters - mainly for testing purposes
      */
     public static void resetIdCounter() {
-        synchronized (BossComponent.class) {
-            nextBranchId = 1;
-            nextLeafId = 1;
-        }
+        nextBranchId = 1;
+        nextLeafId = 1;
     }
 }
