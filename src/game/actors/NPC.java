@@ -61,51 +61,6 @@ public abstract class NPC extends Actor {
      * @return the Action to be performed
      */
 
-    /*
-    @Override
-    public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
-        if (randomBehaviour) {
-            System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM action.");
-
-            // Create a list of all available actions: behaviours + class-specific actions
-            List<Action> allPossibleActions = new ArrayList<>();
-
-            // Add actions from behaviors
-            for (Behaviour behaviour : behaviours) {
-                Action action = behaviour.getAction(this, map);
-                if (action != null) {
-                    allPossibleActions.add(action);
-                }
-            }
-
-
-
-            // If valid actions exist, pick one at random
-            if (!allPossibleActions.isEmpty()) {
-                Action selectedAction = allPossibleActions.get(rand.nextInt(allPossibleActions.size()));
-                System.out.println("[DEBUG] Selected Action: " + selectedAction.getClass().getSimpleName());
-                return selectedAction;
-            }
-
-            System.out.println("[DEBUG] No valid action found. Doing nothing.");
-            return new DoNothingAction(); // No valid action → do nothing
-        }
-
-        // Default sequential behavior execution
-        System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is executing behaviors SEQUENTIALLY.");
-        for (Behaviour behaviour : behaviours) {
-            Action action = behaviour.getAction(this, map);
-            if (action != null) {
-                System.out.println("[DEBUG] Executing Behavior: " + behaviour.getClass().getSimpleName());
-                return action;
-            }
-        }
-
-        System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
-        return new DoNothingAction();
-    }
-    */
-
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (randomBehaviour) {
@@ -144,21 +99,9 @@ public abstract class NPC extends Actor {
             }
         }
 
-
-
         System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
         return new DoNothingAction();
     }
-
-
-
-
-
-
-
-
-
-
 
     /**
      * Defines the actions that other actors can perform on this NPC.

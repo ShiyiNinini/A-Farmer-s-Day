@@ -70,8 +70,8 @@ public class Limveld extends AttackNPC implements GrowAbility {
      * @param displayChar the character to display on the map
      * @param hitPoints   the starting hit points
      */
-    public Limveld(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public Limveld(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.setIntrinsicWeapon(new LimveldWeapons(this));
         this.weapon = this.getIntrinsicWeapon();
     }

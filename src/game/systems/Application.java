@@ -6,6 +6,8 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
+import game.items.Axe;
+import game.items.WateringCan;
 import game.plants.AppleTree;
 import game.actors.Guts;
 import game.actors.Kale;
@@ -61,9 +63,6 @@ public class Application {
         gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
         world.addGameMap(gameMap);
 
-
-
-
         List<String> Limveldmap = Arrays.asList(
                 ".............xxxx",
                 "..............xxx",
@@ -95,19 +94,9 @@ public class Application {
         teleportCircle.addTeleportAction(new MoveActorAction(Limveld.at(1,12),"Limveld"));
         gameMap.at(14,12).addItem(teleportCircle);
 
-
         Teleport teleportCircleLimveld = new Teleport("Teleport Circle Livelend",'A',false);
         teleportCircleLimveld.addTeleportAction(new MoveActorAction(gameMap.at(14,12)," to Valeey !"));
         Limveld.at(1,12).addItem(teleportCircleLimveld);
-
-
-
-
-
-
-
-
-
 
         //Create player information.
         Player player = new Player("Farmer", '@', 100, new BaseActorAttribute(200));
@@ -136,23 +125,23 @@ public class Application {
         gameMap.addActor(kale, gameMap.at(15, 10));
 
         //Create Guts information.
-        Guts guts = new Guts();
+        Guts guts = new Guts("Guts", 'g', 500, false);
         gameMap.addActor(guts, gameMap.at(10, 7));
 
         //Create Limveld information.
-        Limveld limveld = new Limveld("Limveld", 'T', 1000);
+        Limveld limveld = new Limveld("Limveld", 'T', 1000, false);
         gameMap.addActor(limveld, gameMap.at(26, 11));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(Inheritree.createInheritreeSeed());
         player.addItemToInventory(Bloodrose.createBloodroseSeed());
-        player.addItemToInventory(AppleTree.createAppleSeed());
+//        player.addItemToInventory(AppleTree.createAppleSeed());
 
-        Axe axe = new Axe();
-        player.addItemToInventory(axe);
-
-        WateringCan wateringCan = new WateringCan();
-        player.addItemToInventory(wateringCan);
+//        Axe axe = new Axe();
+//        player.addItemToInventory(axe);
+//
+//        WateringCan wateringCan = new WateringCan();
+//        player.addItemToInventory(wateringCan);
 
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
@@ -167,8 +156,6 @@ public class Application {
         //Create GoldenBeetle information
         GoldenBeetle goldenBeetle1 = new GoldenBeetle("Golden Beetle",'b',25,true);
         Limveld.addActor(goldenBeetle1, Limveld.at(2,9));
-
-
 
         world.run();
     }
