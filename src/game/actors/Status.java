@@ -14,5 +14,6 @@ public enum Status {
     MERCHANT_SELLEN,
     MERCHANT_KALE,
     AXE,
+    TRADABLE,
     CAN
 }
