@@ -135,7 +135,7 @@ public class WeaponItem extends Item implements Weapon {
 
         for (Item item : inventory) {
             if (item != this && item.getClass().equals(this.getClass())) {
-                ((WeaponItem) item).increaseQuantity(1);
+                this.increaseQuantity(1);
                 foundSameWeapon = true;
                 break;
             }
