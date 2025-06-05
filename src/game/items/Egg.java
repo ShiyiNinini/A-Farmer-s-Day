@@ -22,9 +22,8 @@ import java.util.List;
  * </p>
  *
  * @author Yang Derun
- * @author Yang Fucheng
  */
-public class Egg extends Item implements ConsumeAbility {
+public abstract class Egg extends Item implements ConsumeAbility {
     public final boolean randomBehaviour;
 
     /**
@@ -46,17 +45,6 @@ public class Egg extends Item implements ConsumeAbility {
         this.randomBehaviour = randomBehaviour; // Store parent's random behavior state
         if (hatchingCondition != null) {
             this.hatchingConditions.add(hatchingCondition);
-        }
-    }
-
-    /**
-     * Adds a new hatching condition to this egg.
-     *
-     * @param condition the hatching condition to add
-     */
-    public void addHatchingCondition(HatchingCondition condition) {
-        if (condition != null) {
-            this.hatchingConditions.add(condition);
         }
     }
 
