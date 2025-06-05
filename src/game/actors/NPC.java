@@ -64,7 +64,7 @@ public abstract class NPC extends Actor {
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (randomBehaviour) {
-            System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM action.");
+            //System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM action.");
 
             // Gather all possible actions from NPC itself
             ActionList availableActions = new ActionList();
@@ -83,11 +83,11 @@ public abstract class NPC extends Actor {
             // Randomly select an action if available
             if (availableActions.size() > 0) {
                 Action selectedAction = availableActions.get(rand.nextInt(availableActions.size()));
-                System.out.println("[DEBUG] Selected Action: " + selectedAction.menuDescription(this));
+               // System.out.println("[DEBUG] Selected Action: " + selectedAction.menuDescription(this));
                 return selectedAction;
             }
 
-            System.out.println("[DEBUG] No valid action found. Doing nothing.");
+            //System.out.println("[DEBUG] No valid action found. Doing nothing.");
             return new DoNothingAction();
         }
 
@@ -99,7 +99,7 @@ public abstract class NPC extends Actor {
             }
         }
 
-        System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
+        //System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
         return new DoNothingAction();
     }
 
