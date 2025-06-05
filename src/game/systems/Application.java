@@ -97,8 +97,7 @@ public class Application {
 
         //Create Limveld information.
         Limveld limveld = new Limveld("Limveld", 'T', 1000);
-        gameMap.addActor(limveld, gameMap.at(262
-                , 11));
+        gameMap.addActor(limveld, gameMap.at(26, 11));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(Inheritree.createInheritreeSeed());
