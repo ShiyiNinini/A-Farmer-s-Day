@@ -104,15 +104,4 @@ public class Branch extends BossComponent {
         }
         return "";
     }
-
-    /**
-     * Checks whether this branch has already undergone its growth phase.
-     * Used to prevent branches from growing multiple times and to determine
-     * if a branch is eligible for growth.
-     *
-     * @return true if the branch has grown, false otherwise
-     */
-    public boolean hasGrown() {
-        return hasGrown;
-    }
 }
