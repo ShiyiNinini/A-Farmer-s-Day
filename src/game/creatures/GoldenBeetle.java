@@ -6,6 +6,7 @@ import edu.monash.fit2099.engine.actors.attributes.BaseActorAttributes;
 import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.Location;
+import game.plants.PearTree;
 import game.actions.*;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.actions.Action;
@@ -201,5 +202,21 @@ public class GoldenBeetle extends NPC implements ProduceAbility, ConsumeAbility 
         }
 
         return actionList;
+    }
+
+    /**
+     * Handles what happens when the GoldenBeetle dies.
+     * Drops a Pear Seed at its location before being removed from the map.
+     *
+     * @param actor the actor who killed this GoldenBeetle
+     * @param map   the game map where the death occurred
+     * @return a string describing what happened
+     */
+    @Override
+    public String unconscious(Actor actor, GameMap map) {
+        Location currentLocation = map.locationOf(this);
+        currentLocation.addItem(PearTree.createPearSeed());
+        map.removeActor(this);
+        return this + " met their demise in the hand of " + actor + " and dropped a Pear Seed.";
     }
 }
