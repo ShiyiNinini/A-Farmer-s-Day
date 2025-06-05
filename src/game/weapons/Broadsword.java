@@ -32,7 +32,14 @@ public class Broadsword extends WeaponItem implements Purchasable {
      */
     @Override
     public int getPrice() {
-        return status == Status.MERCHANT_SELLEN ? 100 : 150;
+        if (status == Status.MERCHANT_SELLEN) {
+            return 100;
+        }
+
+        if (status == Status.MERCHANT_KALE) {
+            return 150;
+        }
+        return 0;
     }
 
     /**

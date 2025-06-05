@@ -3,7 +3,11 @@ package game.actors;
 import edu.monash.fit2099.engine.actions.ActionList;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
-import game.actions.*;
+import game.actions.Ability;
+import game.actions.ListenToAction;
+import game.actions.PurchaseAction;
+import game.actions.WanderBehaviour;
+import game.items.Axe;
 import game.weapons.Broadsword;
 import game.weapons.DragonslayerGreatsword;
 import game.weapons.Katana;
@@ -92,6 +96,9 @@ public class Sellen extends FavorabilityNPC implements Speakable {
 
         Katana katana = new Katana();
         actions.add(new PurchaseAction(katana, this));
+
+        Axe axe = new Axe();
+        actions.add(new PurchaseAction(axe, this));
 
         if (this.hasCapability(Ability.SPEAK_ABILITY)) {
             actions.add(new ListenToAction(this));
