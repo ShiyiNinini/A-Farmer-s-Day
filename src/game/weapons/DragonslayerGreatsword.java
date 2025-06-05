@@ -79,7 +79,7 @@ public class DragonslayerGreatsword extends WeaponItem implements Purchasable {
         for (Exit exit : location.getExits()) {
             Location destination = exit.getDestination();
             if (!destination.containsAnActor()) {
-                destination.addActor(new GoldenBeetle("Golden Beetle", 'b', 25));
+                destination.addActor(new GoldenBeetle("Golden Beetle", 'b', 25,false));
                 break;
             }
         }

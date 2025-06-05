@@ -25,6 +25,8 @@ import java.util.List;
  * @author Yang Fucheng
  */
 public class Egg extends Item implements ConsumeAbility {
+    public final boolean randomBehaviour;
+
     /**
      * The list of hatching conditions for this egg, which determines when it will hatch.
      */
@@ -38,9 +40,10 @@ public class Egg extends Item implements ConsumeAbility {
      * @param portable         true if the item can be picked up, false otherwise
      * @param hatchingCondition the condition that governs when this egg will hatch
      */
-    public Egg(String name, char displayChar, boolean portable, HatchingCondition hatchingCondition) {
+    public Egg(String name, char displayChar, boolean portable, HatchingCondition hatchingCondition,boolean randomBehaviour) {
         super(name, displayChar, portable);
         this.hatchingConditions = new ArrayList<>();
+        this.randomBehaviour = randomBehaviour; // Store parent's random behavior state
         if (hatchingCondition != null) {
             this.hatchingConditions.add(hatchingCondition);
         }
@@ -118,7 +121,7 @@ public class Egg extends Item implements ConsumeAbility {
     public void tick(Location currentLocation) {
         for (HatchingCondition condition : hatchingConditions) {
             if (condition.canHatch(currentLocation, this)) {
-                condition.hatch(currentLocation, this);
+                condition.hatch(currentLocation, this,this.randomBehaviour);
                 return; // Once hatched, exit the method
             }
         }

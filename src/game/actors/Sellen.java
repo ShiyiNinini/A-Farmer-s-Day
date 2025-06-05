@@ -34,8 +34,8 @@ public class Sellen extends NPC implements Speakable {
      * @param displayChar the character that will represent Sellen in the display
      * @param hitPoints   Sellen's starting hit points
      */
-    public Sellen(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+    public Sellen(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.monologue = new Monologue();
         initializeMonologues();
         addCapability(Ability.SPEAK_ABILITY);

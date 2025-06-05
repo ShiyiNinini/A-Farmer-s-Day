@@ -29,7 +29,7 @@ public class Guts extends AttackNPC implements Speakable {
      * Constructor for Guts.
      */
     public Guts(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+        super("Guts", 'g', 500,false);
         this.monologue = new Monologue();
         this.random = new Random();
         initializeMonologues();

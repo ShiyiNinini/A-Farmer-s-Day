@@ -28,8 +28,8 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
      * @param displayChar the character that will represent the SpiritGoats in the display
      * @param hitPoints   the SpiritGoats's starting hit points
      */
-    public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime) {
-        super(name, displayChar, hitPoints);
+    public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime,boolean randomBehaviour) {
+        super(name, displayChar, hitPoints,randomBehaviour);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.behaviours.add(new WanderBehaviour());
         this.gameTime  = new GameTime(gameTime);
@@ -53,7 +53,8 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
             for (Exit exit: location.getExits()){
                 Location nextLocation = exit.getDestination();
                 if(!nextLocation.containsAnActor() && !nextLocation.getGround().hasCapability(LandStatus.WALL)){
-                    SpiritGoats newGoats = new SpiritGoats("Spirit Goat", 'y', 50, 10);
+                    //
+                    SpiritGoats newGoats = new SpiritGoats("Spirit Goat", 'y', 50, 10,this.randomBehaviour);
                     nextLocation.addActor(newGoats);
                     return actor + " produced a new Spirit Goat.";
                 }
@@ -83,6 +84,7 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
             return new DoNothingAction();
         }
         if (this.offSpring(this, map.locationOf(this))) {
+            actionList.add(new ProduceAction(this));
             return new ProduceAction(this);
         }
         return super.playTurn(actions, lastAction, map, display);
