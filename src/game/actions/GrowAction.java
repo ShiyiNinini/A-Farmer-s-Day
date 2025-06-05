@@ -8,7 +8,7 @@ import edu.monash.fit2099.engine.positions.GameMap;
  * An action that allows an actor to use a growth ability on a target.
  * This action represents the use of growth capabilities on entities that can grow.
  *
- * @author [Your Name]
+ * @author Yang Derun
  */
 public class GrowAction extends Action {
     private GrowAbility growAbility;

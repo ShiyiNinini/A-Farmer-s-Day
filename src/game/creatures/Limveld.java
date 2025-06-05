@@ -24,18 +24,42 @@ import java.util.Random;
  * Limveld is a powerful boss creature that cannot move around.
  * It stays in one location but can attack nearby players and grows stronger when no players are nearby.
  *
- * Behavior:
- * - If a player is adjacent, attacks with 25 damage and 75% accuracy
- * - If no player is nearby, grows stronger (increases health and damage)
- * - Cannot move or wander around
+ * This boss implements a growing mechanism where it can develop branches and leaves as components.
+ * Each component contributes to the boss's overall power:
+ * - Branches contribute 3 damage points each and can grow further components
+ * - Leaves contribute 1 damage point each and provide healing (5 HP per leaf per turn)
  *
- * @author [Your Name]
+ * Behavior:
+ * - If a player is adjacent, attacks with damage based on accumulated components and 75% accuracy
+ * - If no player is nearby, grows stronger by adding new branches or leaves
+ * - Cannot move or wander around - remains stationary
+ * - Heals from existing leaves during growth phases
+ *
+ * @author Yang Derun
+ * @see AttackNPC
+ * @see GrowAbility
+ * @see BossComponent
  */
 public class Limveld extends AttackNPC implements GrowAbility {
 
+    /**
+     * List of all components (branches and leaves) attached to this boss
+     */
     private List<BossComponent> components = new ArrayList<>();
+
+    /**
+     * Random number generator for determining growth type
+     */
     private Random random = new Random();
+
+    /**
+     * Current count of leaf components (for tracking purposes)
+     */
     private int leafCount = 0;
+
+    /**
+     * Current count of branch components (for tracking purposes)
+     */
     private int branchCount = 0;
 
     /**
@@ -50,15 +74,30 @@ public class Limveld extends AttackNPC implements GrowAbility {
         super(name, displayChar, hitPoints);
         this.setIntrinsicWeapon(new LimveldWeapons(this));
         this.weapon = this.getIntrinsicWeapon();
-
-        BossComponent.resetIdCounter();
     }
 
+    /**
+     * Determines if this boss can attack the given target.
+     * Only attacks actors that are hostile to enemies.
+     *
+     * @param target the potential target to attack
+     * @return true if the target can be attacked, false otherwise
+     */
     @Override
     protected boolean canAttack(Actor target) {
         return target.hasCapability(Status.HOSTILE_TO_ENEMY);
     }
 
+    /**
+     * Determines the action for this turn.
+     * If a player is nearby, attempts to attack. Otherwise, grows stronger.
+     *
+     * @param actions    list of possible actions
+     * @param lastAction the previous action performed
+     * @param map        the game map
+     * @param display    the display handler
+     * @return the action to perform this turn
+     */
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         Action attackAction = super.playTurn(actions, lastAction, map, display);
@@ -70,6 +109,15 @@ public class Limveld extends AttackNPC implements GrowAbility {
         return new GrowAction(this);
     }
 
+    /**
+     * Executes the growth behavior for this boss.
+     * Heals from existing leaves, processes branch growth, and adds a new component.
+     * New branches can immediately continue growing in the same turn.
+     *
+     * @param actor the actor performing the growth (this boss)
+     * @param map   the game map
+     * @return a string describing the growth results
+     */
     @Override
     public String canGrow(Actor actor, GameMap map) {
         StringBuilder result = new StringBuilder();
@@ -78,7 +126,7 @@ public class Limveld extends AttackNPC implements GrowAbility {
         if (currentLeafCount > 0) {
             int totalHealing = currentLeafCount * 5;
             actor.heal(totalHealing);
-            result.append("Existing ").append(currentLeafCount).append(" leaves heal the boss for ").append(totalHealing).append(" HP.\n");
+            result.append(actor.toString()).append(" heals ").append(totalHealing).append(" HP from ").append(currentLeafCount).append(" leaves!\n");
         }
 
         String branchGrowthResult = processAllBranchGrowth(actor, map);
@@ -86,23 +134,34 @@ public class Limveld extends AttackNPC implements GrowAbility {
             result.append(branchGrowthResult);
         }
 
+        result.append(actor.toString()).append(" is growing...\n");
+
         if (random.nextBoolean()) {
             Branch newBranch = new Branch();
             components.add(newBranch);
             branchCount++;
-            result.append("Limveld grows a new ").append(newBranch.getNameWithId()).append(".\n");
+            result.append("It grows a Branch...\n");
+
+            String continuedGrowth = newBranch.growAndContinue(actor, map);
+            if (!continuedGrowth.isEmpty()) {
+                result.append("\n").append(continuedGrowth);
+                updateCountsFromGrowthResult(continuedGrowth);
+            }
         } else {
             Leaf newLeaf = new Leaf();
             components.add(newLeaf);
             leafCount++;
-            result.append("Limveld grows a new ").append(newLeaf.getNameWithId()).append(".\n");
+            result.append("It grows a Leaf...\n");
         }
 
         return result.toString().trim();
     }
 
     /**
-     * Recursively counts all leaves in the component tree
+     * Recursively counts all leaves in the component tree.
+     * This includes leaves directly attached to the boss and leaves on branches.
+     *
+     * @return the total number of leaves across all components
      */
     private int countLeavesRecursively() {
         int count = 0;
@@ -113,11 +172,15 @@ public class Limveld extends AttackNPC implements GrowAbility {
     }
 
     /**
-     * Recursively counts leaves in a component and its sub-components
+     * Recursively counts leaves in a component and its sub-components.
+     * Used as a helper method for counting the total leaf count.
+     *
+     * @param component the component to count leaves in
+     * @return the number of leaves in this component and its sub-components
      */
     private int countLeavesInComponent(BossComponent component) {
         int count = 0;
-        if (component.getComponentType() == Status.BOSS_BRANCK) {
+        if (component.getComponentType() == Status.BOSS_LEAF) {
             count = 1;
         }
         for (BossComponent subComponent : component.getComponents()) {
@@ -127,7 +190,12 @@ public class Limveld extends AttackNPC implements GrowAbility {
     }
 
     /**
-     * Processes growth for all branches recursively
+     * Processes growth for all existing branches recursively.
+     * Each branch has a chance to grow additional components during the growth phase.
+     *
+     * @param actor the actor performing the growth
+     * @param map   the game map
+     * @return a string describing all branch growth results
      */
     private String processAllBranchGrowth(Actor actor, GameMap map) {
         StringBuilder result = new StringBuilder();
@@ -138,11 +206,10 @@ public class Limveld extends AttackNPC implements GrowAbility {
             if (component.getComponentType() == Status.BOSS_BRANCK) {
                 List<BossComponent> subComponentsBeforeGrowth = new ArrayList<>(component.getComponents());
                 String growthResult = component.grow(actor, map);
-                result.append(growthResult).append(".\n");
-                if (growthResult.contains("Branch #")) {
-                    branchCount++;
-                } else if (growthResult.contains("Leaf #")) {
-                    leafCount++;
+
+                if (!growthResult.isEmpty()) {
+                    result.append(growthResult);
+                    updateCountsFromGrowthResult(growthResult);
                 }
 
                 String subGrowth = component.processExistingSubComponents(subComponentsBeforeGrowth, actor, map);
@@ -157,18 +224,21 @@ public class Limveld extends AttackNPC implements GrowAbility {
     }
 
     /**
-     * Updates counts based on growth result text
+     * Updates the internal component counts based on growth result text.
+     * Parses the growth result string to count new branches and leaves created.
+     *
+     * @param growthResult the string describing growth results
      */
     private void updateCountsFromGrowthResult(String growthResult) {
 
         int newBranches = 0;
         int newLeaves = 0;
 
-        String[] words = growthResult.split(" ");
-        for (int i = 0; i < words.length; i++) {
-            if (words[i].equals("Branch") && i + 1 < words.length && words[i + 1].startsWith("#")) {
+        String[] lines = growthResult.split("\n");
+        for (String line : lines) {
+            if (line.trim().equals("It grows a Branch...")) {
                 newBranches++;
-            } else if (words[i].equals("Leaf") && i + 1 < words.length && words[i + 1].startsWith("#")) {
+            } else if (line.trim().equals("It grows a Leaf...")) {
                 newLeaves++;
             }
         }
@@ -177,6 +247,13 @@ public class Limveld extends AttackNPC implements GrowAbility {
         leafCount += newLeaves;
     }
 
+    /**
+     * Checks if there is a player in any adjacent location.
+     * Used to determine whether to attack or grow.
+     *
+     * @param map the game map
+     * @return true if a player is in an adjacent location, false otherwise
+     */
     private boolean isPlayerNearby(GameMap map) {
         Location location = map.locationOf(this);
         for (Exit exit : location.getExits()) {

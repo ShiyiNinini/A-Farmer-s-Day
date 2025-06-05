@@ -23,7 +23,6 @@ public class LimveldWeapons extends IntrinsicWeapon {
             return attacker + " misses " + target + ".";
         }
 
-        // Calculate total damage: base damage + accumulated damage from branches and leaves
         int totalDamage = calculateTotalDamage();
 
         target.hurt(totalDamage);
