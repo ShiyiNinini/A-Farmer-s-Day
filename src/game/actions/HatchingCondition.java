@@ -56,13 +56,4 @@ public interface HatchingCondition {
         return actor != null && actor.hasCapability(game.actors.Status.FARMER);
     }
 
-    /**
-     * Utility method to check if a location is occupied by an actor.
-     *
-     * @param location the location to check
-     * @return true if the location contains an actor, false otherwise
-     */
-    default boolean isLocationOccupied(Location location) {
-        return location.containsAnActor();
-    }
 }

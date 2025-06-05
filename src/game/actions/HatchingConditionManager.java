@@ -132,23 +132,6 @@ public class HatchingConditionManager implements HatchingCondition {
     }
 
     /**
-     * Resets the turn counter for time-based conditions.
-     * This should be called when the egg is picked up or moved.
-     */
-    public void resetTurnCount() {
-        this.turnCount = 0;
-    }
-
-    /**
-     * Returns the current turn count.
-     *
-     * @return the number of turns the egg has been on the ground
-     */
-    public int getTurnCount() {
-        return turnCount;
-    }
-
-    /**
      * Checks if any surrounding location has the specified ground type and is unoccupied.
      *
      * @param currentLocation the current location of the egg
