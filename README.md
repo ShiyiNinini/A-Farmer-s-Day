@@ -38,6 +38,6 @@ Since the type of fruit tree is set so that actors cannot stand on it, players c
 
 After a certain number of waterings, fruit trees will bear fruit. Apple trees need to be watered twice, banana trees four times, and pear trees three times. The only way to harvest the fruit after it has ripened is to use an axe to cut down the tree. Axes must also be purchased, and are only sold by Sellen for 200 runes, with each purchase reducing stamina by 20.
 
-Similar to watering, players can cut down trees in eight surrounding locations, including fruit trees that are not bearing fruit. Each time a tree is cut down, a certain amount of stamina is consumed: apple trees consume 30 stamina, banana trees consumption 75, and pear trees consumption 50.
+Similar to watering, players can cut down trees in eight surrounding locations, including fruit trees that are not bearing fruit. Each time a tree is cut down, a certain amount of stamina is consumed: apple trees consume 30 stamina, banana trees consumption 75 and a spirite goat will appear around the player, and pear trees consumption 50.
 
 The fruits farmer collect are edible, and each fruit has different effects. Eating an apple restores 10 HP and increases stamina by 20. Bananas increase stamina by 50 and maximum HP by 20. Pears restore 35 stamina.
