@@ -7,11 +7,11 @@ import game.creatures.BedOfChaos;
 
 import java.util.Random;
 
-public class LimveldWeapons extends IntrinsicWeapon {
+public class BossWeapons extends IntrinsicWeapon {
 
     private BedOfChaos bedOfChaos;
 
-    public LimveldWeapons(BedOfChaos bedOfChaos) {
+    public BossWeapons(BedOfChaos bedOfChaos) {
         super(25, "strikes", 75);
         this.bedOfChaos = bedOfChaos;
     }
