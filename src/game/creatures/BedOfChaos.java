@@ -40,7 +40,7 @@ import java.util.Random;
  * @see GrowAbility
  * @see BossComponent
  */
-public class Limveld extends AttackNPC implements GrowAbility {
+public class BedOfChaos extends AttackNPC implements GrowAbility {
 
     /**
      * List of all components (branches and leaves) attached to this boss
@@ -70,7 +70,7 @@ public class Limveld extends AttackNPC implements GrowAbility {
      * @param displayChar the character to display on the map
      * @param hitPoints   the starting hit points
      */
-    public Limveld(String name, char displayChar, int hitPoints,boolean randomBehaviour) {
+    public BedOfChaos(String name, char displayChar, int hitPoints, boolean randomBehaviour) {
         super(name, displayChar, hitPoints,randomBehaviour);
         this.setIntrinsicWeapon(new LimveldWeapons(this));
         this.weapon = this.getIntrinsicWeapon();
@@ -78,14 +78,15 @@ public class Limveld extends AttackNPC implements GrowAbility {
 
     /**
      * Determines if this boss can attack the given target.
-     * Only attacks actors that are hostile to enemies.
+     * Attacks all actors except other bosses or NPCs that should not be attacked.
      *
      * @param target the potential target to attack
      * @return true if the target can be attacked, false otherwise
      */
     @Override
     protected boolean canAttack(Actor target) {
-        return target.hasCapability(Status.HOSTILE_TO_ENEMY);
+        // Can attack any actor that is not this boss itself
+        return target != this;
     }
 
     /**

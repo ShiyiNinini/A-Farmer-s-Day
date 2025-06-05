@@ -3,17 +3,17 @@ package game.weapons;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.weapons.IntrinsicWeapon;
-import game.creatures.Limveld;
+import game.creatures.BedOfChaos;
 
 import java.util.Random;
 
 public class LimveldWeapons extends IntrinsicWeapon {
 
-    private Limveld limveld;
+    private BedOfChaos bedOfChaos;
 
-    public LimveldWeapons(Limveld limveld) {
+    public LimveldWeapons(BedOfChaos bedOfChaos) {
         super(25, "strikes", 75);
-        this.limveld = limveld;
+        this.bedOfChaos = bedOfChaos;
     }
 
     @Override
@@ -37,7 +37,7 @@ public class LimveldWeapons extends IntrinsicWeapon {
      */
     private int calculateTotalDamage() {
         int baseDamage = this.damage; // 25
-        int accumulatedDamage = limveld.calculateAccumulatedDamage();
+        int accumulatedDamage = bedOfChaos.calculateAccumulatedDamage();
         return baseDamage + accumulatedDamage;
     }
 }
