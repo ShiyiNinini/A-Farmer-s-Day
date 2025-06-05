@@ -24,7 +24,7 @@ import java.util.List;
  * @author Yang Derun
  * @author Yang Fucheng
  */
-public class Egg extends Item implements ConsumeAbility {
+public abstract class Egg extends Item implements ConsumeAbility {
     public final boolean randomBehaviour;
 
     /**
