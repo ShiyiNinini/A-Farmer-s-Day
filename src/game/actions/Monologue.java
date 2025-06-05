@@ -71,4 +71,4 @@ public class Monologue {
         }
         return baseMonologues.get(random.nextInt(baseMonologues.size()));
     }
-}
+} 

@@ -76,7 +76,7 @@ public class Katana extends WeaponItem implements Purchasable {
         for (Exit exit : location.getExits()) {
             Location destination = exit.getDestination();
             if (!destination.containsAnActor()) {
-                destination.addActor(new OmenSheep("Omen Sheep", 'm', 75, 15));
+                destination.addActor(new OmenSheep("Omen Sheep", 'm', 75, 15,false));
                 break;
             }
         }

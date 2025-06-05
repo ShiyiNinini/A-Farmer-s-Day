@@ -16,7 +16,7 @@ import java.util.Random;
  * Represents Guts, a berserk warrior in the game.
  * Guts will attack anything that moves that has more than 50 HP.
  * He uses his bare fists in combat, dealing 25 damage with a 50% hit rate.
- *
+ * 
  * @author Wanyue Li
  * @see AttackNPC
  * @see Speakable
@@ -29,7 +29,7 @@ public class Guts extends AttackNPC implements Speakable {
      * Constructor for Guts.
      */
     public Guts(String name, char displayChar, int hitPoints) {
-        super(name, displayChar, hitPoints);
+        super("Guts", 'g', 500,false);
         this.monologue = new Monologue();
         this.random = new Random();
         initializeMonologues();
@@ -45,7 +45,7 @@ public class Guts extends AttackNPC implements Speakable {
         // Basic monologue
         monologue.addBaseMonologue("RAAAAGH!");
         monologue.addBaseMonologue("I'LL CRUSH YOU ALL!");
-
+        
         // conditional monologue
         monologue.addConditionalMonologue("LOW_HEALTH", "WEAK! TOO WEAK TO FIGHT ME!");
     }

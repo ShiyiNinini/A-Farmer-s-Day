@@ -25,3 +25,19 @@ These items should be removed from the eventory after they are taken out of the 
 7. Add TRADABLE to enum Status, add this.addCapability(Status.TRADABLE) to OmenSheepEgg, Broadsword, DragonslayerGreatsword, GoldenEgg and Katana.
 
 Approved by Umi and Chong (28/05/2025) - REQ3 only
+
+REQ4
+
+Players can plant fruit trees on the land. There are three types of fruit trees available here: apple trees, banana trees, and pear trees.
+
+Players need to fight creatures to obtain seeds. When an Omen Sheep is killed, an apple tree seed will drop at its original location. Similarly, banana tree seeds can be obtained by killing spirit goats, and pear tree seeds can be obtained by killing golden beetles.
+
+Players can plant fruit tree seeds. Planting an apple tree consumes 15 stamina, planting a banana tree consumes 30 stamina, and planting a pear tree consumes 35 stamina. After planting, fruit trees need to be watered to promote growth and fruiting. Players need to use a watering can to water the fruit trees. Watering cans must be purchased, and only Kale sells them for 250 runes.
+
+Since the type of fruit tree is set so that actors cannot stand on it, players can water the fruit tree from any of the eight positions around it.
+
+After a certain number of waterings, fruit trees will bear fruit. Apple trees need to be watered twice, banana trees four times, and pear trees three times. The only way to harvest the fruit after it has ripened is to use an axe to cut down the tree. Axes must also be purchased, and are only sold by Sellen for 200 runes, with each purchase reducing stamina by 20.
+
+Similar to watering, players can cut down trees in eight surrounding locations, including fruit trees that are not bearing fruit. Each time a tree is cut down, a certain amount of stamina is consumed: apple trees consume 30 stamina, banana trees consumption 75, and pear trees consumption 50.
+
+The fruits farmer collect are edible, and each fruit has different effects. Eating an apple restores 10 HP and increases stamina by 20. Bananas increase stamina by 50 and maximum HP by 20. Pears restore 35 stamina.
