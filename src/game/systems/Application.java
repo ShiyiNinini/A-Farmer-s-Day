@@ -6,15 +6,12 @@ import edu.monash.fit2099.engine.displays.Display;
 import edu.monash.fit2099.engine.positions.FancyGroundFactory;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.World;
-import game.items.Axe;
-import game.items.WateringCan;
-import game.plants.AppleTree;
 import game.actors.Guts;
 import game.actors.Kale;
 import game.actors.Player;
 import game.actors.Sellen;
 import game.creatures.GoldenBeetle;
-import game.creatures.Limveld;
+import game.creatures.BedOfChaos;
 import game.creatures.OmenSheep;
 import game.creatures.SpiritGoats;
 import game.items.Teleport;
@@ -129,8 +126,8 @@ public class Application {
         gameMap.addActor(guts, gameMap.at(10, 7));
 
         //Create Limveld information.
-        Limveld limveld = new Limveld("Limveld", 'T', 1000, false);
-        gameMap.addActor(limveld, gameMap.at(26, 11));
+        BedOfChaos bedOfChaos = new BedOfChaos("Bed of Chaos", 'T', 1000, false);
+        gameMap.addActor(bedOfChaos, Limveld.at(8, 7));
 
         //Add Inheritree Seed and Bloodrose Seed to inventory.
         player.addItemToInventory(Inheritree.createInheritreeSeed());
