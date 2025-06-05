@@ -14,32 +14,10 @@ public class BossComponent {
     protected List<BossComponent> components = new ArrayList<>();
     protected static Random random = new Random();
     protected Status componentType;
-    protected int componentId;
-
-    // Separate counters for different component types
-    private static int nextBranchId = 1;
-    private static int nextLeafId = 1;
 
     public BossComponent(String name, Status type) {
         this.name = name;
         this.componentType = type;
-        this.componentId = assignNextId(type);
-    }
-
-    /**
-     * Assigns the next available ID for the given component type
-     * @param type the component type
-     * @return the assigned ID
-     */
-    private static int assignNextId(Status type) {
-        if (type == Status.BOSS_BRANCK) {
-            return nextBranchId++;
-        } else if (type == Status.BOSS_LEAF) {
-            return nextLeafId++;
-        } else {
-            // Fallback for other types (shouldn't happen in current design)
-            return 1;
-        }
     }
 
     public String getName() {
@@ -54,16 +32,11 @@ public class BossComponent {
         return componentType;
     }
 
-
-    public String getNameWithId() {
-        return name + " #" + componentId;
-    }
-
     /**
      * Grows this component - to be overridden by subclasses
      */
     public String grow(Actor actor, GameMap map) {
-        return getNameWithId() + " grows";
+        return name + " grows";
     }
 
     /**
@@ -77,9 +50,13 @@ public class BossComponent {
                 // Capture sub-components BEFORE this component grows
                 List<BossComponent> subComponentsBeforeGrowth = new ArrayList<>(component.getComponents());
 
-                // Each branch ALWAYS grows something
+                // Try to grow the branch (might not grow if already grown)
                 String growthResult = component.grow(actor, map);
-                result.append(growthResult).append(".\n");
+
+                // Only append result if it's not empty (branches that can't grow return empty string)
+                if (!growthResult.isEmpty()) {
+                    result.append(growthResult);
+                }
 
                 // Recursively process ONLY the sub-components that existed before this component grew
                 String subGrowth = processExistingSubComponents(subComponentsBeforeGrowth, actor, map);
@@ -90,13 +67,5 @@ public class BossComponent {
         }
 
         return result.toString();
-    }
-
-    /**
-     * Resets the ID counters - mainly for testing purposes
-     */
-    public static void resetIdCounter() {
-        nextBranchId = 1;
-        nextLeafId = 1;
     }
 }

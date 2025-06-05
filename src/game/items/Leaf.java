@@ -13,6 +13,6 @@ public class Leaf extends BossComponent{
     @Override
     public String grow(Actor actor, GameMap map) {
         actor.heal(5);
-        return getNameWithId() + " heals the boss for 5 HP";
+        return getName() + " heals the boss for 5 HP";
     }
 }
