@@ -24,7 +24,7 @@ import java.util.List;
  * @author Yang Derun
  * @author Yang Fucheng
  */
-public class Egg extends Item implements ConsumeAbility {
+public abstract class Egg extends Item implements ConsumeAbility {
     public final boolean randomBehaviour;
 
     /**
@@ -54,11 +54,11 @@ public class Egg extends Item implements ConsumeAbility {
      *
      * @param condition the hatching condition to add
      */
-    public void addHatchingCondition(HatchingCondition condition) {
-        if (condition != null) {
-            this.hatchingConditions.add(condition);
-        }
-    }
+    //public void addHatchingCondition(HatchingCondition condition) {
+        //if (condition != null) {
+            //this.hatchingConditions.add(condition);
+        //}
+    //}
 
     /**
      * Checks if the egg can be consumed by the given actor.
