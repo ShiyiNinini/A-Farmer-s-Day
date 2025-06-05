@@ -38,6 +38,7 @@ public class OmenSheepEgg extends Egg {
      */
     public OmenSheepEgg(boolean randomBehaviour) {
         super("Omen Sheep Egg", '0', true, createHatchingConditionManager(randomBehaviour),randomBehaviour);
+        this.addCapability(Status.TRADABLE);
 
     }
 
