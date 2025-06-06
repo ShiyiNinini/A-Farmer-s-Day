@@ -41,3 +41,6 @@ After a certain number of waterings, fruit trees will bear fruit. Apple trees ne
 Similar to watering, players can cut down trees in eight surrounding locations, including fruit trees that are not bearing fruit. Each time a tree is cut down, a certain amount of stamina is consumed: apple trees consume 30 stamina, banana trees consumption 75 and a spirite goat will appear around the player, and pear trees consumption 50.
 
 The fruits farmer collect are edible, and each fruit has different effects. Eating an apple restores 10 HP and increases stamina by 20. Bananas increase stamina by 50 and maximum HP by 20. Pears restore 35 stamina.
+
+
+[Approved by Umi and Chong - REQ4]
