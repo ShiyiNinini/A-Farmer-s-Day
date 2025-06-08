@@ -85,7 +85,6 @@ public class BedOfChaos extends AttackNPC implements GrowAbility {
      */
     @Override
     protected boolean canAttack(Actor target) {
-        // Can attack any actor that is not this boss itself
         return target != this;
     }
 
