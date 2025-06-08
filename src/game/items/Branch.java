@@ -60,6 +60,11 @@ public class Branch extends BossComponent {
      */
     @Override
     public String grow(Actor actor, GameMap map) {
+        // Check if this branch has already grown
+        if (hasGrown) {
+            return "";
+        }
+
         hasGrown = true;
 
         StringBuilder result = new StringBuilder();
