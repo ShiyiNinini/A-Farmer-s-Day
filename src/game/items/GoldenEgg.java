@@ -34,6 +34,7 @@ public class GoldenEgg extends Egg {
      */
     public GoldenEgg(boolean randomBehaviour) {
         super("Golden Egg", '0', true, createHatchingConditionManager(randomBehaviour),randomBehaviour);
+        this.addCapability(Status.TRADABLE);
     }
 
     /**

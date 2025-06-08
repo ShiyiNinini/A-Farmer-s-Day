@@ -72,7 +72,7 @@ public class BedOfChaos extends AttackNPC implements GrowAbility {
      */
     public BedOfChaos(String name, char displayChar, int hitPoints, boolean randomBehaviour) {
         super(name, displayChar, hitPoints,randomBehaviour);
-        this.setIntrinsicWeapon(new LimveldWeapons(this));
+        this.setIntrinsicWeapon(new BossWeapons(this));
         this.weapon = this.getIntrinsicWeapon();
     }
 
@@ -85,7 +85,6 @@ public class BedOfChaos extends AttackNPC implements GrowAbility {
      */
     @Override
     protected boolean canAttack(Actor target) {
-        // Can attack any actor that is not this boss itself
         return target != this;
     }
 

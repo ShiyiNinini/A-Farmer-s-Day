@@ -17,5 +17,9 @@ public enum Status {
     CAN,
     TRADABLE,
     BOSS_BRANCK,
-    BOSS_LEAF
+    BOSS_LEAF,
+    BLIGHTED,
+    WALKABLE,
+    PLANTABLE,
+    BLOCKER
 }
