@@ -31,7 +31,7 @@ public class Blight extends Ground implements RecoverAbility {
      */
     public Blight() {
         super('x', "Blight");
-        this.addCapability(LandStatus.BLIGHT);
+        this.addCapability(Status.BLIGHTED);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.addCapability(Status.CURSED_ENTITIES);
     }

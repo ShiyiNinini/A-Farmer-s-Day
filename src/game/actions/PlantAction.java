@@ -4,7 +4,7 @@ import edu.monash.fit2099.engine.actions.Action;
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.lands.LandStatus;
+import game.actors.Status;
 
 /**
  * An action that allows an actor to plant a seed in the game.
@@ -35,7 +35,7 @@ public class PlantAction extends Action {
     @Override
     public String execute(Actor actor, GameMap map) {
         Location location = map.locationOf(actor);
-        if (!(location.getGround().hasCapability(LandStatus.SOIL))) {
+        if (!(location.getGround().hasCapability(Status.PLANTABLE))) {
             return actor + " cannot plant here. Seeds can only be planted on soil.";
         }
 //        actor.removeItemFromInventory(this);

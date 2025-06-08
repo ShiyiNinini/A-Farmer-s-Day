@@ -1,6 +1,7 @@
 package game.lands;
 
 import edu.monash.fit2099.engine.positions.Ground;
+import game.actors.Status;
 
 /**
  * A class representing the soil in the valley
@@ -15,6 +16,6 @@ public class Soil extends Ground {
      */
     public Soil() {
         super('.', "Soil");
-        this.addCapability(LandStatus.SOIL);
+        this.addCapability(Status.PLANTABLE);
     }
 }

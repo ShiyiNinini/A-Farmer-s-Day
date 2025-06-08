@@ -54,7 +54,7 @@ public class Inheritree extends Ground {
                 }
             }
 
-            if(adjacentLocation.getGround().hasCapability(LandStatus.BLIGHT)){
+            if(adjacentLocation.getGround().hasCapability(Status.BLIGHTED)){
                 adjacentLocation.setGround(new Soil());
             }
         }

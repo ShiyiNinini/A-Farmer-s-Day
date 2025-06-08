@@ -2,6 +2,7 @@ package game.lands;
 
 import edu.monash.fit2099.engine.actors.Actor;
 import edu.monash.fit2099.engine.positions.Ground;
+import game.actors.Status;
 
 /**
  * A class representing a wall that cannot be entered by any actor
@@ -16,7 +17,7 @@ public class Wall extends Ground {
      */
     public Wall() {
         super('#', "Wall");
-        this.addCapability(LandStatus.WALL);
+        this.addCapability(Status.BLOCKER);
     }
 
     /**

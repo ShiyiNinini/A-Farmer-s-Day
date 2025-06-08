@@ -1,6 +1,7 @@
 package game.lands;
 
 import edu.monash.fit2099.engine.positions.Ground;
+import game.actors.Status;
 
 /**
  * A class that represents the floor inside a building.
@@ -15,6 +16,6 @@ public class Floor extends Ground {
      */
     public Floor() {
         super('_', "Floor");
-        this.addCapability(LandStatus.FLOOR);
+        this.addCapability(Status.WALKABLE);
     }
 }
