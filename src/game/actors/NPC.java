@@ -25,7 +25,12 @@ import java.util.Random;
  *   <li>Can engage in dialogue (if they have SPEAK_ABILITY capability)</li>
  * </ul>
  *
+ * Created by:
  * @author Wanyue Li
+ *
+ * Modified by :
+ * Najah Tasfia Zumana
+ *
  */
 public abstract class NPC extends Actor {
     protected ActionList actionList = new ActionList();
@@ -51,20 +56,31 @@ public abstract class NPC extends Actor {
     }
 
     /**
-     * Handles the NPC's turn in the game.
-     * Implements basic behavior.
+     * Handles the NPC's turn in the game by selecting an action based on its behaviour.
+     * The method determines which action the NPC will take during its turn. The behaviour
+     * selection can be either sequential or random, depending on the {@code randomBehaviour}
+     * flag set during the NPC's instantiation.
      *
-     * @param actions    collection of possible Actions for this Actor
-     * @param lastAction The Action this Actor took last turn
+     * If the NPC is set to choose a behaviour randomly, the method will gather all available
+     * actions, including behaviour-based actions and dynamically assigned actions (such as those
+     * added by subclasses). If any valid actions are found, one will be randomly selected to
+     * execute. If no valid action is found, the NPC will perform the {@link DoNothingAction}.
+     *
+     * If the NPC is set to follow the standard behaviour sequence, the method will evaluate
+     * each behaviour in order and execute the first valid action it finds. If no valid behaviour
+     * is found, the NPC will again perform the {@link DoNothingAction}.
+     *
+     * @param actions    a collection of possible actions that can be performed by this Actor
+     * @param lastAction the action this Actor took last turn
      * @param map        the map containing the Actor
      * @param display    the I/O object to which messages may be written
-     * @return the Action to be performed
+     * @return the {@link Action} to be performed by the NPC during this turn. If no valid action
+     * is found, a {@link DoNothingAction} will be returned.
      */
 
     @Override
     public Action playTurn(ActionList actions, Action lastAction, GameMap map, Display display) {
         if (randomBehaviour) {
-            //System.out.println("[DEBUG] " + this.getClass().getSimpleName() + " is choosing a RANDOM action.");
 
             // Gather all possible actions from NPC itself
             ActionList availableActions = new ActionList();
@@ -83,11 +99,9 @@ public abstract class NPC extends Actor {
             // Randomly select an action if available
             if (availableActions.size() > 0) {
                 Action selectedAction = availableActions.get(rand.nextInt(availableActions.size()));
-               // System.out.println("[DEBUG] Selected Action: " + selectedAction.menuDescription(this));
                 return selectedAction;
             }
 
-            //System.out.println("[DEBUG] No valid action found. Doing nothing.");
             return new DoNothingAction();
         }
 
@@ -99,7 +113,6 @@ public abstract class NPC extends Actor {
             }
         }
 
-        //System.out.println("[DEBUG] No valid behavior found. Doing nothing.");
         return new DoNothingAction();
     }
 

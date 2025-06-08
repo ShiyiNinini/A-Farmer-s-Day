@@ -60,6 +60,7 @@ public class Application {
         gameMap = new GameMap("Valley of the Inheritree", groundFactory, map);
         world.addGameMap(gameMap);
 
+        //Limveld Map
         List<String> Limveldmap = Arrays.asList(
                 ".............xxxx",
                 "..............xxx",
@@ -87,12 +88,14 @@ public class Application {
             }
         }
 
+        //Teleportation Circle at the Valley of Inheitree
         Teleport teleportCircle = new Teleport("Teleport Circle",'A',false);
         teleportCircle.addTeleportAction(new MoveActorAction(Limveld.at(1,12),"Limveld"));
         gameMap.at(14,12).addItem(teleportCircle);
 
+        //Teleportation Circle at Limveld
         Teleport teleportCircleLimveld = new Teleport("Teleport Circle Livelend",'A',false);
-        teleportCircleLimveld.addTeleportAction(new MoveActorAction(gameMap.at(14,12)," to Valeey !"));
+        teleportCircleLimveld.addTeleportAction(new MoveActorAction(gameMap.at(14,12)," to Valley !"));
         Limveld.at(1,12).addItem(teleportCircleLimveld);
 
         //Create player information.
@@ -143,14 +146,15 @@ public class Application {
         // game setup
         gameMap.at(24, 11).addItem(new Talisman());
 
-        //Creatures for Limveld
+        //Creatures of Limveld : Omensheep
         OmenSheep omenSheep1= new OmenSheep("Omen sheep", 'm', 75,15,true);
         Limveld.addActor(omenSheep1, Limveld.at(1, 1));
 
+        //Creatures of Limveld: Spirit Goat
         SpiritGoats spiritGoats1 = new SpiritGoats("Spirit goats", 'y', 50, 10,true);
         Limveld.addActor(spiritGoats1, Limveld.at(3, 4));
 
-        //Create GoldenBeetle information
+        //Creatures of Limveld : Golden Beetle
         GoldenBeetle goldenBeetle1 = new GoldenBeetle("Golden Beetle",'b',25,true);
         Limveld.addActor(goldenBeetle1, Limveld.at(2,9));
 
