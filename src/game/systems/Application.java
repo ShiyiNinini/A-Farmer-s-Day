@@ -13,7 +13,7 @@ import game.actors.Sellen;
 import game.creatures.GoldenBeetle;
 import game.creatures.BedOfChaos;
 import game.creatures.OmenSheep;
-import game.creatures.SpiritGoats;
+import game.creatures.SpiritGoat;
 import game.items.Teleport;
 import game.lands.Bloodrose;
 import game.lands.Inheritree;
@@ -108,9 +108,9 @@ public class Application {
         gameMap.addActor(omenSheep, gameMap.at(23, 13));
 
 
-        //Create spiritGoats information.
-        SpiritGoats spiritGoats = new SpiritGoats("Spirit goats", 'y', 50, 10,false);
-        gameMap.addActor(spiritGoats, gameMap.at(24, 14));
+        //Create spiritGoat information.
+        SpiritGoat spiritGoat = new SpiritGoat("Spirit goats", 'y', 50, 10,false);
+        gameMap.addActor(spiritGoat, gameMap.at(24, 14));
 
         //Create GoldenBeetle information
         GoldenBeetle goldenBeetle = new GoldenBeetle("Golden Beetle",'b',25,false);
@@ -151,8 +151,8 @@ public class Application {
         Limveld.addActor(omenSheep1, Limveld.at(1, 1));
 
         //Creatures of Limveld: Spirit Goat
-        SpiritGoats spiritGoats1 = new SpiritGoats("Spirit goats", 'y', 50, 10,true);
-        Limveld.addActor(spiritGoats1, Limveld.at(3, 4));
+        SpiritGoat spiritGoat1 = new SpiritGoat("Spirit goat", 'y', 50, 10,true);
+        Limveld.addActor(spiritGoat1, Limveld.at(3, 4));
 
         //Creatures of Limveld : Golden Beetle
         GoldenBeetle goldenBeetle1 = new GoldenBeetle("Golden Beetle",'b',25,true);
