@@ -20,7 +20,7 @@ import game.actors.Status;
  * When activated with a talisman, it can reduce its game time counter.
  * @author Yang Derun
  */
-public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
+public class SpiritGoat extends NPC implements RecoverAbility, ProduceAbility {
     protected GameTime gameTime;
     /**
      * Constructor for SpiritGoats.
@@ -33,7 +33,7 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
      * @param gameTime        the initial game time for this SpiritGoats's lifespan
      * @param randomBehaviour whether this SpiritGoats should exhibit random behavior patterns
      */
-    public SpiritGoats(String name, char displayChar, int hitPoints, int gameTime,boolean randomBehaviour) {
+    public SpiritGoat(String name, char displayChar, int hitPoints, int gameTime, boolean randomBehaviour) {
         super(name, displayChar, hitPoints,randomBehaviour);
         this.addCapability(Ability.RECOVER_ABILITY);
         this.behaviours.add(new WanderBehaviour());
@@ -78,7 +78,7 @@ public class SpiritGoats extends NPC implements RecoverAbility, ProduceAbility {
             for (Exit exit: location.getExits()){
                 Location nextLocation = exit.getDestination();
                 if(!nextLocation.containsAnActor() && !nextLocation.getGround().hasCapability(Status.BLOCKER)){
-                    SpiritGoats newGoats = new SpiritGoats("Spirit Goat", 'y', 50, 10,this.randomBehaviour);
+                    SpiritGoat newGoats = new SpiritGoat("Spirit Goat", 'y', 50, 10,this.randomBehaviour);
                     nextLocation.addActor(newGoats);
                     return actor + " produced a new Spirit Goat.";
                 }

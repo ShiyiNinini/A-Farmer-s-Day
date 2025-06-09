@@ -5,9 +5,7 @@ import edu.monash.fit2099.engine.items.Item;
 import edu.monash.fit2099.engine.positions.Exit;
 import edu.monash.fit2099.engine.positions.GameMap;
 import edu.monash.fit2099.engine.positions.Location;
-import game.creatures.GoldenBeetle;
-import game.creatures.SpiritGoats;
-import game.items.Apple;
+import game.creatures.SpiritGoat;
 import game.items.Banana;
 import game.items.Seed;
 
@@ -79,7 +77,7 @@ public class BananaTree extends FruitTree {
         for (Exit exit : location.getExits()) {
             Location destination = exit.getDestination();
             if (!destination.containsAnActor()) {
-                destination.addActor(new SpiritGoats("Spirit goats", 'y', 50, 10,false));
+                destination.addActor(new SpiritGoat("Spirit goats", 'y', 50, 10,false));
                 break;
             }
         }
