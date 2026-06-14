@@ -127,4 +127,8 @@ public class ActionList implements Iterable<Action> {
 	public List<Action> getUnmodifiableActionList() {
 		return Collections.unmodifiableList(actions);
 	}
+
+	public List<Action> asList() {
+		return Collections.unmodifiableList(actions);
+	}
 }

@@ -2,6 +2,7 @@
 target/
 out/
 .m2/
+.superpowers/
 *.class
 *.jar
 *.war

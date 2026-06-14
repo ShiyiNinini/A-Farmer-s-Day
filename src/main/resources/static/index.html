@@ -7,86 +7,47 @@
     <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<main class="app-shell">
-    <section class="topbar">
+<main class="shell">
+    <header class="topbar">
         <div>
             <h1>A Farmer's Day</h1>
-            <p>Playable Spring Boot farming simulation</p>
+            <p>Original Java terminal game, visualized in the browser</p>
         </div>
         <div class="topbar-actions">
-            <button id="new-game-button" type="button">New Game</button>
+            <button id="restart-button" type="button">Restart</button>
             <a href="/swagger-ui/index.html">API Docs</a>
         </div>
-    </section>
+    </header>
 
-    <section class="dashboard">
-        <aside class="panel status-panel">
+    <section class="game-layout">
+        <aside class="panel info-panel">
             <h2>Farmer</h2>
             <dl class="stats">
+                <div><dt>Map</dt><dd id="map-name">-</dd></div>
                 <div><dt>Turn</dt><dd id="turn">-</dd></div>
-                <div><dt>Runes</dt><dd id="runes">-</dd></div>
-                <div><dt>HP</dt><dd id="hp">-</dd></div>
-                <div><dt>Stamina</dt><dd id="stamina">-</dd></div>
+                <div><dt>Position</dt><dd id="position">-</dd></div>
+                <div><dt>Status</dt><dd id="player-status">-</dd></div>
             </dl>
+
             <h3>Inventory</h3>
             <ul id="inventory" class="list"></ul>
-            <h3>Favorability</h3>
-            <ul id="favorability" class="list"></ul>
+
+            <h3>Legend</h3>
+            <div id="legend" class="legend"></div>
         </aside>
 
-        <section class="panel farm-panel">
+        <section class="panel map-panel">
             <div class="section-title">
-                <h2>Farm</h2>
-                <span id="game-id"></span>
+                <h2>Map</h2>
+                <span id="session-id">No session</span>
             </div>
-            <div id="farm-grid" class="farm-grid"></div>
-            <div class="selected-plot">
-                Selected plot: <strong id="selected-plot">none</strong>
-            </div>
-            <div class="action-grid">
-                <label>
-                    Crop
-                    <select id="crop-select">
-                        <option value="APPLE">Apple</option>
-                        <option value="BANANA">Banana</option>
-                        <option value="PEAR">Pear</option>
-                    </select>
-                </label>
-                <button id="plant-button" type="button">Plant</button>
-                <button id="water-button" type="button">Water</button>
-                <button id="harvest-button" type="button">Harvest</button>
-                <button id="turn-button" type="button">Next Turn</button>
-            </div>
+            <div id="map-grid" class="map-grid" aria-label="Game map"></div>
         </section>
 
-        <aside class="panel actions-panel">
-            <h2>Merchants</h2>
-            <label>
-                Merchant
-                <select id="merchant-select">
-                    <option value="Kale">Kale</option>
-                    <option value="Sellen">Sellen</option>
-                </select>
-            </label>
-            <label>
-                Item
-                <select id="purchase-item-select"></select>
-            </label>
-            <button id="purchase-button" type="button">Purchase</button>
-
-            <h2>Gifting</h2>
-            <label>
-                NPC
-                <select id="npc-select">
-                    <option value="Kale">Kale</option>
-                    <option value="Sellen">Sellen</option>
-                </select>
-            </label>
-            <label>
-                Gift
-                <select id="gift-select"></select>
-            </label>
-            <button id="gift-button" type="button">Gift</button>
+        <aside class="panel action-panel">
+            <h2>Actions</h2>
+            <p class="hint">Use numpad-style movement keys: 7 8 9 / 4 6 / 1 2 3. Other keys trigger the action menu.</p>
+            <div id="actions" class="actions"></div>
         </aside>
     </section>
 

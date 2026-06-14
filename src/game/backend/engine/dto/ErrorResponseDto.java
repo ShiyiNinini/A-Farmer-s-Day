@@ -1,4 +1,4 @@
-package game.backend.dto;
+package game.backend.engine.dto;
 
 import java.time.Instant;
 

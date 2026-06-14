@@ -46,6 +46,32 @@ public class World {
 		gameMap.actorLocations = actorLocations;
 	}
 
+	public ArrayList<GameMap> getGameMaps() {
+		return gameMaps;
+	}
+
+	public ActorLocationsIterator getActorLocations() {
+		return actorLocations;
+	}
+
+	public Actor getPlayer() {
+		return player;
+	}
+
+	public Action getLastAction(Actor actor) {
+		return lastActionMap.getOrDefault(actor, new DoNothingAction());
+	}
+
+	public void setLastAction(Actor actor, Action action) {
+		lastActionMap.put(actor, action);
+	}
+
+	public void initializeLastActions() {
+		for (Actor actor : actorLocations) {
+			lastActionMap.putIfAbsent(actor, new DoNothingAction());
+		}
+	}
+
 	/**
 	 * Set an actor as the player. The map is drawn just before this Actor's turn
 	 * 
