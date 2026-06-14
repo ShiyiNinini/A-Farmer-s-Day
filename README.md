@@ -46,7 +46,7 @@ mvn spring-boot:run
 Then visit:
 
 ```text
-http://localhost:8080/swagger-ui.html
+[http://localhost:8080/swagger-ui.html](http://localhost:8080/swagger-ui/index.html)
 ```
 
 Core endpoints:
