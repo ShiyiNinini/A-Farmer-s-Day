@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>A Farmer's Day</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<main class="app-shell">
+    <section class="topbar">
+        <div>
+            <h1>A Farmer's Day</h1>
+            <p>Playable Spring Boot farming simulation</p>
+        </div>
+        <div class="topbar-actions">
+            <button id="new-game-button" type="button">New Game</button>
+            <a href="/swagger-ui/index.html">API Docs</a>
+        </div>
+    </section>
+
+    <section class="dashboard">
+        <aside class="panel status-panel">
+            <h2>Farmer</h2>
+            <dl class="stats">
+                <div><dt>Turn</dt><dd id="turn">-</dd></div>
+                <div><dt>Runes</dt><dd id="runes">-</dd></div>
+                <div><dt>HP</dt><dd id="hp">-</dd></div>
+                <div><dt>Stamina</dt><dd id="stamina">-</dd></div>
+            </dl>
+            <h3>Inventory</h3>
+            <ul id="inventory" class="list"></ul>
+            <h3>Favorability</h3>
+            <ul id="favorability" class="list"></ul>
+        </aside>
+
+        <section class="panel farm-panel">
+            <div class="section-title">
+                <h2>Farm</h2>
+                <span id="game-id"></span>
+            </div>
+            <div id="farm-grid" class="farm-grid"></div>
+            <div class="selected-plot">
+                Selected plot: <strong id="selected-plot">none</strong>
+            </div>
+            <div class="action-grid">
+                <label>
+                    Crop
+                    <select id="crop-select">
+                        <option value="APPLE">Apple</option>
+                        <option value="BANANA">Banana</option>
+                        <option value="PEAR">Pear</option>
+                    </select>
+                </label>
+                <button id="plant-button" type="button">Plant</button>
+                <button id="water-button" type="button">Water</button>
+                <button id="harvest-button" type="button">Harvest</button>
+                <button id="turn-button" type="button">Next Turn</button>
+            </div>
+        </section>
+
+        <aside class="panel actions-panel">
+            <h2>Merchants</h2>
+            <label>
+                Merchant
+                <select id="merchant-select">
+                    <option value="Kale">Kale</option>
+                    <option value="Sellen">Sellen</option>
+                </select>
+            </label>
+            <label>
+                Item
+                <select id="purchase-item-select"></select>
+            </label>
+            <button id="purchase-button" type="button">Purchase</button>
+
+            <h2>Gifting</h2>
+            <label>
+                NPC
+                <select id="npc-select">
+                    <option value="Kale">Kale</option>
+                    <option value="Sellen">Sellen</option>
+                </select>
+            </label>
+            <label>
+                Gift
+                <select id="gift-select"></select>
+            </label>
+            <button id="gift-button" type="button">Gift</button>
+        </aside>
+    </section>
+
+    <section class="panel log-panel">
+        <h2>Event Log</h2>
+        <ol id="event-log"></ol>
+    </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

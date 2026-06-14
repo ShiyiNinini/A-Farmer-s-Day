@@ -37,13 +37,19 @@ The backend is layered so the gameplay rules are testable without the web layer:
 
 ## API
 
-Run the backend and open Swagger UI:
+Run the backend:
 
 ```bash
 mvn spring-boot:run
 ```
 
-Then visit:
+Then visit the playable browser UI:
+
+```text
+http://localhost:8080/
+```
+
+Swagger UI is still available for API inspection:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
