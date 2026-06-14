@@ -32,18 +32,6 @@ Open:
 http://localhost:8080/
 ```
 
-If port `8080` is already occupied, for example by Docker, run:
-
-```bash
-mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
-```
-
-Then open:
-
-```text
-http://localhost:8081/
-```
-
 Swagger UI:
 
 ```text
