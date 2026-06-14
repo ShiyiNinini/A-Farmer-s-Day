@@ -27,9 +27,22 @@ const elements = {
     legend: document.querySelector("#legend"),
     sessionId: document.querySelector("#session-id"),
     mapGrid: document.querySelector("#map-grid"),
+    movementPad: document.querySelector("#movement-pad"),
     actions: document.querySelector("#actions"),
     log: document.querySelector("#event-log")
 };
+
+const movementPad = [
+    {key: "7", label: "NW"},
+    {key: "8", label: "N"},
+    {key: "9", label: "NE"},
+    {key: "4", label: "W"},
+    {key: "5", label: "Wait"},
+    {key: "6", label: "E"},
+    {key: "1", label: "SW"},
+    {key: "2", label: "S"},
+    {key: "3", label: "SE"}
+];
 
 async function api(path, options = {}) {
     const response = await fetch(path, {
@@ -62,13 +75,14 @@ async function sendCommand(key) {
 
 function render() {
     elements.mapName.textContent = state.mapName;
-    elements.turn.textContent = state.turn;
+    elements.turn.textContent = `Turn ${state.turn}`;
     elements.position.textContent = `(${state.player.x}, ${state.player.y})`;
     elements.playerStatus.textContent = state.player.description;
     elements.sessionId.textContent = `Session ${state.sessionId.slice(0, 8)}`;
     renderInventory();
     renderLegend();
     renderMap();
+    renderMovementPad();
     renderActions();
     renderLog();
 }
@@ -123,13 +137,37 @@ function renderMap() {
 
 function renderActions() {
     elements.actions.innerHTML = "";
-    for (const action of state.actions) {
+    const nonMovementActions = state.actions.filter(action => !isMovementKey(action.key));
+    if (nonMovementActions.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-actions";
+        empty.textContent = "No nearby contextual actions.";
+        elements.actions.append(empty);
+        return;
+    }
+    for (const action of nonMovementActions) {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = action.key.match(/^[1-9]$/) ? "movement-action" : "";
-        button.innerHTML = `<span>${action.key}</span><strong>${action.description}</strong>`;
+        button.innerHTML = `<span>${action.key}</span><strong>${cleanDescription(action.description)}</strong>`;
         button.addEventListener("click", () => sendCommand(action.key).catch(showError));
         elements.actions.append(button);
+    }
+}
+
+function renderMovementPad() {
+    elements.movementPad.innerHTML = "";
+    for (const control of movementPad) {
+        const action = state.actions.find(candidate => candidate.key === control.key);
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "pad-key";
+        button.disabled = !action;
+        button.innerHTML = `<strong>${control.key}</strong><span>${control.label}</span>`;
+        if (action) {
+            button.title = cleanDescription(action.description);
+            button.addEventListener("click", () => sendCommand(control.key).catch(showError));
+        }
+        elements.movementPad.append(button);
     }
 }
 
@@ -158,6 +196,17 @@ function showError(error) {
     item.textContent = error.message;
     item.className = "error";
     elements.log.prepend(item);
+}
+
+function isMovementKey(key) {
+    return ["1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(key);
+}
+
+function cleanDescription(description) {
+    return description
+        .replace(/^Farmer HP:.*?Current Balance: \d+ runes\s*/i, "")
+        .replace(/^Farmer\s+/i, "")
+        .trim();
 }
 
 document.addEventListener("keydown", event => {

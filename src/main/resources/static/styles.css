@@ -107,28 +107,57 @@ button {
     margin-bottom: 12px;
 }
 
-.stats {
-    display: grid;
-    gap: 10px;
-    margin: 12px 0 18px;
-}
-
-.stats div {
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 8px;
-}
-
-.stats dd {
-    margin: 3px 0 0;
-    font-weight: 700;
-}
-
 .list {
     margin: 10px 0 18px;
     padding: 0;
     list-style: none;
     display: grid;
     gap: 7px;
+}
+
+.farmer-card {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 12px;
+    margin: 12px 0 18px;
+    background: #fbfcf8;
+}
+
+.farmer-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-2);
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 1.7rem;
+    font-weight: 900;
+}
+
+.farmer-status {
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.farmer-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.farmer-meta span {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 8px;
+    color: var(--muted);
+    font-size: 0.82rem;
 }
 
 .legend {
@@ -211,8 +240,47 @@ button {
 .actions {
     display: grid;
     gap: 8px;
-    max-height: 620px;
+    max-height: 390px;
     overflow: auto;
+}
+
+.movement-pad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 12px 0 20px;
+}
+
+.pad-key {
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    gap: 2px;
+    padding: 6px;
+}
+
+.pad-key strong {
+    font-size: 1.35rem;
+}
+
+.pad-key span {
+    color: var(--muted);
+    font-size: 0.76rem;
+}
+
+.pad-key:not(:disabled):hover {
+    border-color: var(--accent);
+    background: #f7f9f3;
+}
+
+.pad-key:disabled {
+    cursor: not-allowed;
+    opacity: 0.38;
+    background: #f4f4f0;
 }
 
 .actions button {
@@ -250,6 +318,13 @@ button {
 .actions strong {
     font-size: 0.9rem;
     font-weight: 600;
+}
+
+.empty-actions {
+    color: var(--muted);
+    border: 1px dashed var(--line);
+    border-radius: 6px;
+    padding: 12px;
 }
 
 .log-panel {

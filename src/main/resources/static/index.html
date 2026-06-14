@@ -22,12 +22,17 @@
     <section class="game-layout">
         <aside class="panel info-panel">
             <h2>Farmer</h2>
-            <dl class="stats">
-                <div><dt>Map</dt><dd id="map-name">-</dd></div>
-                <div><dt>Turn</dt><dd id="turn">-</dd></div>
-                <div><dt>Position</dt><dd id="position">-</dd></div>
-                <div><dt>Status</dt><dd id="player-status">-</dd></div>
-            </dl>
+            <div class="farmer-card">
+                <div class="farmer-avatar">@</div>
+                <div>
+                    <div id="player-status" class="farmer-status">-</div>
+                    <div class="farmer-meta">
+                        <span id="map-name">-</span>
+                        <span id="turn">-</span>
+                        <span id="position">-</span>
+                    </div>
+                </div>
+            </div>
 
             <h3>Inventory</h3>
             <ul id="inventory" class="list"></ul>
@@ -45,8 +50,12 @@
         </section>
 
         <aside class="panel action-panel">
+            <h2>Control Pad</h2>
+            <p class="hint">Click a direction or press the matching keyboard number.</p>
+            <div id="movement-pad" class="movement-pad"></div>
+
             <h2>Actions</h2>
-            <p class="hint">Use numpad-style movement keys: 7 8 9 / 4 6 / 1 2 3. Other keys trigger the action menu.</p>
+            <p class="hint">Context actions from the original Java action menu.</p>
             <div id="actions" class="actions"></div>
         </aside>
     </section>
