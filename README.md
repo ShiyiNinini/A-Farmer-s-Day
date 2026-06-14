@@ -16,7 +16,6 @@ This version keeps the original Java engine and adds a browser-playable UI, REST
 - Springdoc OpenAPI / Swagger UI
 - Maven
 - Plain HTML/CSS/JavaScript frontend
-- Original FIT2099 game engine
 
 ## Run Locally
 
