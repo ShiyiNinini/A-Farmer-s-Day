@@ -1,66 +1,92 @@
 # A Farmer's Day
 
-A Farmer's Day is a Java turn-based farming adventure game visualized as a Spring Boot web app. The original project was a terminal game built on the FIT2099 engine: a farmer moves through ASCII maps with numpad-style directions, interacts with terrain, buys equipment from merchants, fights creatures, collects seeds, plants fruit trees, waters them, harvests fruit, and travels between maps.
+A Farmer's Day is a Java turn-based farming adventure game upgraded into a Spring Boot portfolio project. The original project was a FIT2099 terminal game where a farmer moves across ASCII maps, buys equipment, fights creatures, plants seeds, waters trees, harvests fruit, and travels between maps.
 
-This version keeps the original Java game mechanics and adds a browser interface over the same engine. The web UI does not reimplement a simplified game model; it renders the real `GameMap`, exposes the real action menu, and executes the original `Action` classes.
+This version keeps the original Java engine and adds a browser-playable UI, REST API, persistent save/load support, OpenAPI docs, and a health endpoint.
+
+![A Farmer's Day UI preview](docs/images/game-ui-preview.svg)
 
 ## Tech Stack
 
 - Java 21
 - Spring Boot 3
 - Spring Web
+- Spring Data JPA
+- H2 file database
 - Springdoc OpenAPI / Swagger UI
 - Maven
-- Original FIT2099 console game engine
 - Plain HTML/CSS/JavaScript frontend
+- Original FIT2099 game engine
 
-## Play The Game
+## Run Locally
 
-Run the backend:
+Run the app:
 
 ```bash
 mvn spring-boot:run
 ```
 
-Open the playable browser UI:
+Open:
 
 ```text
 http://localhost:8080/
 ```
 
-The browser UI shows:
+If port `8080` is already occupied, for example by Docker, run:
 
-- The original map grid from `Application.java`
-- Farmer position and player status
-- Current inventory
-- Real available actions generated from the Java engine
-- Numpad-style movement keys: `7 8 9 / 4 6 / 1 2 3`
-- Event log for movement, combat, purchases, planting, watering, harvesting, and NPC turns
+```bash
+mvn spring-boot:run -Dspring-boot.run.arguments=--server.port=8081
+```
 
-Swagger UI is available for API inspection:
+Then open:
+
+```text
+http://localhost:8081/
+```
+
+Swagger UI:
 
 ```text
 http://localhost:8080/swagger-ui/index.html
 ```
 
-## Original Mechanics Preserved
+Health endpoint:
 
-- The player moves across the original map layouts.
-- Terrain rules still come from the original `Ground` classes.
-- Soil, walls, floors, blight, teleport circles, items, and actors display from the original map state.
-- Kale and Sellen still expose their original purchase actions.
-- Omen Sheep, Spirit Goats, Golden Beetles, Guts, and Bed of Chaos still use their original actor logic.
-- Killing creatures still triggers their original drops, such as fruit tree seeds.
-- Seeds, watering cans, axes, fruit trees, harvesting, gifting, favorability, and combat use the existing Java classes.
+```text
+http://localhost:8080/actuator/health
+```
+
+## Gameplay Features
+
+- Real engine-backed map rendering, not a simplified reimplementation.
+- Direction-only control pad for movement: NW, N, NE, W, Wait, E, SW, S, SE.
+- Farmer stat cards for HP, stamina, runes, current map, turn, and position.
+- Inventory panel with grouped items and counts.
+- Contextual actions generated from the original Java action menu.
+- Game Guide modal explaining merchants, seeds, fruit trees, creatures, eggs, and map symbols.
+- Event Log under the map for recent turns and action results.
+- Save and Load buttons backed by H2 persistence.
+
+Correct map symbols:
+
+- `.` Soil / plantable
+- `x` Blight / cursed
+- `#` Wall
+- `_` Floor
+- `@` Farmer
+- `s`, `k`, `g` NPCs
+- `m`, `y`, `b` creatures
+- `A` Teleport
+- `?` Item
 
 ## Architecture
 
-- `game.backend.engine.EngineGameSessionFactory` recreates the original `Application.java` world setup.
-- `game.backend.engine.EngineGameSession` runs the game in step mode for the web.
-- `game.backend.engine.MenuBuilder` mirrors the FIT2099 engine's terminal action collection logic.
-- `game.backend.api.EngineGameController` exposes session creation, state lookup, and command execution.
-- `src/main/resources/static` contains the browser UI.
-- `src/game` and `src/edu` keep the original game and engine code.
+- `EngineGameSessionFactory` recreates the original `Application.java` world setup.
+- `EngineGameSession` runs the original Java game in step mode for the web UI.
+- `MenuBuilder` mirrors the FIT2099 terminal action collection logic.
+- `EngineGameController` exposes session, command, save, and load APIs.
+- Saves use command replay instead of Java object serialization: each save stores metadata and the command history needed to rebuild a session.
+- Static frontend files live in `src/main/resources/static`.
 
 ## API
 
@@ -68,9 +94,13 @@ http://localhost:8080/swagger-ui/index.html
 POST /engine-game
 GET /engine-game/{sessionId}
 POST /engine-game/{sessionId}/commands
+POST /engine-game/{sessionId}/saves
+GET /engine-game/saves
+POST /engine-game/saves/{saveId}/load
+GET /actuator/health
 ```
 
-Example command request:
+Example command:
 
 ```json
 {
@@ -78,17 +108,43 @@ Example command request:
 }
 ```
 
-## Build
+Example save:
+
+```json
+{
+  "name": "Valley of the Inheritree - Turn 12"
+}
+```
+
+## Build And Test
+
+Compile:
+
+```bash
+mvn clean -DskipTests compile
+```
+
+Run tests:
 
 ```bash
 mvn test
 ```
 
-If dependencies are already downloaded, this compiles the original engine, backend adapter, and tests.
+If Maven has not downloaded the test plugins yet, run `mvn test` with network access once so dependencies can be cached locally.
+
+## Deployment Notes
+
+For Render, Railway, Fly.io, or similar Java hosting:
+
+- Build command: `mvn clean package`
+- Start command: `java -jar target/a-farmers-day-1.0.0.jar`
+- Set the server port from the platform if required, for example `--server.port=$PORT`.
+- H2 saves are stored under `./data/farmersday`; use a persistent disk/volume if the host supports one.
 
 ## Resume Bullets
 
 - Built a Spring Boot web adapter for an existing Java terminal game engine, preserving original map, action, actor, terrain, combat, merchant, and farming mechanics.
-- Converted a keyboard-driven console game into a browser-playable grid UI by exposing engine state and action menus through REST APIs.
-- Designed a step-based game session layer that executes original Java `Action` classes and advances NPC turns after each player command.
-- Documented and packaged the project as a portfolio-ready full-stack Java simulation.
+- Designed REST APIs that expose engine-backed game sessions, command execution, save/load persistence, and health checks.
+- Implemented command-replay persistence with Spring Data JPA and H2 to restore playable sessions without serializing the engine object graph.
+- Converted a keyboard-driven console game into a browser-playable grid UI with inventory, farmer stats, contextual actions, logs, and a game guide.
+- Added integration coverage for session creation, command execution, invalid sessions, save/load, and health behavior.

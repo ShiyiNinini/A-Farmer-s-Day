@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-labelledby="title desc">
+  <title id="title">A Farmer's Day browser UI preview</title>
+  <desc id="desc">A stylized preview of the farming adventure web interface with farmer stats, map grid, action controls, inventory, and event log.</desc>
+  <rect width="1280" height="720" fill="#f1efe4"/>
+  <text x="48" y="72" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="42" font-weight="800">A Farmer's Day</text>
+  <text x="48" y="106" fill="#657066" font-family="Inter, Arial, sans-serif" font-size="18">Engine-backed Java farming adventure visualized in Spring Boot</text>
+  <rect x="48" y="136" width="250" height="520" rx="8" fill="#fff" stroke="#d9ddcf"/>
+  <text x="70" y="176" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Farmer</text>
+  <rect x="70" y="198" width="68" height="68" rx="10" fill="#b86b39"/>
+  <text x="92" y="245" fill="#fff" font-family="Menlo, monospace" font-size="38" font-weight="900">@</text>
+  <rect x="154" y="198" width="120" height="54" rx="7" fill="#fbfcf8" stroke="#d9ddcf"/>
+  <text x="170" y="220" fill="#657066" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">HP</text>
+  <text x="170" y="242" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">100/100</text>
+  <rect x="154" y="262" width="120" height="54" rx="7" fill="#fbfcf8" stroke="#d9ddcf"/>
+  <text x="170" y="284" fill="#657066" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">STAMINA</text>
+  <text x="170" y="306" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">200/200</text>
+  <rect x="154" y="326" width="120" height="54" rx="7" fill="#fbfcf8" stroke="#d9ddcf"/>
+  <text x="170" y="348" fill="#657066" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800">RUNES</text>
+  <text x="170" y="370" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">0</text>
+  <text x="70" y="430" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="22" font-weight="800">Inventory</text>
+  <rect x="70" y="452" width="204" height="42" rx="7" fill="#fbfcf8" stroke="#d9ddcf"/>
+  <text x="88" y="478" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Inheritree Seed</text>
+  <rect x="70" y="504" width="204" height="42" rx="7" fill="#fbfcf8" stroke="#d9ddcf"/>
+  <text x="88" y="530" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Bloodrose Seed</text>
+  <rect x="318" y="136" width="620" height="520" rx="8" fill="#fff" stroke="#d9ddcf"/>
+  <text x="342" y="176" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="28" font-weight="800">Map</text>
+  <rect x="342" y="200" width="548" height="300" rx="8" fill="#ccd2c2"/>
+  <g font-family="Menlo, monospace" font-size="15" font-weight="900" text-anchor="middle">
+    <script type="application/ecmascript"><![CDATA[]]></script>
+    <g fill="#17211a">
+      <rect x="360" y="218" width="22" height="22" rx="3" fill="#dde6d4"/><text x="371" y="235">x</text>
+      <rect x="386" y="218" width="22" height="22" rx="3" fill="#d7c19b"/><text x="397" y="235">.</text>
+      <rect x="412" y="218" width="22" height="22" rx="3" fill="#dde6d4"/><text x="423" y="235">x</text>
+      <rect x="438" y="218" width="22" height="22" rx="3" fill="#d7c19b"/><text x="449" y="235">.</text>
+      <rect x="464" y="218" width="22" height="22" rx="3" fill="#f1c84b"/><text x="475" y="235">k</text>
+      <rect x="490" y="218" width="22" height="22" rx="3" fill="#dde6d4"/><text x="501" y="235">x</text>
+      <rect x="516" y="218" width="22" height="22" rx="3" fill="#d7c19b"/><text x="527" y="235">.</text>
+      <rect x="542" y="218" width="22" height="22" rx="3" fill="#b86b39"/><text x="553" y="235" fill="#fff">@</text>
+      <rect x="568" y="218" width="22" height="22" rx="3" fill="#f1c84b"/><text x="579" y="235">m</text>
+      <rect x="594" y="218" width="22" height="22" rx="3" fill="#303735"/><text x="605" y="235" fill="#fff">#</text>
+      <rect x="620" y="218" width="22" height="22" rx="3" fill="#dde6d4"/><text x="631" y="235">x</text>
+      <rect x="646" y="218" width="22" height="22" rx="3" fill="#d7c19b"/><text x="657" y="235">.</text>
+      <rect x="672" y="218" width="22" height="22" rx="3" fill="#5ca6a6"/><text x="683" y="235" fill="#fff">A</text>
+      <rect x="698" y="218" width="22" height="22" rx="3" fill="#d7c19b"/><text x="709" y="235">.</text>
+      <rect x="724" y="218" width="22" height="22" rx="3" fill="#dde6d4"/><text x="735" y="235">x</text>
+    </g>
+  </g>
+  <text x="342" y="546" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="20" font-weight="800">Event Log</text>
+  <text x="342" y="580" fill="#657066" font-family="Inter, Arial, sans-serif" font-size="15">Saved "Valley of the Inheritree - Turn 1".</text>
+  <text x="342" y="606" fill="#657066" font-family="Inter, Arial, sans-serif" font-size="15">Farmer moves north.</text>
+  <rect x="958" y="136" width="274" height="520" rx="8" fill="#fff" stroke="#d9ddcf"/>
+  <text x="982" y="176" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Control Pad</text>
+  <g font-family="Inter, Arial, sans-serif" font-size="18" font-weight="900" text-anchor="middle" fill="#17211a">
+    <rect x="982" y="204" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1014" y="243">NW</text>
+    <rect x="1054" y="204" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1086" y="243">N</text>
+    <rect x="1126" y="204" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1158" y="243">NE</text>
+    <rect x="982" y="276" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1014" y="315">W</text>
+    <rect x="1054" y="276" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1086" y="315">Wait</text>
+    <rect x="1126" y="276" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1158" y="315">E</text>
+    <rect x="982" y="348" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1014" y="387">SW</text>
+    <rect x="1054" y="348" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1086" y="387">S</text>
+    <rect x="1126" y="348" width="64" height="64" rx="8" fill="#fbfcf8" stroke="#d9ddcf"/><text x="1158" y="387">SE</text>
+  </g>
+  <text x="982" y="466" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="800">Actions</text>
+  <rect x="982" y="490" width="220" height="50" rx="7" fill="#fbfcf8" stroke="#d9ddcf"/>
+  <text x="1000" y="522" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Purchase Watering Can</text>
+  <rect x="982" y="552" width="220" height="50" rx="7" fill="#fbfcf8" stroke="#d9ddcf"/>
+  <text x="1000" y="584" fill="#17211a" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">Plant Inheritree Seed</text>
+</svg>

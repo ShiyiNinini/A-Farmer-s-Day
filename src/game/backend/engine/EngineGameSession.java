@@ -23,6 +23,7 @@ public class EngineGameSession {
     private final WebDisplay display = new WebDisplay();
     private final MenuBuilder menuBuilder = new MenuBuilder();
     private final List<String> log = new ArrayList<>();
+    private final List<String> commandHistory = new ArrayList<>();
     private int turn = 1;
     private Map<String, Action> currentActions = new LinkedHashMap<>();
 
@@ -40,6 +41,7 @@ public class EngineGameSession {
         Actor player = world.getPlayer();
         GameMap playerMap = playerMap();
         Action action = currentActions.get(key);
+        commandHistory.add(key);
         log.add(action.execute(player, playerMap));
         world.setLastAction(player, action);
         runNpcTurns();
@@ -94,6 +96,10 @@ public class EngineGameSession {
 
     public String sessionId() {
         return sessionId;
+    }
+
+    public synchronized List<String> commandHistory() {
+        return List.copyOf(commandHistory);
     }
 
     private void runNpcTurns() {

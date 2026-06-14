@@ -14,6 +14,9 @@
             <p>Original Java terminal game, visualized in the browser</p>
         </div>
         <div class="topbar-actions">
+            <button id="guide-button" type="button">Game Guide</button>
+            <button id="save-button" type="button">Save</button>
+            <button id="load-button" type="button">Load</button>
             <button id="restart-button" type="button">Restart</button>
             <a href="/swagger-ui/index.html">API Docs</a>
         </div>
@@ -23,19 +26,22 @@
         <aside class="panel info-panel">
             <h2>Farmer</h2>
             <div class="farmer-card">
-                <div class="farmer-avatar">@</div>
-                <div>
-                    <div id="player-status" class="farmer-status">-</div>
+                <div class="farmer-identity">
+                    <div class="farmer-avatar">@</div>
                     <div class="farmer-meta">
                         <span id="map-name">-</span>
                         <span id="turn">-</span>
                         <span id="position">-</span>
                     </div>
                 </div>
+                <div id="player-status" class="farmer-status-grid"></div>
             </div>
 
-            <h3>Inventory</h3>
-            <ul id="inventory" class="list"></ul>
+            <div class="panel-subhead">
+                <h3>Inventory</h3>
+                <span id="inventory-count">0 items</span>
+            </div>
+            <div id="inventory" class="inventory-grid"></div>
 
             <h3>Legend</h3>
             <div id="legend" class="legend"></div>
@@ -47,24 +53,143 @@
                 <span id="session-id">No session</span>
             </div>
             <div id="map-grid" class="map-grid" aria-label="Game map"></div>
+            <div class="log-section map-log-section">
+                <div class="section-title compact">
+                    <h2>Event Log</h2>
+                    <span>Latest first</span>
+                </div>
+                <ol id="event-log"></ol>
+            </div>
         </section>
 
         <aside class="panel action-panel">
             <h2>Control Pad</h2>
-            <p class="hint">Click a direction or press the matching keyboard number.</p>
             <div id="movement-pad" class="movement-pad"></div>
 
             <h2>Actions</h2>
-            <p class="hint">Context actions from the original Java action menu.</p>
             <div id="actions" class="actions"></div>
         </aside>
     </section>
-
-    <section class="panel log-panel">
-        <h2>Event Log</h2>
-        <ol id="event-log"></ol>
-    </section>
 </main>
+
+<div id="guide-modal" class="modal-backdrop" hidden>
+    <section class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-title">
+        <div class="guide-header">
+            <div>
+                <h2 id="guide-title">Game Guide</h2>
+                <p>A quick guide to the browser version of the original Java game.</p>
+            </div>
+            <button id="guide-close-button" class="icon-button" type="button" aria-label="Close game guide">×</button>
+        </div>
+
+        <div class="guide-content">
+            <section class="guide-card guide-wide">
+                <h3>How The Game Runs</h3>
+                <p>
+                    Each button press sends one command to the Java game engine. After the Farmer acts,
+                    the world advances one turn: animals and enemies can move, map effects can update,
+                    and the latest result appears in the Event Log.
+                </p>
+            </section>
+
+            <section>
+                <h3>Farmer Actions</h3>
+                <ul>
+                    <li>Move with the 3x3 control pad. The center button waits for one turn.</li>
+                    <li>Use nearby contextual actions to buy items, plant seeds, water crops, harvest fruit, attack, or interact with special locations.</li>
+                    <li>Available actions change based on the Farmer's position, inventory, nearby actors, and the current tile.</li>
+                </ul>
+            </section>
+
+            <section class="guide-card guide-wide">
+                <h3>Merchant Interactions</h3>
+                <ul>
+                    <li>Stand next to a merchant to see purchase and listen actions in the Actions panel.</li>
+                    <li><strong>Sellen</strong> sells Broadsword, Dragonslayer Greatsword, Katana, and Axe.</li>
+                    <li><strong>Kale</strong> sells Broadsword, Dragonslayer Greatsword, and Watering Can.</li>
+                    <li>Buying a <strong>Broadsword</strong> heals 10 HP. From Sellen it also adds 20 max HP; from Kale it adds 30 max stamina.</li>
+                    <li>Buying a <strong>Dragonslayer Greatsword</strong> adds 15 max HP. From Sellen it spawns a Golden Beetle nearby; from Kale it restores 20 stamina.</li>
+                    <li>Buying a <strong>Katana</strong> from Sellen costs 500 runes, hurts 25 HP, heals 10 HP, adds 20 max stamina, and spawns an Omen Sheep near Sellen.</li>
+                    <li>Buying an <strong>Axe</strong> costs 200 runes and reduces stamina by 20. It unlocks tree chopping and harvesting.</li>
+                    <li>Buying a <strong>Watering Can</strong> costs 250 runes and hurts 10 HP. It unlocks watering fruit trees.</li>
+                </ul>
+            </section>
+
+            <section class="guide-card">
+                <h3>Seeds And Land</h3>
+                <ul>
+                    <li>Seeds can only be planted on soil tiles, shown as <strong>.</strong> on the map.</li>
+                    <li>Blight tiles, shown as <strong>x</strong>, must be cured into soil before seeds can be planted there.</li>
+                    <li><strong>Inheritree Seed</strong> costs 25 stamina to plant. The tree heals adjacent actors by 5 HP, restores 5 stamina, and turns nearby blighted ground into soil each turn.</li>
+                    <li><strong>Bloodrose Seed</strong> costs 75 stamina and 5 HP to plant. Bloodrose damages adjacent actors by 10 HP each turn.</li>
+                    <li><strong>Apple Seed</strong> costs 15 stamina to plant and grows an Apple Tree.</li>
+                    <li><strong>Pear Seed</strong> costs 35 stamina to plant and grows a Pear Tree.</li>
+                    <li><strong>Banana Seed</strong> costs 30 stamina to plant and grows a Banana Tree.</li>
+                </ul>
+            </section>
+
+            <section class="guide-card">
+                <h3>Fruit Trees</h3>
+                <ul>
+                    <li>Fruit trees block movement until chopped or harvested.</li>
+                    <li>Watering requires a Watering Can. Harvesting or chopping requires an Axe.</li>
+                    <li><strong>Apple Tree</strong> needs 2 waterings. Harvest/chop costs 30 stamina. Apple restores 10 HP and 20 stamina.</li>
+                    <li><strong>Pear Tree</strong> needs 3 waterings. Harvest/chop costs 50 stamina. Pear restores 35 stamina.</li>
+                    <li><strong>Banana Tree</strong> needs 4 waterings. Harvest/chop costs 75 stamina. Banana restores 50 stamina and adds 20 max HP.</li>
+                    <li>Harvesting or chopping turns the tree location back into soil. Banana Tree also spawns a Spirit Goat nearby when cropped.</li>
+                </ul>
+            </section>
+
+            <section class="guide-card guide-wide">
+                <h3>Creatures And Eggs</h3>
+                <ul>
+                    <li><strong>Omen Sheep</strong> wanders around the map. Every 7 turns it lays an Omen Sheep Egg.</li>
+                    <li>If killed, Omen Sheep drops an Apple Seed.</li>
+                    <li>An <strong>Omen Sheep Egg</strong> can be consumed from inventory to increase max HP by 10. If left on the ground, it hatches after 3 turns, or can hatch near grace ground.</li>
+                    <li><strong>Golden Beetle</strong> wanders, can follow nearby followable actors, and lays a Golden Egg every 5 turns.</li>
+                    <li>The Farmer can consume a Golden Beetle, removing it from the map and gaining 15 HP plus 1000 runes.</li>
+                    <li>If killed, Golden Beetle drops a Pear Seed.</li>
+                    <li>A <strong>Golden Egg</strong> restores 20 stamina when consumed. If left near cursed ground, it can hatch into a Golden Beetle.</li>
+                    <li><strong>Spirit Goat</strong> can appear from Banana Tree cropping and drops a Banana Seed when killed.</li>
+                </ul>
+            </section>
+
+            <section class="guide-card">
+                <h3>Screen Areas</h3>
+                <ul>
+                    <li><strong>Farmer</strong> shows HP, balance, current map, turn, and position.</li>
+                    <li><strong>Inventory</strong> shows the items currently carried by the Farmer.</li>
+                    <li><strong>Map</strong> is the original terminal map rendered as clickable tiles with hover details.</li>
+                    <li><strong>Actions</strong> lists non-movement commands generated by the original Java action menu.</li>
+                    <li><strong>Event Log</strong> records what happened after recent turns.</li>
+                </ul>
+            </section>
+
+            <section class="guide-card">
+                <h3>Map Symbols</h3>
+                <ul>
+                    <li><strong>@</strong> Farmer, <strong>.</strong> soil, <strong>x</strong> blight, <strong>#</strong> wall, <strong>_</strong> floor, <strong>A</strong> teleport.</li>
+                    <li><strong>s/k/g</strong> merchants, <strong>m/y/b</strong> creatures, and <strong>T</strong> the boss.</li>
+                    <li><strong>?</strong> means an item is on the ground. Planted land can also show tree or plant symbols such as <strong>t</strong>, <strong>w</strong>, <strong>a</strong>, <strong>p</strong>, or <strong>n</strong>.</li>
+                </ul>
+            </section>
+        </div>
+    </section>
+</div>
+
+<div id="load-modal" class="modal-backdrop" hidden>
+    <section class="load-modal" role="dialog" aria-modal="true" aria-labelledby="load-title">
+        <div class="guide-header">
+            <div>
+                <h2 id="load-title">Load Save</h2>
+                <p>Select a saved game to replay its command history into a fresh session.</p>
+            </div>
+            <button id="load-close-button" class="icon-button" type="button" aria-label="Close load saves">×</button>
+        </div>
+        <div id="save-list" class="save-list"></div>
+    </section>
+</div>
+
 <script src="/app.js"></script>
 </body>
 </html>

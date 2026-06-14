@@ -1,10 +1,10 @@
 let state = null;
 
 const terrainLegend = {
-    ".": "Blight / open ground",
+    ".": "Soil / plantable",
     "_": "Floor",
     "#": "Wall",
-    "x": "Soil",
+    "x": "Blight / cursed",
     "@": "Farmer",
     "m": "Omen Sheep",
     "y": "Spirit Goat",
@@ -18,12 +18,21 @@ const terrainLegend = {
 };
 
 const elements = {
+    guide: document.querySelector("#guide-button"),
+    guideClose: document.querySelector("#guide-close-button"),
+    guideModal: document.querySelector("#guide-modal"),
+    save: document.querySelector("#save-button"),
+    load: document.querySelector("#load-button"),
+    loadClose: document.querySelector("#load-close-button"),
+    loadModal: document.querySelector("#load-modal"),
+    saveList: document.querySelector("#save-list"),
     restart: document.querySelector("#restart-button"),
     mapName: document.querySelector("#map-name"),
     turn: document.querySelector("#turn"),
     position: document.querySelector("#position"),
     playerStatus: document.querySelector("#player-status"),
     inventory: document.querySelector("#inventory"),
+    inventoryCount: document.querySelector("#inventory-count"),
     legend: document.querySelector("#legend"),
     sessionId: document.querySelector("#session-id"),
     mapGrid: document.querySelector("#map-grid"),
@@ -73,11 +82,35 @@ async function sendCommand(key) {
     render();
 }
 
+async function saveGame() {
+    if (!state) {
+        return;
+    }
+    const name = `${state.mapName} - Turn ${state.turn}`;
+    const save = await api(`/engine-game/${state.sessionId}/saves`, {
+        method: "POST",
+        body: JSON.stringify({name})
+    });
+    showNotice(`Saved "${save.name}".`);
+}
+
+async function openLoadModal() {
+    const saves = await api("/engine-game/saves");
+    renderSaves(saves);
+    elements.loadModal.hidden = false;
+    elements.loadClose.focus();
+}
+
+function closeLoadModal() {
+    elements.loadModal.hidden = true;
+    elements.load.focus();
+}
+
 function render() {
     elements.mapName.textContent = state.mapName;
     elements.turn.textContent = `Turn ${state.turn}`;
     elements.position.textContent = `(${state.player.x}, ${state.player.y})`;
-    elements.playerStatus.textContent = state.player.description;
+    renderPlayerStatus();
     elements.sessionId.textContent = `Session ${state.sessionId.slice(0, 8)}`;
     renderInventory();
     renderLegend();
@@ -87,19 +120,78 @@ function render() {
     renderLog();
 }
 
+function renderPlayerStatus() {
+    elements.playerStatus.innerHTML = "";
+    const stats = parsePlayerStats(state.player.description);
+    for (const stat of stats) {
+        const card = document.createElement("div");
+        card.className = "stat-card";
+
+        const label = document.createElement("span");
+        label.className = "stat-label";
+        label.textContent = stat.label;
+
+        const value = document.createElement("strong");
+        value.className = "stat-value";
+        value.textContent = stat.value;
+
+        card.append(label, value);
+        elements.playerStatus.append(card);
+    }
+}
+
+function parsePlayerStats(description) {
+    const hp = description.match(/HP:\s*([^,]+)/i)?.[1]?.trim() || "-";
+    const stamina = description.match(/Stamina:\s*([^,]+)/i)?.[1]?.trim() || "-";
+    const runes = description.match(/Current Balance:\s*(\d+)\s*runes/i)?.[1] || "-";
+    return [
+        {label: "HP", value: hp},
+        {label: "Stamina", value: stamina},
+        {label: "Runes", value: runes}
+    ];
+}
+
 function renderInventory() {
     elements.inventory.innerHTML = "";
+    const itemCount = state.inventory.length;
+    elements.inventoryCount.textContent = `${itemCount} ${itemCount === 1 ? "item" : "items"}`;
     if (state.inventory.length === 0) {
-        const item = document.createElement("li");
-        item.textContent = "Inventory is empty";
-        elements.inventory.append(item);
+        const empty = document.createElement("div");
+        empty.className = "inventory-empty";
+        empty.textContent = "Empty";
+        elements.inventory.append(empty);
         return;
     }
-    for (const entry of state.inventory) {
-        const item = document.createElement("li");
-        item.textContent = entry;
+    for (const entry of groupInventory(state.inventory)) {
+        const item = document.createElement("div");
+        item.className = "inventory-item";
+        const mark = document.createElement("span");
+        mark.className = "inventory-mark";
+        mark.textContent = entry.name.charAt(0).toUpperCase();
+
+        const name = document.createElement("span");
+        name.className = "inventory-name";
+        name.textContent = entry.name;
+
+        item.append(mark, name);
+        if (entry.count > 1) {
+            const count = document.createElement("span");
+            count.className = "inventory-count";
+            count.textContent = `x${entry.count}`;
+            item.append(count);
+        }
         elements.inventory.append(item);
     }
+}
+
+function groupInventory(inventory) {
+    const grouped = new Map();
+    for (const item of inventory) {
+        grouped.set(item, (grouped.get(item) || 0) + 1);
+    }
+    return [...grouped.entries()]
+        .map(([name, count]) => ({name, count}))
+        .sort((left, right) => left.name.localeCompare(right.name));
 }
 
 function renderLegend() {
@@ -162,9 +254,9 @@ function renderMovementPad() {
         button.type = "button";
         button.className = "pad-key";
         button.disabled = !action;
-        button.innerHTML = `<strong>${control.key}</strong><span>${control.label}</span>`;
+        button.textContent = control.label;
         if (action) {
-            button.title = cleanDescription(action.description);
+            button.title = `${cleanDescription(action.description)} (keyboard ${control.key})`;
             button.addEventListener("click", () => sendCommand(control.key).catch(showError));
         }
         elements.movementPad.append(button);
@@ -178,6 +270,43 @@ function renderLog() {
         item.textContent = line;
         elements.log.append(item);
     }
+}
+
+function renderSaves(saves) {
+    elements.saveList.innerHTML = "";
+    if (saves.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-actions";
+        empty.textContent = "No saves yet.";
+        elements.saveList.append(empty);
+        return;
+    }
+    for (const save of saves) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "save-row";
+
+        const details = document.createElement("span");
+        const name = document.createElement("strong");
+        name.textContent = save.name;
+        const meta = document.createElement("small");
+        meta.textContent = `Turn ${save.turn} · ${save.commandCount} commands · ${formatDate(save.updatedAt)}`;
+        details.append(name, meta);
+
+        const action = document.createElement("b");
+        action.textContent = "Load";
+
+        button.append(details, action);
+        button.addEventListener("click", () => loadSave(save.id).catch(showError));
+        elements.saveList.append(button);
+    }
+}
+
+async function loadSave(saveId) {
+    state = await api(`/engine-game/saves/${saveId}/load`, {method: "POST"});
+    closeLoadModal();
+    render();
+    showNotice("Save loaded.");
 }
 
 function describeCell(cell) {
@@ -198,6 +327,21 @@ function showError(error) {
     elements.log.prepend(item);
 }
 
+function showNotice(message) {
+    const item = document.createElement("li");
+    item.textContent = message;
+    elements.log.prepend(item);
+}
+
+function formatDate(value) {
+    return new Date(value).toLocaleString([], {
+        month: "short",
+        day: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
 function isMovementKey(key) {
     return ["1", "2", "3", "4", "5", "6", "7", "8", "9"].includes(key);
 }
@@ -209,7 +353,25 @@ function cleanDescription(description) {
         .trim();
 }
 
+function openGuide() {
+    elements.guideModal.hidden = false;
+    elements.guideClose.focus();
+}
+
+function closeGuide() {
+    elements.guideModal.hidden = true;
+    elements.guide.focus();
+}
+
 document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !elements.guideModal.hidden) {
+        closeGuide();
+        return;
+    }
+    if (event.key === "Escape" && !elements.loadModal.hidden) {
+        closeLoadModal();
+        return;
+    }
     if (!state) {
         return;
     }
@@ -220,5 +382,20 @@ document.addEventListener("keydown", event => {
     }
 });
 
+elements.guide.addEventListener("click", openGuide);
+elements.guideClose.addEventListener("click", closeGuide);
+elements.guideModal.addEventListener("click", event => {
+    if (event.target === elements.guideModal) {
+        closeGuide();
+    }
+});
+elements.save.addEventListener("click", () => saveGame().catch(showError));
+elements.load.addEventListener("click", () => openLoadModal().catch(showError));
+elements.loadClose.addEventListener("click", closeLoadModal);
+elements.loadModal.addEventListener("click", event => {
+    if (event.target === elements.loadModal) {
+        closeLoadModal();
+    }
+});
 elements.restart.addEventListener("click", () => startGame().catch(showError));
 startGame().catch(showError);
