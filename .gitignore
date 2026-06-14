@@ -1,4 +1,20 @@
-.idea
+# Java / Maven
+target/
+out/
+.m2/
+*.class
+*.jar
+*.war
+
+# IntelliJ / IDE
+.idea/
 *.iml
-out
+
+# Generated docs and logs
+Javadoc/
+docs/generated/
+*.log
+
+# OS files
 .DS_Store
+Thumbs.db
